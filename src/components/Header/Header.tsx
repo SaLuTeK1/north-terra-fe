@@ -17,7 +17,7 @@ const Header = () => {
 			style={{
 				background:
 					'linear-gradient(180deg, #fff 45.42%, rgba(255, 255, 255, 0) 65.61%)',
-				zIndex: 21,
+				zIndex: 22,
 				height: '250px'
 			}}
 		>
