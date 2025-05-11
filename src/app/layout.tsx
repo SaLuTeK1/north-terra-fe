@@ -20,6 +20,7 @@ export default function RootLayout({
 			<body className={`antialiased`}>
 				<Header />
 				<div
+					className={'h-[100vh]'}
 					style={{
 						paddingTop: '102px'
 					}}

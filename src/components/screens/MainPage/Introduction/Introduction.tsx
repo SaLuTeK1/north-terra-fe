@@ -6,15 +6,17 @@ import videoImage from '@/assets/images/Video.png'
 
 const Introduction = () => {
 	return (
-		<div className='absolute w-full h-[80vh] overflow-hidden'>
+		<div className='w-full h-[80vh] overflow-hidden'>
 			{/* Image or Video fills absolutely */}
-			<Image
-				src={videoImage}
-				alt='Introduction'
-				fill
-				style={{ objectFit: 'cover' }}
-				priority
-			/>
+			<div className={'relative h-[80vh] w-full'}>
+				<Image
+					src={videoImage}
+					alt='Introduction'
+					fill
+					style={{ objectFit: 'cover' }}
+					priority
+				/>
+			</div>
 			<div className='relative z-10 text-white flex flex-col items-center justify-center h-full gap-6'>
 				<div className={'flex flex-row items-center gap-3.5'}>
 					<span className={'text-[#d9d9d9] text-[22px]'}>
