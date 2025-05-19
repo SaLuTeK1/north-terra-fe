@@ -9,7 +9,18 @@ interface IProps extends PropsWithChildren {
 }
 
 const grotesk = localFont({
-	src: '../../assets/fonts/Haas_Grotes_55.otf'
+	src: [
+		{
+			path: '../../assets/fonts/Haas_Grotes_55.otf',
+			weight: '400', // normal
+			style: 'normal'
+		},
+		{
+			path: '../../assets/fonts/fonnts.com-Neue_Haas_Grotesk_Display_Pro_65_Medium.otf',
+			weight: '500', // bold
+			style: 'normal'
+		}
+	]
 })
 
 const HaasGroteskText: FC<IProps> = ({

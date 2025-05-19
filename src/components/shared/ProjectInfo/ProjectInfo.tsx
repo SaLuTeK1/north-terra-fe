@@ -19,7 +19,7 @@ const ProjectInfo: FC<IProps> = ({ item, children }) => {
 				style={{
 					lineHeight: '55px'
 				}}
-				className={'text-[50px] font-bold'}
+				className={'text-[50px] font-medium'}
 			>
 				{title}
 			</HaasGroteskText>
@@ -27,7 +27,7 @@ const ProjectInfo: FC<IProps> = ({ item, children }) => {
 				style={{
 					lineHeight: '27px'
 				}}
-				className={'text-[22px] text-maingrey'}
+				className={'text-[22px] font-medium text-maingrey'}
 			>
 				{description}
 			</p>

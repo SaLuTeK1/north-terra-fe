@@ -26,3 +26,24 @@ export const cardData = [
 		description: 'Skilled professionals committed to safe, accurate results'
 	}
 ]
+
+export const ourSteps = [
+	{
+		id: '1',
+		title: 'Project Planning',
+		description:
+			'Site analysis, planning and coordination prepare the site in advance'
+	},
+	{
+		id: '2',
+		title: 'Earthworks Execution',
+		description:
+			'Excavation, backfilling, and grading progress with precision and safety'
+	},
+	{
+		id: '3',
+		title: 'Final Site Shaping',
+		description:
+			'Final grading and drainage control prepare the site for follow-up work'
+	}
+]

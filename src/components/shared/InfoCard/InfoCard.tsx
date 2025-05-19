@@ -21,7 +21,7 @@ const InfoCard: FC<IProps> = ({ className, cardInfo, isBig }) => {
 		>
 			<span>#{id}</span>
 			<div className={'flex flex-col'}>
-				<HaasGroteskText className={'text-[55px] font-bold'}>
+				<HaasGroteskText className={'text-[55px] font-medium'}>
 					{title}
 				</HaasGroteskText>
 				<span
