@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { FC } from 'react'
 
 import { Card } from '@/components/ui/card'
@@ -13,25 +14,45 @@ interface IProps {
 }
 
 const InfoCard: FC<IProps> = ({ className, cardInfo, isBig }) => {
-	const { id, description, title } = cardInfo
+	const { id, description, title, bg } = cardInfo
 
 	return (
-		<Card
-			className={cn('px-5 py-6 flex flex-col justify-between', className)}
-		>
-			<span>#{id}</span>
-			<div className={'flex flex-col'}>
-				<HaasGroteskText className={'text-[55px] font-medium'}>
-					{title}
-				</HaasGroteskText>
-				<span
-					className={cn(
-						'font-medium text-[22px] text-maingrey',
-						isBig && 'w-1/2'
-					)}
-				>
-					{description}
+		<Card className={cn('relative overflow-hidden', className)}>
+			{bg && (
+				<span className='absolute z-0 w-full'>
+					<Image
+						src={bg}
+						alt={title}
+						width={380}
+						height={490} // або реальні пропорції
+						className='w-full relative h-auto object-cover'
+					/>
 				</span>
+			)}
+
+			<div
+				className={cn(
+					'relative h-full px-5 z-10 flex flex-col justify-between',
+					bg ? 'py-5' : 'py-6'
+				)}
+			>
+				<span>#{id}</span>
+				<div className={'flex flex-col'}>
+					<HaasGroteskText className={'text-[55px] font-medium'}>
+						{title}
+					</HaasGroteskText>
+					<span
+						style={{
+							lineHeight: '27px'
+						}}
+						className={cn(
+							'font-medium text-[22px] text-maingrey',
+							isBig && 'w-1/2'
+						)}
+					>
+						{description}
+					</span>
+				</div>
 			</div>
 		</Card>
 	)

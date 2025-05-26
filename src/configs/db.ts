@@ -1,3 +1,8 @@
+import s1 from '@/assets/images/MainPage/OurServices/s1.png'
+import s2 from '@/assets/images/MainPage/OurServices/s2.png'
+import s3 from '@/assets/images/MainPage/OurServices/s3.png'
+import Location from '@/assets/images/project1.png'
+
 export const cardData = [
 	{
 		id: '1',
@@ -27,23 +32,120 @@ export const cardData = [
 	}
 ]
 
-export const ourSteps = [
+export const ourServices = [
 	{
 		id: '1',
 		title: 'Project Planning',
 		description:
-			'Site analysis, planning and coordination prepare the site in advance'
+			'Site analysis, planning and coordination prepare the site in advance',
+		bg: s1
 	},
 	{
 		id: '2',
 		title: 'Earthworks Execution',
 		description:
-			'Excavation, backfilling, and grading progress with precision and safety'
+			'Excavation, backfilling, and grading progress with precision and safety',
+		bg: s2
 	},
 	{
 		id: '3',
 		title: 'Final Site Shaping',
 		description:
-			'Final grading and drainage control prepare the site for follow-up work'
+			'Final grading and drainage control prepare the site for follow-up work',
+		bg: s3
+	}
+]
+
+export const ourRecommendations = [
+	{
+		id: 1,
+		name: 'Artem Malyi',
+		position: 'Project Manager at Contracting Inc.',
+		text: 'We trust them with critical phases. Their on-site coordination, equipment readiness, and professionalism make them a reliable excavation partner.',
+		image: {
+			id: 1,
+			location: '3199 LakeShore Blvd W',
+			image: Location,
+			url: ''
+		}
+	},
+	{
+		id: 2,
+		name: 'Artem Malyi',
+		position: 'Project Manager at Contracting Inc.',
+		text: 'They understand how site prep impacts the bigger picture. North Terra brings technical discipline that makes life easier for everyone downstream.',
+		image: {
+			id: 2,
+			location: '3199 LakeShore Blvd W',
+			image: Location,
+			url: ''
+		}
+	},
+	{
+		id: 3,
+		name: 'Artem Malyi',
+		position: 'Project Manager at Contracting Inc.',
+		text: 'What impressed us most was their ability to think ahead. North Terra’s field team identified grading concerns early and offered practical, well-communicated solutions that kept the entire project moving smoothly.',
+		image: {
+			id: 3,
+			location: '3199 LakeShore Blvd W',
+			image: Location,
+			url: ''
+		}
+	}
+]
+
+export const footerSections = [
+	{
+		title: 'Career',
+		links: [
+			{
+				title: 'Opportunities',
+				link: ''
+			}
+		]
+	},
+	{
+		title: 'About us',
+		links: [
+			{
+				title: 'Equipment',
+				link: ''
+			},
+			{
+				title: 'Our Values',
+				link: ''
+			}
+		]
+	},
+	{
+		title: 'Services',
+		links: [
+			{
+				title: 'Processes',
+				link: ''
+			},
+			{
+				title: 'Cases',
+				link: 'FAQ’s'
+			}
+		]
+	},
+	{
+		title: 'Our Cases',
+		links: [
+			{
+				title: 'Case #1',
+				link: ''
+			},
+			{
+				title: 'Case #2',
+				link: ''
+			},
+			{
+				title: 'Case #3',
+				link: ''
+			}
+		]
 	}
 ]

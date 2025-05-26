@@ -1,17 +1,13 @@
-import Image, { StaticImageData } from 'next/image'
+import Image from 'next/image'
 import { FC } from 'react'
 
 import { GeoIcon } from '@/assets/icons/GeoIcon'
 
 import { cn } from '@/lib/utils'
+import { ILocation } from '@/shared/interfaces/recommendations.interface'
 
 interface IProps {
-	item: {
-		id: number
-		location: string
-		image: string | StaticImageData
-		url: string
-	}
+	item: ILocation
 	className?: string
 }
 

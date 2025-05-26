@@ -9,7 +9,7 @@
     --grey: #d9d9d9;
     --main-grey: #888;
     --maingrey: #515151;
-
+    --main-bg: #fdfcf6;
     --radius: 0.625rem;
     --background: oklch(1 0 0);
     --foreground: oklch(0.145 0 0);
@@ -48,6 +48,7 @@
 
 
     --color-main-blue: #1e458a;
+    --color-main-bg: #fdfcf6;
     --color-secondary-blue: #6886b8;
     --color-secondary-grey: #d9d9d9;
     --color-main-grey: #888;
@@ -96,10 +97,17 @@
     width: 81.945%;
 }
 
+*{
+    line-height: inherit;
+}
+
 .underline-thick {
     text-decoration-thickness: 1px; /* або 3px, 4px — як хочеш */
 }
 
+body{
+    background-color: var(--main-bg);
+}
 
 
 @layer base {

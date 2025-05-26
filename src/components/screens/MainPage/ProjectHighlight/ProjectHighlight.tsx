@@ -2,9 +2,9 @@
 
 import React, { useState } from 'react'
 
+import { ActiveButton } from '@/components/shared/ActiveButton/ActiveButton'
 import { CaseCard } from '@/components/shared/CaseCard/CaseCard'
 import { ProjectInfo } from '@/components/shared/ProjectInfo/ProjectInfo'
-import { ActiveIndicator } from '@/components/ui/active-indicator'
 import { CtaButton } from '@/components/ui/cta-button'
 
 import { ArrowIcon } from '@/assets/icons/ArrowIcon'
@@ -54,19 +54,12 @@ const ProjectHighlight = () => {
 			<div className='relative flex items-center justify-between gap-5 h-full'>
 				<div className='flex flex-col items-center justify-between gap-5'>
 					{items.map(item => (
-						<div
+						<ActiveButton
 							key={item.id}
-							className='flex items-center gap-2 cursor-pointer'
+							activeId={activeId}
+							item={item}
 							onClick={() => setActiveId(item.id)}
-						>
-							<span className='text-xs text-black font-medium'>
-								#{item.id}
-							</span>
-							<ActiveIndicator
-								isActive={activeId === item.id}
-								className='h-[35px]'
-							/>
-						</div>
+						/>
 					))}
 				</div>
 				<CaseCard item={activeItem} className='w-[500px] h-full' />
