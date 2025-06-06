@@ -3,7 +3,7 @@
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Image, { StaticImageData } from 'next/image'
-import { FC, useEffect, useRef } from 'react'
+import { FC, useRef } from 'react'
 
 import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
 
