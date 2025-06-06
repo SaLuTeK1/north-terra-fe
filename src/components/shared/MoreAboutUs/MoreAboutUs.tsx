@@ -3,7 +3,7 @@
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Image, { StaticImageData } from 'next/image'
-import { FC, useEffect, useRef } from 'react'
+import { FC, useRef } from 'react'
 
 import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
 
@@ -18,22 +18,22 @@ interface IProps {
 const MoreAboutUs: FC<IProps> = ({ background }) => {
 	const sectionRef = useRef<HTMLDivElement>(null)
 
-	useEffect(() => {
-		const bg = sectionRef.current?.querySelector('[data-parallax-bg]')
-
-		// if (bg) {
-		// 	gsap.to(bg, {
-		// 		yPercent: 25,
-		// 		ease: 'none',
-		// 		scrollTrigger: {
-		// 			trigger: sectionRef.current,
-		// 			start: 'top bottom',
-		// 			end: 'bottom top',
-		// 			scrub: true
-		// 		}
-		// 	})
-		// }
-	}, [])
+	// useEffect(() => {
+	// 	const bg = sectionRef.current?.querySelector('[data-parallax-bg]')
+	//
+	// 	// if (bg) {
+	// 	// 	gsap.to(bg, {
+	// 	// 		yPercent: 25,
+	// 	// 		ease: 'none',
+	// 	// 		scrollTrigger: {
+	// 	// 			trigger: sectionRef.current,
+	// 	// 			start: 'top bottom',
+	// 	// 			end: 'bottom top',
+	// 	// 			scrub: true
+	// 	// 		}
+	// 	// 	})
+	// 	// }
+	// }, [])
 
 	return (
 		<section
