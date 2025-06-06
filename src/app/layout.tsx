@@ -3,6 +3,7 @@ import React from 'react'
 
 import { Footer } from '@/components/Footer/Footer'
 import Header from '@/components/Header/Header'
+import SmoothScrollLayout from '@/components/layouts/ScrollSmootherLayout'
 
 import './globals.css'
 
@@ -19,15 +20,17 @@ export default function RootLayout({
 	return (
 		<html lang='en'>
 			<body className={`antialiased`}>
-				<Header />
-				<div
-					style={{
-						paddingTop: '102px'
-					}}
-				>
-					{children}
-				</div>
-				<Footer />
+				<SmoothScrollLayout>
+					<Header />
+					<div
+						style={{
+							paddingTop: '102px'
+						}}
+					>
+						{children}
+					</div>
+					<Footer />
+				</SmoothScrollLayout>
 			</body>
 		</html>
 	)

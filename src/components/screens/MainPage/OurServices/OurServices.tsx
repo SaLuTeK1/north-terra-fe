@@ -21,7 +21,6 @@ const OurServices = () => {
 					/>
 				))}
 			</section>
-			<OurRecommendations />
 		</div>
 	)
 }

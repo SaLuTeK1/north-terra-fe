@@ -20,7 +20,6 @@ const CaseCard: FC<IProps> = ({ item, className }) => {
 				className
 			)}
 		>
-			{/* Фонове зображення */}
 			<Image
 				src={image}
 				alt={location}
@@ -29,12 +28,10 @@ const CaseCard: FC<IProps> = ({ item, className }) => {
 				priority
 			/>
 
-			{/* Номер у верхньому лівому куті */}
 			<span className='absolute top-5 left-5 text-white text-sm font-semibold z-10'>
 				#{id}
 			</span>
 
-			{/* Локація внизу з іконкою */}
 			<div className='absolute bottom-5 right-5 text-white text-sm z-10 space-y-1'>
 				<div className='flex items-center gap-1'>
 					<GeoIcon />
