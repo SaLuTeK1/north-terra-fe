@@ -6,18 +6,9 @@ import videoImage from '@/assets/images/Video.png'
 
 const Introduction = () => {
 	return (
-		<div className='w-full h-[80vh] overflow-hidden'>
+		<div className='w-full h-[80vh] relative overflow-hidden'>
 			{/* Image or Video fills absolutely */}
-			<div className={'relative h-[80vh] w-full'}>
-				<Image
-					src={videoImage}
-					alt='Introduction'
-					fill
-					style={{ objectFit: 'cover' }}
-					priority
-				/>
-			</div>
-			<div className='relative z-10 text-white flex flex-col items-center justify-center h-full gap-6'>
+			<div className='absolute z-10 text-white h-full flex flex-col items-center justify-center  gap-6'>
 				<div className={'flex flex-row items-center gap-3.5'}>
 					<span className={'text-[#d9d9d9] text-[22px]'}>
 						Commercial & Residential Work
@@ -77,6 +68,15 @@ const Introduction = () => {
 					We Deliver Excavation, Grading & Remediation Services for
 					All Scales of Development
 				</span>
+			</div>
+			<div className={'relative h-[80vh] w-full'}>
+				<Image
+					src={videoImage}
+					alt='Introduction'
+					fill
+					style={{ objectFit: 'cover' }}
+					priority
+				/>
 			</div>
 		</div>
 	)

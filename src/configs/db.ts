@@ -3,6 +3,40 @@ import s2 from '@/assets/images/MainPage/OurServices/s2.png'
 import s3 from '@/assets/images/MainPage/OurServices/s3.png'
 import Location from '@/assets/images/project1.png'
 
+//our equip
+export const ourEquip = [
+	{
+		id: 1,
+		name: 'caterpillar',
+		video: 'videos/AEA/OurEquipment/CaterpillarFinal.mp4'
+	},
+	{
+		id: 2,
+		name: 'komatsu',
+		video: 'videos/AEA/OurEquipment/KomatsuFinal.mp4'
+	},
+	{
+		id: 3,
+		name: 'volvo',
+		video: 'videos/AEA/OurEquipment/VolvoFinal.mp4'
+	},
+	{
+		id: 4,
+		name: 'johndeere',
+		video: 'videos/AEA/OurEquipment/JohnDeereFinal.mp4'
+	},
+	{
+		id: 5,
+		name: 'topcon',
+		video: 'videos/AEA/OurEquipment/TopconFinal.mp4'
+	},
+	{
+		id: 6,
+		name: 'agtech',
+		video: 'videos/AEA/OurEquipment/AgtekFinal.mp4'
+	}
+]
+
 export const cardData = [
 	{
 		id: '1',

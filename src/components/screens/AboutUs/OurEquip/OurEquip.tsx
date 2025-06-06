@@ -1,0 +1,38 @@
+'use client'
+
+import { FC } from 'react'
+
+import { HoverVideoCard } from '@/components/shared/HoverVideoCard/HoverVideoCard'
+import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
+
+import { ourEquip } from '@/configs/db'
+
+const OurEquip: FC = () => {
+	return (
+		<div className='wrap mx-auto'>
+			<span className='flex flex-col items-center gap-5'>
+				<HaasGroteskText className='text-[75px] font-medium text-center'>
+					Our Equipment
+				</HaasGroteskText>
+				<span className='font-inter text-center w-[72%] font-medium text-maingrey text-[22px] mb-[50px]'>
+					We operate with industry-leading machinery and
+					software&#39;s to support accuracy and efficiency at every
+					stage.
+				</span>
+			</span>
+
+			<div className='grid grid-cols-3 grid-rows-2 gap-5 mb-[100px]'>
+				{ourEquip.map(i => (
+					<HoverVideoCard
+						key={i.id}
+						id={i.id}
+						video={i.video}
+						name={i.name}
+					/>
+				))}
+			</div>
+		</div>
+	)
+}
+
+export { OurEquip }

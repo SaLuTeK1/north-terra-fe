@@ -32,7 +32,7 @@ const InfoCard: FC<IProps> = ({ className, cardInfo, isBig }) => {
 
 			<div
 				className={cn(
-					'relative h-full px-5 z-10 flex flex-col justify-between',
+					'relative h-full px-5 z-10 flex flex-col justify-between gap-12',
 					bg ? 'py-5' : 'py-6'
 				)}
 			>

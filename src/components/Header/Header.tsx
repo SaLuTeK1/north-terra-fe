@@ -3,10 +3,9 @@ import React from 'react'
 import NavItem from '@/components/Header/NavItem'
 
 const navItems = [
-	{ title: 'About us', link: '/about-us' },
 	{ title: 'Services', link: '/services' },
+	{ title: 'Projects', link: '/projects' },
 	{ title: 'Careers', link: '/careers' },
-	{ title: 'Cases', link: '/cases' },
 	{ title: 'Let’s Talk', link: '/lets-talk' }
 ]
 
@@ -23,7 +22,7 @@ const Header = () => {
 		>
 			<header
 				className={
-					'flex flex-row relative justify-between wrap m-auto py-[26px]'
+					'flex flex-row relative justify-between wrap m-auto pt-[26px] pb-2.5'
 				}
 			>
 				<div>
