@@ -1,6 +1,5 @@
 import React from 'react'
 
-import { OurRecommendations } from '@/components/screens/MainPage/OurServices/OurRecommendations'
 import { InfoCard } from '@/components/shared/InfoCard/InfoCard'
 import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
 
