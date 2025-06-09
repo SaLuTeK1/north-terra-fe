@@ -1,3 +1,11 @@
-import AboutUsPage from '@/components/screens/AboutUs/AboutUsPage'
+import React from 'react'
 
-export default AboutUsPage
+const Page = () => {
+	return (
+		<div>
+			
+		</div>
+	)
+}
+
+export default Page

@@ -110,6 +110,14 @@ body{
 }
 
 
+.gradient-text {
+    background: linear-gradient(90deg, #1E458A 0%, #4582EE 76%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
+
 @layer base {
     * {
         @apply border-border outline-ring/50;
