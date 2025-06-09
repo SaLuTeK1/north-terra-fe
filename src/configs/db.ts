@@ -37,6 +37,46 @@ export const ourEquip = [
 	}
 ]
 
+export const ourValues = [
+	{
+		id: 1,
+		video: 'videos/AEA/OurValues/Integrity.mp4',
+		name: 'Integrity',
+		description: 'Honest work, clear communication, no shortcuts'
+	},
+	{
+		id: 2,
+		video: 'videos/AEA/OurValues/Precision.mp4',
+		name: 'Precision',
+		description: 'Attention to detail at every stage'
+	},
+	{
+		id: 3,
+		video: 'videos/AEA/OurValues/Teamwork.mp4',
+		name: 'Teamwork',
+		description: 'Collaboration drives every project’s success'
+	},
+	{
+		id: 4,
+		video: 'videos/AEA/OurValues/Discipline.mp4',
+		name: 'Discipline',
+		description: 'Precision, clarity, and high standards—always'
+	},
+	{
+		id: 5,
+		video: 'videos/AEA/OurValues/Efficiency.mp4',
+		name: 'Efficiency',
+		description:
+			'Order, responsibility, and steady execution define our daily work'
+	},
+	{
+		id: 6,
+		video: 'videos/AEA/OurValues/Excellence.mp4',
+		name: 'Excellence',
+		description: 'Smart planning, smooth execution, zero waste'
+	}
+]
+
 export const cardData = [
 	{
 		id: '1',
@@ -87,6 +127,45 @@ export const ourServices = [
 		description:
 			'Final grading and drainage control prepare the site for follow-up work',
 		bg: s3
+	}
+]
+
+export const digDipper = [
+	{
+		id: 1,
+		name: 'Site Analysis',
+		description:
+			'We specializes in excavation, site grading, and environmental remediation. Also, we serve both residential high-rise and industrial commercial sectors across the Greater Toronto Area.'
+	},
+	{
+		id: 2,
+		name: 'Project Planning',
+		description:
+			'We coordinate with clients, consultants, and trades, apply value engineering where possible, and establish a clear roadmap to align expectations and prevent delays.'
+	},
+	{
+		id: 3,
+		name: 'Site Clearing',
+		description:
+			'Our team mobilizes to the site, sets up access points and safety zones, removes vegetation and topsoil, and prepares the ground for excavation under controlled conditions.'
+	},
+	{
+		id: 4,
+		name: 'Excavation Prep',
+		description:
+			'We execute precise foundation and footing excavation, prepare slab subgrades, and backfill with engineered materials compacted to spec — ensuring structural readiness.'
+	},
+	{
+		id: 5,
+		name: 'Grading & Drainage',
+		description:
+			'Surfaces are shaped according to plan, with accurate grade control and positive drainage flow established to protect structures and meet consultant tolerances.'
+	},
+	{
+		id: 6,
+		name: 'Final Coordination',
+		description:
+			'We support site access for remaining trades, maintain safety and drainage, and deliver a clean, stable surface that sets the stage for successful construction continuation.'
 	}
 ]
 
@@ -147,7 +226,7 @@ export const footerSections = [
 				link: ''
 			},
 			{
-				title: 'Our Values',
+				title: 'OurValues',
 				link: ''
 			}
 		]

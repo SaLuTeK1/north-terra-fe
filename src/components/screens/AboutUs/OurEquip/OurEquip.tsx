@@ -24,10 +24,10 @@ const OurEquip: FC = () => {
 			<div className='grid grid-cols-3 grid-rows-2 gap-5 mb-[100px]'>
 				{ourEquip.map(i => (
 					<HoverVideoCard
+						className={'h-[200px]'}
 						key={i.id}
 						id={i.id}
 						video={i.video}
-						name={i.name}
 					/>
 				))}
 			</div>

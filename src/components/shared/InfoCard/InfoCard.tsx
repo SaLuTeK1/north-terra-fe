@@ -17,7 +17,9 @@ const InfoCard: FC<IProps> = ({ className, cardInfo, isBig }) => {
 	const { id, description, title, bg } = cardInfo
 
 	return (
-		<Card className={cn('relative overflow-hidden', className)}>
+		<Card
+			className={cn('relative rounded-[20px] overflow-hidden', className)}
+		>
 			{bg && (
 				<span className='absolute z-0 w-full'>
 					<Image

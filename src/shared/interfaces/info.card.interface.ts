@@ -6,3 +6,9 @@ export interface ICard {
 	description: string
 	bg?: StaticImport
 }
+
+export interface IAccordion {
+	id: number
+	name: string
+	description: string
+}
