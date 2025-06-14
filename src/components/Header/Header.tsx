@@ -1,6 +1,12 @@
+import Image from 'next/image'
+import Link from 'next/link'
 import React from 'react'
 
+import { LetTalkBtn } from '@/components/Header/LetTalkBtn'
 import NavItem from '@/components/Header/NavItem'
+import { AvalorText } from '@/components/ui/avalor-text'
+
+import logo from '@/assets/images/logo.png'
 
 const navItems = [
 	{ title: 'Services', link: '/services' },
@@ -25,14 +31,27 @@ const Header = () => {
 					'flex flex-row relative justify-between wrap m-auto pt-[26px] pb-2.5'
 				}
 			>
-				<div>
-					{/*logo*/}
-					<span>North Terra</span>
-				</div>
+				<Link href={'/'} className={'flex items-center gap-4'}>
+					<span className={'flex relative w-[80px] h-[62px]'}>
+						<Image
+							src={logo}
+							style={{ objectFit: 'contain' }}
+							alt={'logo'}
+							fill
+						/>
+					</span>
+					<AvalorText className={'text-[22px]'}>
+						North Terra
+					</AvalorText>
+				</Link>
 				<nav className={'flex flex-row gap-7 items-center'}>
-					{navItems.map(navItem => (
-						<NavItem key={navItem.title} item={navItem} />
-					))}
+					{navItems.map(navItem =>
+						navItem.link === '/lets-talk' ? (
+							<LetTalkBtn key={navItem.title} item={navItem} />
+						) : (
+							<NavItem key={navItem.title} item={navItem} />
+						)
+					)}
 				</nav>
 			</header>
 		</div>

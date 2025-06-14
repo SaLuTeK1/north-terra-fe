@@ -3,6 +3,8 @@ import s2 from '@/assets/images/MainPage/OurServices/s2.png'
 import s3 from '@/assets/images/MainPage/OurServices/s3.png'
 import Location from '@/assets/images/project1.png'
 
+import { IVacancy } from '@/shared/interfaces/vacancies.interface'
+
 //our equip
 export const ourEquip = [
 	{
@@ -40,38 +42,38 @@ export const ourEquip = [
 export const ourValues = [
 	{
 		id: 1,
-		video: 'videos/AEA/OurValues/Integrity.mp4',
+		video: 'videos/AEA/OurValues/ConvertedWebm/Integrity.webm',
 		name: 'Integrity',
 		description: 'Honest work, clear communication, no shortcuts'
 	},
 	{
 		id: 2,
-		video: 'videos/AEA/OurValues/Precision.mp4',
+		video: 'videos/AEA/OurValues/ConvertedWebm/Precision.webm',
 		name: 'Precision',
 		description: 'Attention to detail at every stage'
 	},
 	{
 		id: 3,
-		video: 'videos/AEA/OurValues/Teamwork.mp4',
+		video: 'videos/AEA/OurValues/ConvertedWebm/Teamwork.webm',
 		name: 'Teamwork',
 		description: 'Collaboration drives every project’s success'
 	},
 	{
 		id: 4,
-		video: 'videos/AEA/OurValues/Discipline.mp4',
+		video: 'videos/AEA/OurValues/ConvertedWebm/Discipline.webm',
 		name: 'Discipline',
 		description: 'Precision, clarity, and high standards—always'
 	},
 	{
 		id: 5,
-		video: 'videos/AEA/OurValues/Efficiency.mp4',
+		video: 'videos/AEA/OurValues/ConvertedWebm/Efficiency.webm',
 		name: 'Efficiency',
 		description:
 			'Order, responsibility, and steady execution define our daily work'
 	},
 	{
 		id: 6,
-		video: 'videos/AEA/OurValues/Excellence.mp4',
+		video: 'videos/AEA/OurValues/ConvertedWebm/Excellence.webm',
 		name: 'Excellence',
 		description: 'Smart planning, smooth execution, zero waste'
 	}
@@ -260,5 +262,84 @@ export const footerSections = [
 				link: ''
 			}
 		]
+	}
+]
+
+export const faqsSection = [
+	{
+		id: 1,
+		name: 'What types of projects does North Terra specialize in?',
+		description:
+			'We specialize in excavation, grading, and remediation for industrial, commercial, and residential projects — including full-site earthworks and foundation preparation.'
+	},
+	{
+		id: 2,
+		name: 'How early should North Terra be involved in a project?',
+		description: ''
+	},
+	{
+		id: 3,
+		name: 'Can you support projects with accelerated timelines?',
+		description: ''
+	},
+	{
+		id: 4,
+		name: 'Do you offer pre-construction planning or only fieldwork?',
+		description: ''
+	},
+	{
+		id: 5,
+		name: 'What regions do you serve beyond the GTA?',
+		description: ''
+	},
+	{
+		id: 6,
+		name: 'How do you estimate project timelines?',
+		description: ''
+	}
+]
+
+export const vacancies: IVacancy[] = [
+	{
+		id: '1',
+		title: 'Construction Site Coordinator',
+		smallDescription: 'DescDescDescDescDescDescDescDescDescDesc.',
+		extortion: ['Bachelor Degree', '2-3 Years Experience', 'On Site'],
+		benefits: [
+			'Company events',
+			'Dental care',
+			'On-site parking',
+			'Paid time off'
+		],
+		fullDescription:
+			'We are looking for a Construction Project Manager to oversee excavation projects from start to finish. This role involves planning, coordination, safety control, and budget supervision. Strong leadership and organizational skills required.'
+	},
+	{
+		id: '2',
+		title: 'Junior Civil Engineer',
+		smallDescription:
+			'Entry-level role with learning opportunities in construction projects.',
+		extortion: ['Bachelor Degree', '0-1 Year Experience', 'On Site'],
+		benefits: ['Mentorship program', 'Company events', 'Travel allowance'],
+		fullDescription:
+			'Join our engineering team to assist in on-site project management and planning. This position is ideal for recent graduates with technical knowledge and a desire to grow in a fast-paced construction environment.'
+	},
+	{
+		id: '3',
+		title: 'Excavation Project Supervisor',
+		smallDescription:
+			'Coordinate excavation crews and ensure safety and quality standards.',
+		extortion: [
+			'High School Diploma',
+			'3-5 Years Experience',
+			'Field Work'
+		],
+		benefits: [
+			'Health insurance',
+			'Performance bonuses',
+			'Work gear provided'
+		],
+		fullDescription:
+			'We need a supervisor with field experience to lead excavation teams. You will be responsible for daily task management, team oversight, and ensuring compliance with safety regulations and project timelines.'
 	}
 ]
