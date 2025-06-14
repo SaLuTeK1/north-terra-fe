@@ -18,13 +18,16 @@ interface IProps {
 const CustomAccordion: FC<IProps> = ({ isActive, item, onToggle }) => {
 	const { name, id, description } = item
 	const contentRef = useRef<HTMLDivElement>(null)
+	const arrowRef = useRef<SVGSVGElement>(null) // <--- додаємо реф для стрілки
 
 	useLayoutEffect(() => {
-		if (!contentRef.current) return
+		if (!contentRef.current || !arrowRef.current) return
 
 		const el = contentRef.current
+		const arrow = arrowRef.current
 
 		if (isActive) {
+			// контент
 			gsap.set(el, { height: 'auto', opacity: 1, paddingTop: 12 })
 			const height = el.scrollHeight
 
@@ -40,11 +43,23 @@ const CustomAccordion: FC<IProps> = ({ isActive, item, onToggle }) => {
 					clearProps: 'height'
 				}
 			)
+
+			gsap.to(arrow, {
+				rotate: -45,
+				duration: 0.3,
+				ease: 'power2.out'
+			})
 		} else {
 			gsap.to(el, {
 				height: 0,
 				opacity: 0,
 				paddingTop: 0,
+				duration: 0.3,
+				ease: 'power2.in'
+			})
+
+			gsap.to(arrow, {
+				rotate: 0,
 				duration: 0.3,
 				ease: 'power2.in'
 			})
@@ -62,7 +77,8 @@ const CustomAccordion: FC<IProps> = ({ isActive, item, onToggle }) => {
 						{name}
 					</span>
 				</div>
-				<ArrowIcon color={'#1E458A'} />
+
+				<ArrowIcon color={'#1E458A'} ref={arrowRef} />
 			</div>
 
 			<div

@@ -7,6 +7,7 @@ import { OurRecommendations } from '@/components/screens/MainPage/OurServices/Ou
 import OurServices from '@/components/screens/MainPage/OurServices/OurServices'
 import { OurValues } from '@/components/screens/MainPage/OurValues/OurValues'
 import ProjectHighlight from '@/components/screens/MainPage/ProjectHighlight/ProjectHighlight'
+import { FaQs } from '@/components/shared/FAQs/FAQs'
 import { MoreAboutUs } from '@/components/shared/MoreAboutUs/MoreAboutUs'
 
 import videoImage from '@/assets/images/Video.png'
@@ -22,6 +23,7 @@ const MainPage = () => {
 			<MoreAboutUs background={videoImage} />
 			<OurRecommendations />
 			<OurValues />
+			<FaQs />
 		</main>
 	)
 }
