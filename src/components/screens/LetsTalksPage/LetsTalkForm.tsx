@@ -37,7 +37,7 @@ const LetsTalkForm: FC = () => {
 					<Input
 						className={''}
 						placeholder={'Last Name'}
-						{...register('secondName')}
+						{...register('lastName')}
 					/>
 				</div>
 				<Input

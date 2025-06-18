@@ -5,13 +5,20 @@ import { cn } from '@/lib/utils'
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 	label?: string
 	className?: string
+	isWhite?: boolean
 }
 
-const Input: FC<InputProps> = ({ label, className, ...props }) => {
+const Input: FC<InputProps> = ({ label, className, isWhite, ...props }) => {
 	return (
 		<div className='flex flex-col gap-4 flex-1'>
 			{label && (
-				<label htmlFor={props.id} className='font-inter text-[20px]'>
+				<label
+					htmlFor={props.id}
+					className={cn(
+						'font-inter text-[20px]',
+						isWhite && 'text-white'
+					)}
+				>
 					{label}
 				</label>
 			)}

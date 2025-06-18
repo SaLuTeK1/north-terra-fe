@@ -1,21 +1,19 @@
 'use client'
 
-import React, { useState } from 'react'
+import React from 'react'
 
 import { CustomAccordion } from '@/components/shared/Accordion/CustomAccordion'
 import { CtaButton } from '@/components/ui/cta-button'
 import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
+
+import { useSingleToggle } from '@/hooks/useToggleCard'
 
 import PenIcon from '@/assets/icons/PenIcon'
 
 import { digDipper } from '@/configs/db'
 
 const DigDipper = () => {
-	const [activeId, setActiveId] = useState<number | null>(1) // активний за замовчуванням
-
-	const handleToggle = (id: number) => {
-		setActiveId(prev => (prev === id ? null : id))
-	}
+	const { toggle, isActive } = useSingleToggle<number>(1)
 
 	return (
 		<div
@@ -40,8 +38,8 @@ const DigDipper = () => {
 					<CustomAccordion
 						key={i.id}
 						item={i}
-						isActive={i.id === activeId}
-						onToggle={() => handleToggle(i.id)}
+						isActive={isActive(i.id)}
+						onToggle={() => toggle(i.id)}
 					/>
 				))}
 			</div>

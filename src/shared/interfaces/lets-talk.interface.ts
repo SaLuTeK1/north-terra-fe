@@ -1,6 +1,6 @@
 export interface ITalk {
 	firstName: string
-	secondName: string
+	lastName: string
 	email: string
 	phoneNumber: string
 	message?: string

@@ -10,32 +10,32 @@ export const ourEquip = [
 	{
 		id: 1,
 		name: 'caterpillar',
-		video: 'videos/AEA/OurEquipment/CaterpillarFinal.mp4'
+		video: 'videos/AEA/OurEquipment/ConvertedWebm/Caterpillar.webm'
 	},
 	{
 		id: 2,
 		name: 'komatsu',
-		video: 'videos/AEA/OurEquipment/KomatsuFinal.mp4'
+		video: 'videos/AEA/OurEquipment/ConvertedWebm/Kamatsu.webm'
 	},
 	{
 		id: 3,
 		name: 'volvo',
-		video: 'videos/AEA/OurEquipment/VolvoFinal.mp4'
+		video: 'videos/AEA/OurEquipment/ConvertedWebm/Volvo.webm'
 	},
 	{
 		id: 4,
 		name: 'johndeere',
-		video: 'videos/AEA/OurEquipment/JohnDeereFinal.mp4'
+		video: 'videos/AEA/OurEquipment/ConvertedWebm/JohnDeere.webm'
 	},
 	{
 		id: 5,
 		name: 'topcon',
-		video: 'videos/AEA/OurEquipment/TopconFinal.mp4'
+		video: 'videos/AEA/OurEquipment/ConvertedWebm/Topcon.webm'
 	},
 	{
 		id: 6,
 		name: 'agtech',
-		video: 'videos/AEA/OurEquipment/AgtekFinal.mp4'
+		video: 'videos/AEA/OurEquipment/ConvertedWebm/Agtek.webm'
 	}
 ]
 
