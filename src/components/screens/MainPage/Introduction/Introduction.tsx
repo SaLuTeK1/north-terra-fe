@@ -98,7 +98,7 @@ const Introduction = () => {
 			<div className='relative h-[80vh] w-full'>
 				<video
 					ref={videoRef}
-					src={'videos/AEA/HomePage/Home Page Video Final.MP4'}
+					src={'videos/AEA/HomePage/HomePageVideoFinal.webm'}
 					muted
 					autoPlay
 					loop
