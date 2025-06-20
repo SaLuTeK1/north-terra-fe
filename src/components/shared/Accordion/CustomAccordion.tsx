@@ -1,7 +1,6 @@
 'use client'
 
-import gsap from 'gsap'
-import { FC, useLayoutEffect, useRef } from 'react'
+import { FC } from 'react'
 
 import { Card } from '@/components/ui/card'
 

@@ -1,7 +1,6 @@
 'use client'
 
-import gsap from 'gsap'
-import { FC, useLayoutEffect, useRef } from 'react'
+import { FC } from 'react'
 
 import { VacancyForm } from '@/components/screens/CareersPage/VacancyForm'
 import { Card } from '@/components/ui/card'
