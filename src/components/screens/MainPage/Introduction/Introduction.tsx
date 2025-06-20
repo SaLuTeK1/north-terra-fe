@@ -9,30 +9,24 @@ const Introduction = () => {
 	const videoRef = useRef<HTMLVideoElement>(null)
 
 	useEffect(() => {
+		const videoElement = videoRef.current
+		if (!videoElement) return
+
 		const observer = new IntersectionObserver(
 			([entry]) => {
-				const video = videoRef.current
-				if (!video) return
-
 				if (entry.isIntersecting) {
-					video.play().catch(() => {})
+					videoElement.play().catch(() => {})
 				} else {
-					video.pause()
+					videoElement.pause()
 				}
 			},
-			{
-				threshold: 0.2
-			}
+			{ threshold: 0.2 }
 		)
 
-		if (videoRef.current) {
-			observer.observe(videoRef.current)
-		}
+		observer.observe(videoElement)
 
 		return () => {
-			if (videoRef.current) {
-				observer.unobserve(videoRef.current)
-			}
+			observer.unobserve(videoElement)
 		}
 	}, [])
 
