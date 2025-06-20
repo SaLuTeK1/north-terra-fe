@@ -70,13 +70,6 @@ const MoreAboutUs: FC<IProps> = ({ background }) => {
 						to know more about us?
 					</HaasGroteskText>
 				</div>
-
-				<span
-					className='font-inter underline underline-thick underline-offset-4 text-[20px] font-normal text-white'
-					data-speed='1.2'
-				>
-					P.S <span className='font-medium'>Just Ask!</span>
-				</span>
 			</div>
 		</section>
 	)

@@ -5,66 +5,22 @@ import { FC, useLayoutEffect, useRef } from 'react'
 
 import { Card } from '@/components/ui/card'
 
+import { useToggleCard } from '@/hooks/useToggleCard'
+
 import { ArrowIcon } from '@/assets/icons/ArrowIcon'
 
 import { IAccordion } from '@/shared/interfaces/info.card.interface'
 
 interface IProps {
-	isActive?: boolean
+	isActive: boolean
 	item: IAccordion
 	onToggle: () => void
 }
 
 const CustomAccordion: FC<IProps> = ({ isActive, item, onToggle }) => {
 	const { name, id, description } = item
-	const contentRef = useRef<HTMLDivElement>(null)
-	const arrowRef = useRef<SVGSVGElement>(null) // <--- додаємо реф для стрілки
 
-	useLayoutEffect(() => {
-		if (!contentRef.current || !arrowRef.current) return
-
-		const el = contentRef.current
-		const arrow = arrowRef.current
-
-		if (isActive) {
-			// контент
-			gsap.set(el, { height: 'auto', opacity: 1, paddingTop: 12 })
-			const height = el.scrollHeight
-
-			gsap.fromTo(
-				el,
-				{ height: 0, opacity: 0, paddingTop: 0 },
-				{
-					height,
-					opacity: 1,
-					paddingTop: 12,
-					duration: 0.4,
-					ease: 'power2.out',
-					clearProps: 'height'
-				}
-			)
-
-			gsap.to(arrow, {
-				rotate: -45,
-				duration: 0.3,
-				ease: 'power2.out'
-			})
-		} else {
-			gsap.to(el, {
-				height: 0,
-				opacity: 0,
-				paddingTop: 0,
-				duration: 0.3,
-				ease: 'power2.in'
-			})
-
-			gsap.to(arrow, {
-				rotate: 0,
-				duration: 0.3,
-				ease: 'power2.in'
-			})
-		}
-	}, [isActive])
+	const { contentRef, arrowRef } = useToggleCard(isActive)
 
 	return (
 		<Card className='p-5 rounded-10 cursor-pointer' onClick={onToggle}>
