@@ -1,10 +1,59 @@
-import s1 from '@/assets/images/MainPage/OurServices/s1.png'
-import s2 from '@/assets/images/MainPage/OurServices/s2.png'
-import s3 from '@/assets/images/MainPage/OurServices/s3.png'
 import Location from '@/assets/images/project1.png'
 
 import { IVacancy } from '@/shared/interfaces/vacancies.interface'
 
+export const projects = [
+	{
+		id: 1,
+		title: 'Prologis Halton Hills Industrial Park',
+		description: [
+			'Building Footprint: 1,300,000 sq ft',
+			'Large-volume cut and fill operations',
+			'Deep foundation excavation in proximity to existing utilities',
+			'Construction of stormwater management pond',
+			'Installation of geosynthetic clay liner and weeping tile system'
+		],
+		area: {
+			location: 'Halton Hills, ON',
+			image: Location,
+			url: ''
+		}
+	},
+	{
+		id: 2,
+		title: 'Prologis Halton Hills Industrial Park',
+		description: [
+			'Excavation Volume: 70,000 m³',
+			'Bulk excavation for underground parking structure',
+			'Detailed excavation of footings and raft slab',
+			'Deep excavation for stormwater management tank',
+			'Gravel base preparation for slab-on-grade',
+			'Executed within tight urban constraints'
+		],
+		area: {
+			location: 'Milton, Ontario',
+			image: Location,
+			url: ''
+		}
+	},
+	{
+		id: 3,
+		title: 'Prologis Halton Hills Industrial Park',
+		description: [
+			'Building Footprint: 1,300,000 sq ft',
+			'Pad preparation and footing excavation',
+			'Excavation around 3,000+ CMC piles with precision',
+			'Detailed excavation of structural footings',
+			'Large-volume cut and fill operations',
+			'Subgrade preparation for pavement and building slab'
+		],
+		area: {
+			location: 'Markham, Ontario',
+			image: Location,
+			url: ''
+		}
+	}
+]
 //our equip
 export const ourEquip = [
 	{
@@ -59,6 +108,12 @@ export const ourValues = [
 		description: 'Collaboration drives every project’s success'
 	},
 	{
+		id: 6,
+		video: 'videos/AEA/OurValues/ConvertedWebm/Excellence.webm',
+		name: 'Excellence',
+		description: 'Smart planning, smooth execution, zero waste'
+	},
+	{
 		id: 4,
 		video: 'videos/AEA/OurValues/ConvertedWebm/Discipline.webm',
 		name: 'Discipline',
@@ -70,12 +125,6 @@ export const ourValues = [
 		name: 'Efficiency',
 		description:
 			'Order, responsibility, and steady execution define our daily work'
-	},
-	{
-		id: 6,
-		video: 'videos/AEA/OurValues/ConvertedWebm/Excellence.webm',
-		name: 'Excellence',
-		description: 'Smart planning, smooth execution, zero waste'
 	}
 ]
 
@@ -114,21 +163,21 @@ export const ourServices = [
 		title: 'Project Planning',
 		description:
 			'Site analysis, planning and coordination prepare the site in advance',
-		bg: s1
+		bg: 'videos/AEA/OurServices/Step-1.webm'
 	},
 	{
 		id: '2',
 		title: 'Earthworks Execution',
 		description:
 			'Excavation, backfilling, and grading progress with precision and safety',
-		bg: s2
+		bg: 'videos/AEA/OurServices/Step-2.webm'
 	},
 	{
 		id: '3',
 		title: 'Final Site Shaping',
 		description:
 			'Final grading and drainage control prepare the site for follow-up work',
-		bg: s3
+		bg: 'videos/AEA/OurServices/Step-3.webm'
 	}
 ]
 

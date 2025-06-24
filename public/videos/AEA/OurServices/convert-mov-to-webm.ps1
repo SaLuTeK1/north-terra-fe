@@ -3,7 +3,7 @@ $ffmpegPath = "D:\ffmpeg-7.1.1-essentials_build\bin\ffmpeg.exe"
 
 # Input and output folders
 $inputDir = "."
-$outputDir = "ConvertedWebm"
+$outputDir = "."
 
 # Create output folder if it doesn't exist
 if (-not (Test-Path $outputDir)) {

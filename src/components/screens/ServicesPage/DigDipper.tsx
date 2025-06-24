@@ -28,7 +28,9 @@ const DigDipper = () => {
 					Every project is unique — but our process is always precise.
 					Explore each stage of our work in detail.
 				</p>
-				<CtaButton className={'w-full grid place-content-center'}>
+				<CtaButton
+					className={'w-full flex items-center justify-center'}
+				>
 					Become a client
 					<PenIcon color={'#fff'} size={18} />
 				</CtaButton>

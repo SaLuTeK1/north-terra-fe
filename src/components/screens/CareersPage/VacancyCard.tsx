@@ -33,11 +33,11 @@ const VacancyCard: FC<IProps> = ({ vacancy, isActive, onToggle }) => {
 	const { contentRef, arrowRef } = useToggleCard(isActive)
 
 	return (
-		<Card
-			onClick={onToggle}
-			className={'rounded-10 py-5 px-[22px] cursor-pointer'}
-		>
-			<div className={'flex flex-col gap-5 mb-5'}>
+		<Card className={'rounded-10 cursor-pointer'}>
+			<div
+				onClick={onToggle}
+				className={'py-5 px-[30px] flex flex-col gap-5 mb-5'}
+			>
 				<div className={'flex flex-row items-center justify-between'}>
 					<HaasGroteskText className={'font-medium text-[35px]'}>
 						{title}
@@ -62,26 +62,28 @@ const VacancyCard: FC<IProps> = ({ vacancy, isActive, onToggle }) => {
 				ref={contentRef}
 				style={{ overflow: 'hidden', height: 0, opacity: 0 }}
 			>
-				{benefits?.length > 0 && (
-					<div className='flex flex-col gap-2 border-y border-main-grey py-5 mb-5'>
+				<div className={'py-5 px-[30px]'}>
+					{benefits?.length > 0 && (
+						<div className='flex flex-col gap-2 border-y border-main-grey py-5 mb-5'>
+							<h3 className='text-[22px] font-semibold font-inter text-main-blue uppercase'>
+								Benefits
+							</h3>
+							<ul className='list-disc list-inside text-[18px]'>
+								{benefits.map((benefit, index) => (
+									<li key={index}>{benefit}</li>
+								))}
+							</ul>
+						</div>
+					)}
+					{/* Full Description */}
+					<div className='flex flex-col gap-2'>
 						<h3 className='text-[22px] font-semibold font-inter text-main-blue uppercase'>
-							Benefits
+							Full-Description
 						</h3>
-						<ul className='list-disc list-inside text-[18px]'>
-							{benefits.map((benefit, index) => (
-								<li key={index}>{benefit}</li>
-							))}
-						</ul>
+						<p className='whitespace-pre-line text-[17px] leading-relaxed'>
+							{fullDescription}
+						</p>
 					</div>
-				)}
-				{/* Full Description */}
-				<div className='flex flex-col gap-2'>
-					<h3 className='text-[22px] font-semibold font-inter text-main-blue uppercase'>
-						Full-Description
-					</h3>
-					<p className='whitespace-pre-line text-[17px] leading-relaxed'>
-						{fullDescription}
-					</p>
 				</div>
 				<VacancyForm />
 			</div>

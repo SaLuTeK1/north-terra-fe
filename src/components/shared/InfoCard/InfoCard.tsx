@@ -1,8 +1,11 @@
-import Image from 'next/image'
+'use client'
+
 import { FC } from 'react'
 
 import { Card } from '@/components/ui/card'
 import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
+
+import { useHoverVideo } from '@/hooks/useHoverVideo'
 
 import { cn } from '@/lib/utils'
 import { ICard } from '@/shared/interfaces/info.card.interface'
@@ -15,19 +18,22 @@ interface IProps {
 
 const InfoCard: FC<IProps> = ({ className, cardInfo, isBig }) => {
 	const { id, description, title, bg } = cardInfo
+	const { videoRef, handleMouseEnter, handleMouseLeave } = useHoverVideo()
 
 	return (
 		<Card
 			className={cn('relative rounded-[20px] overflow-hidden', className)}
+			onMouseEnter={handleMouseEnter}
+			onMouseLeave={handleMouseLeave}
 		>
 			{bg && (
 				<span className='absolute z-0 w-full'>
-					<Image
+					<video
+						ref={videoRef}
 						src={bg}
-						alt={title}
-						width={380}
-						height={490} // або реальні пропорції
-						className='w-full relative h-auto object-cover'
+						muted
+						playsInline
+						className='w-full h-full object-cover rounded-lg'
 					/>
 				</span>
 			)}

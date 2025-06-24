@@ -7,8 +7,8 @@ import { ourValues } from '@/configs/db'
 
 const OurValues = () => {
 	return (
-		<div className={'wrap mx-auto'}>
-			<div className={'flex flex-col gap-5 items-center'}>
+		<div className={'wrap mx-auto mt-[100px]'}>
+			<div className={'flex flex-col gap-5 items-center mb-[50px]'}>
 				<HaasGroteskText
 					className={'font-medium text-[75px] text-center'}
 				>
@@ -16,7 +16,7 @@ const OurValues = () => {
 				</HaasGroteskText>
 				<span
 					className={
-						'text-center text-maingrey font-inter font-medium'
+						'text-center text-maingrey text-[22px] font-inter font-medium w-[70%]'
 					}
 				>
 					At North Terra, our values are more than words — they guide

@@ -1,6 +1,6 @@
 import React, { FC } from 'react'
 
-import { ActiveIndicator } from '@/components/ui/active-indicator'
+import { ActiveIndicatorWithVideo } from '@/components/ui/video-active-indicator'
 
 interface IProps {
 	onClick: (id: number) => void
@@ -14,15 +14,18 @@ const ActiveButton: FC<IProps> = ({ activeId, item, onClick }) => {
 	return (
 		<div
 			key={item.id}
-			className='flex items-center gap-[10px] cursor-pointer'
+			className='flex items-center gap-[10px] justify-between cursor-pointer'
 			onClick={() => onClick(item.id)}
 		>
-			<span className='font-inter text-[14px] font-medium'>
+			<span className='font-inter text-[14px] font-medium w-[16px]'>
 				#{item.id}
 			</span>
-			<ActiveIndicator
+
+			<ActiveIndicatorWithVideo
+				className='h-[35px] aspect-square'
 				isActive={activeId === item.id}
-				className='h-[35px]'
+				activeVideo='videos/AEA/Buttons/ProjectButtons/ProjectsCircleBlue.webm'
+				inactiveVideo='videos/AEA/Buttons/ProjectButtons/ProjectsCircleBlue.webm'
 			/>
 		</div>
 	)

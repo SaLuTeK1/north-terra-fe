@@ -3,12 +3,10 @@ import { FC, PropsWithChildren } from 'react'
 import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
 
 import { cn } from '@/lib/utils'
+import { IProjectHighlight } from '@/shared/interfaces/project-highlight.interface'
 
 interface IProps extends PropsWithChildren {
-	item: {
-		title: string
-		description: string
-	}
+	item: IProjectHighlight
 }
 
 const ProjectInfo: FC<IProps> = ({ item, children }) => {
@@ -23,14 +21,19 @@ const ProjectInfo: FC<IProps> = ({ item, children }) => {
 			>
 				{title}
 			</HaasGroteskText>
-			<p
-				style={{
-					lineHeight: '27px'
-				}}
-				className={'text-[22px] font-medium text-maingrey'}
-			>
-				{description}
-			</p>
+			<ul className={'list-disc pl-6'}>
+				{description.map((li, index) => (
+					<li
+						style={{
+							lineHeight: '27px'
+						}}
+						className={'text-[22px] font-medium text-maingrey'}
+						key={index + li}
+					>
+						{li}
+					</li>
+				))}
+			</ul>
 			<span>{children}</span>
 		</div>
 	)

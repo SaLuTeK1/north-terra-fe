@@ -3,7 +3,6 @@ import React from 'react'
 import { OurEquip } from '@/components/screens/AboutUs/OurEquip/OurEquip'
 import Introduction from '@/components/screens/MainPage/Introduction/Introduction'
 import OurCalculation from '@/components/screens/MainPage/OurCalculation/OurCalculation'
-import { OurRecommendations } from '@/components/screens/MainPage/OurServices/OurRecommendations'
 import OurServices from '@/components/screens/MainPage/OurServices/OurServices'
 import { OurValues } from '@/components/screens/MainPage/OurValues/OurValues'
 import ProjectHighlight from '@/components/screens/MainPage/ProjectHighlight/ProjectHighlight'
@@ -21,7 +20,7 @@ const MainPage = () => {
 			<OurServices />
 			<OurEquip />
 			<MoreAboutUs background={videoImage} />
-			<OurRecommendations />
+			{/*<OurRecommendations />*/}
 			<OurValues />
 			<FaQs />
 		</main>
