@@ -5,11 +5,8 @@ import React, { useMemo, useState } from 'react'
 import { ActiveButton } from '@/components/shared/ActiveButton/ActiveButton'
 import { CaseCard } from '@/components/shared/CaseCard/CaseCard'
 import { ProjectInfo } from '@/components/shared/ProjectInfo/ProjectInfo'
-import { CtaButton } from '@/components/ui/cta-button'
 import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
 import { VideoButton } from '@/components/ui/video-button'
-
-import { ArrowIcon } from '@/assets/icons/ArrowIcon'
 
 import { projects } from '@/configs/db'
 
