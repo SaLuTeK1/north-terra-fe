@@ -33,7 +33,7 @@ const CustomAccordion: FC<IProps> = ({ isActive, item, onToggle }) => {
 					</span>
 				</div>
 
-				<ArrowIcon color={'#1E458A'} ref={arrowRef} />
+				<ArrowIcon className={'fill-[#1E458A]'} ref={arrowRef} />
 			</div>
 
 			<div

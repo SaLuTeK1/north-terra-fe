@@ -15,7 +15,7 @@ const VacancyForm: FC<IProps> = () => {
 
 	return (
 		<form
-			className={'bg-main-blue flex flex-col gap-5'}
+			className={'bg-main-blue flex flex-col gap-5 z-20 py-5 px-[30px]'}
 			onSubmit={handleSubmit(handleApply)}
 		>
 			<span

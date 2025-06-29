@@ -9,7 +9,6 @@ export interface IRecommendation {
 }
 
 export interface ILocation {
-	id: number
 	location: string
 	image: string | StaticImageData
 	url: string

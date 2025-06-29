@@ -13,6 +13,7 @@ import { ourServices } from '@/configs/db'
 const ServicesPage = () => {
 	return (
 		<>
+			<div className={'bg-gray-500 h-[300px] w-full'}></div>
 			<div className={'mx-auto wrap'}>
 				<section
 					className={'grid grid-cols-3 gap-5 mb-[100px] mt-[50px]'}

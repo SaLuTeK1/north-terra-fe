@@ -59,7 +59,7 @@ const LetsTalkForm: FC = () => {
 					isLoading={isSubmitting}
 					disabled={isSubmitting}
 					type={'submit'}
-					className={'w-full grid place-content-center'}
+					className={'w-full flex items-center justify-center'}
 				>
 					Send a message
 					<Mail />

@@ -45,8 +45,6 @@
 }
 
 @theme inline {
-
-
     --color-main-blue: #1e458a;
     --color-main-bg: #fdfcf6;
     --color-secondary-blue: #6886b8;
@@ -92,6 +90,18 @@
     --radius-xl: calc(var(--radius) + 4px);
     --radius-10: .625rem;
 }
+
+@theme {
+    --shadow-main: 0 0 20px rgba(0, 0, 0, 0.25);
+    --shadow-main-tf: 0 0 10px 0 rgba(0, 0, 0, 0.25);
+}
+
+@layer utilities {
+    .shadow {
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
+    }
+}
+
 
 .wrap {
     width: 81.945%;

@@ -9,10 +9,11 @@ import { ILocation } from '@/shared/interfaces/recommendations.interface'
 interface IProps {
 	item: ILocation
 	className?: string
+	id?: number
 }
 
-const CaseCard: FC<IProps> = ({ item, className }) => {
-	const { id, image, location } = item
+const CaseCard: FC<IProps> = ({ item, className, id }) => {
+	const { image, location } = item
 	return (
 		<div
 			className={cn(
@@ -28,16 +29,18 @@ const CaseCard: FC<IProps> = ({ item, className }) => {
 				priority
 			/>
 
-			<span className='absolute top-5 left-5 text-white text-sm font-semibold z-10'>
+			<span className='absolute top-5 left-5 text-white text-[20px] font-inter font-semibold z-10'>
 				#{id}
 			</span>
 
-			<div className='absolute bottom-5 right-5 text-white text-sm z-10 space-y-1'>
+			<div className='absolute bottom-5 right-5 text-white text-sm z-10 space-y-1 max-w-[150px]'>
 				<div className='flex items-center gap-1'>
 					<GeoIcon />
 					<span className='uppercase text-xs'>Location</span>
 				</div>
-				<div className='font-semibold leading-tight'>{location}</div>
+				<div className='font-medium text-[22px]  font-inter'>
+					{location}
+				</div>
 			</div>
 		</div>
 	)
