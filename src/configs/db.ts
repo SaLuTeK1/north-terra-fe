@@ -1,5 +1,6 @@
 import Location from '@/assets/images/project1.png'
 
+import { IProject } from '@/shared/interfaces/project.interface'
 import { IVacancy } from '@/shared/interfaces/vacancies.interface'
 
 export const projects = [
@@ -59,69 +60,69 @@ export const ourEquip = [
 	{
 		id: 1,
 		name: 'caterpillar',
-		video: 'videos/AEA/OurEquipment/ConvertedWebm/Caterpillar.webm'
+		video: 'videos/OurEquipment/Caterpillar.webm'
 	},
 	{
 		id: 2,
 		name: 'komatsu',
-		video: 'videos/AEA/OurEquipment/ConvertedWebm/Kamatsu.webm'
+		video: 'videos/OurEquipment/Kamatsu.webm'
 	},
 	{
 		id: 3,
 		name: 'volvo',
-		video: 'videos/AEA/OurEquipment/ConvertedWebm/Volvo.webm'
+		video: 'videos/OurEquipment/Volvo.webm'
 	},
 	{
 		id: 4,
 		name: 'johndeere',
-		video: 'videos/AEA/OurEquipment/ConvertedWebm/JohnDeere.webm'
+		video: 'videos/OurEquipment/JohnDeere.webm'
 	},
 	{
 		id: 5,
 		name: 'topcon',
-		video: 'videos/AEA/OurEquipment/ConvertedWebm/Topcon.webm'
+		video: 'videos/OurEquipment/Topcon.webm'
 	},
 	{
 		id: 6,
 		name: 'agtech',
-		video: 'videos/AEA/OurEquipment/ConvertedWebm/Agtek.webm'
+		video: 'videos/OurEquipment/Agtek.webm'
 	}
 ]
 
 export const ourValues = [
 	{
 		id: 1,
-		video: 'videos/AEA/OurValues/ConvertedWebm/Integrity.webm',
+		video: 'videos/OurValues/Integrity.webm',
 		name: 'Integrity',
 		description: 'Honest work, clear communication, no shortcuts'
 	},
 	{
 		id: 2,
-		video: 'videos/AEA/OurValues/ConvertedWebm/Precision.webm',
+		video: 'videos/OurValues/Precision.webm',
 		name: 'Precision',
 		description: 'Attention to detail at every stage'
 	},
 	{
 		id: 3,
-		video: 'videos/AEA/OurValues/ConvertedWebm/Teamwork.webm',
+		video: 'videos/OurValues/Teamwork.webm',
 		name: 'Teamwork',
 		description: 'Collaboration drives every project’s success'
 	},
 	{
 		id: 6,
-		video: 'videos/AEA/OurValues/ConvertedWebm/Excellence.webm',
+		video: 'videos/OurValues/Excellence.webm',
 		name: 'Excellence',
 		description: 'Smart planning, smooth execution, zero waste'
 	},
 	{
 		id: 4,
-		video: 'videos/AEA/OurValues/ConvertedWebm/Discipline.webm',
+		video: 'videos/OurValues/Discipline.webm',
 		name: 'Discipline',
 		description: 'Precision, clarity, and high standards—always'
 	},
 	{
 		id: 5,
-		video: 'videos/AEA/OurValues/ConvertedWebm/Efficiency.webm',
+		video: 'videos/OurValues/Efficiency.webm',
 		name: 'Efficiency',
 		description:
 			'Order, responsibility, and steady execution define our daily work'
@@ -133,27 +134,33 @@ export const cardData = [
 		id: '1',
 		title: '1001+',
 		description:
-			'Successfully completed excavation and grading projects across the GTA'
+			'Successfully completed excavation and grading projects across the GTA',
+		bg: 'videos/ShowUp/1001+Client.webm'
 	},
 	{
 		id: '2',
 		title: '1996',
-		description: 'Founded — over two decades of earthworks experience'
+		description: 'Founded — over two decades of earthworks experience',
+		bg: 'videos/ShowUp/1996.webm'
 	},
 	{
 		id: '3',
 		title: '70+',
-		description: 'Heavy-duty machines in our fleet for any site size'
+		description: 'Heavy-duty machines in our fleet for any site size',
+		bg: 'videos/ShowUp/70+Machines.webm'
 	},
 	{
 		id: '4',
 		title: '2+',
-		description: 'Union members: LiUNA 506 & Operating Engineers 793'
+		description: 'Union members: LiUNA 506 & Operating Engineers 793',
+		bg: 'videos/ShowUp/2+Unions.webm'
 	},
 	{
 		id: '5',
 		title: '51+',
-		description: 'Skilled professionals committed to safe, accurate results'
+		description:
+			'Skilled professionals committed to safe, accurate results',
+		bg: 'videos/ShowUp/51+Workers.webm'
 	}
 ]
 
@@ -163,21 +170,21 @@ export const ourServices = [
 		title: 'Project Planning',
 		description:
 			'Site analysis, planning and coordination prepare the site in advance',
-		bg: 'videos/AEA/OurServices/Step-1.webm'
+		bg: 'videos/OurServices/Step-1.webm'
 	},
 	{
 		id: '2',
 		title: 'Earthworks Execution',
 		description:
 			'Excavation, backfilling, and grading progress with precision and safety',
-		bg: 'videos/AEA/OurServices/Step-2.webm'
+		bg: 'videos/OurServices/Step-2.webm'
 	},
 	{
 		id: '3',
 		title: 'Final Site Shaping',
 		description:
 			'Final grading and drainage control prepare the site for follow-up work',
-		bg: 'videos/AEA/OurServices/Step-3.webm'
+		bg: 'videos/OurServices/Step-3.webm'
 	}
 ]
 
@@ -390,5 +397,41 @@ export const vacancies: IVacancy[] = [
 		],
 		fullDescription:
 			'We need a supervisor with field experience to lead excavation teams. You will be responsible for daily task management, team oversight, and ensuring compliance with safety regulations and project timelines.'
+	}
+]
+
+export const mockProjects: IProject[] = [
+	{
+		id: '1',
+		name: 'Maple Logistics Center',
+		description:
+			'Over 100 acres of bulk excavation, stormwater infrastructure, and detailed site shaping — all delivered with precision and coordination.  Scope of Work: • Bulk excavation & cut/fill balancing • Deep footing excavation near live utilities • Stormwater pond construction  Key Challenge: Managing overland water-flow during storm events, while operating near existing services — with zero disruption and full safety compliance.',
+		area: {
+			location: 'Brampton, ON',
+			image: Location,
+			url: 'https://maps.google.com/?q=Brampton,ON'
+		}
+	},
+	{
+		id: '2',
+		name: 'Northern Gateway Industrial Zone',
+		description:
+			'Heavy industrial development with complex utility integration and large-scale excavation requirements.',
+		area: {
+			location: 'Edmonton, AB',
+			image: Location,
+			url: 'https://maps.google.com/?q=Edmonton,AB'
+		}
+	},
+	{
+		id: '3',
+		name: 'Innovation Campus Phase II',
+		description:
+			'Phase II expansion of the tech campus, including smart infrastructure and stormwater management systems.',
+		area: {
+			location: 'Waterloo, ON',
+			image: Location,
+			url: 'https://maps.google.com/?q=Waterloo,ON'
+		}
 	}
 ]

@@ -3,7 +3,7 @@ import { FC, PropsWithChildren } from 'react'
 import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
 
 import { cn } from '@/lib/utils'
-import { IProjectHighlight } from '@/shared/interfaces/project-highlight.interface'
+import { IProjectHighlight } from '@/shared/interfaces/project.interface'
 
 interface IProps extends PropsWithChildren {
 	item: IProjectHighlight
@@ -14,10 +14,9 @@ const ProjectInfo: FC<IProps> = ({ item, children }) => {
 	return (
 		<div className={cn('flex flex-col gap-5')}>
 			<HaasGroteskText
-				style={{
-					lineHeight: '55px'
-				}}
-				className={'text-[50px] font-medium'}
+				className={
+					'text-[32px] leading-[36px] md:leading-[55px] md:text-[50px] font-medium'
+				}
 			>
 				{title}
 			</HaasGroteskText>

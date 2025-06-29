@@ -42,7 +42,7 @@ const VacancyCard: FC<IProps> = ({ vacancy, isActive, onToggle }) => {
 					<HaasGroteskText className={'font-medium text-[35px]'}>
 						{title}
 					</HaasGroteskText>
-					<ArrowIcon color={'#1E458A'} ref={arrowRef} />
+					<ArrowIcon className={`fill-[#1E458A]}`} ref={arrowRef} />
 				</div>
 				<span className={'font-inter text-[22px] font-medium'}>
 					{smallDescription}

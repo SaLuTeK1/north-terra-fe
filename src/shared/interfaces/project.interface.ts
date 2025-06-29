@@ -6,3 +6,10 @@ export interface IProjectHighlight {
 	description: string[]
 	area: ILocation
 }
+
+export interface IProject {
+	id: string
+	name: string
+	description: string
+	area: ILocation
+}

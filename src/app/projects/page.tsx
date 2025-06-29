@@ -1,11 +1,3 @@
-import React from 'react'
+import ProjectsPage from '@/components/screens/ProjectsPage/ProjectsPage'
 
-const Page = () => {
-	return (
-		<div>
-			<div className={'bg-gray-500 h-[300px] w-full'}></div>
-		</div>
-	)
-}
-
-export default Page
+export default ProjectsPage

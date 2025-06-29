@@ -9,7 +9,7 @@ import ProjectHighlight from '@/components/screens/MainPage/ProjectHighlight/Pro
 import { FaQs } from '@/components/shared/FAQs/FAQs'
 import { MoreAboutUs } from '@/components/shared/MoreAboutUs/MoreAboutUs'
 
-import videoImage from '@/assets/images/Video.png'
+import videoImage from '@/assets/images/Hook.png'
 
 const MainPage = () => {
 	return (

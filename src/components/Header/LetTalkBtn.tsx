@@ -23,7 +23,7 @@ const LetTalkBtn: FC<IProps> = ({ item }) => {
 		>
 			<video
 				ref={videoRef}
-				src={'videos/AEA/Buttons/ConvertedWebm/ButtonLetsTalk.webm'}
+				src={'videos/Buttons/ButtonLetsTalkNew.webm'}
 				muted
 				playsInline
 				className='w-full h-full object-cover z-0'

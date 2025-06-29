@@ -17,7 +17,7 @@ const DigDipper = () => {
 
 	return (
 		<div
-			className='grid justify-between'
+			className='grid justify-between mb-[100px]'
 			style={{ gridTemplateColumns: '500px 580px' }}
 		>
 			<div className={'flex flex-col gap-5'}>

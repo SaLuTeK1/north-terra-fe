@@ -24,8 +24,8 @@ const ActiveButton: FC<IProps> = ({ activeId, item, onClick }) => {
 			<ActiveIndicatorWithVideo
 				className='h-[35px] aspect-square'
 				isActive={activeId === item.id}
-				activeVideo='videos/AEA/Buttons/ProjectButtons/ProjectsCircleBlue.webm'
-				inactiveVideo='videos/AEA/Buttons/ProjectButtons/ProjectsCircleBlue.webm'
+				activeVideo='videos/Buttons/ProjectsCircleBlueNew.webm'
+				inactiveVideo='videos/Buttons/ProjectsCircleWhiteNew.webm'
 			/>
 		</div>
 	)
