@@ -9,19 +9,19 @@ import { ourEquip } from '@/configs/db'
 
 const OurEquip: FC = () => {
 	return (
-		<div className='md:wrap md:mx-auto mx-4'>
+		<div className='max-w-max-wrap lg:w-wrap lg:mx-auto mx-4'>
 			<span className='flex flex-col items-center gap-5'>
-				<HaasGroteskText className='md:text-[75px] text-[40px] font-medium text-center'>
+				<HaasGroteskText className='lg:text-[75px] text-[40px] font-medium text-center'>
 					Our Equipment
 				</HaasGroteskText>
-				<span className='font-inter text-center w-full md:w-[72%] font-medium text-maingrey text-[22px] mb-[50px]'>
+				<span className='font-inter text-center w-full lg:w-[72%] font-medium text-maingrey text-[22px] mb-[50px]'>
 					We operate with industry-leading machinery and
 					software&#39;s to support accuracy and efficiency at every
 					stage.
 				</span>
 			</span>
 
-			<div className='grid md:grid-cols-3 grid-cols-1 md:grid-rows-2 gap-5 mb-[50px] md:mb-[100px]'>
+			<div className='grid lg:grid-cols-3 grid-cols-1 lg:grid-rows-2 gap-5 mb-[50px] lg:mb-[100px]'>
 				{ourEquip.map(i => (
 					<HoverVideoCard
 						className={'h-[200px]'}

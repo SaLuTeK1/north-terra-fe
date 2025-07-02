@@ -15,7 +15,7 @@ const ProjectInfo: FC<IProps> = ({ item, children }) => {
 		<div className={cn('flex flex-col gap-5')}>
 			<HaasGroteskText
 				className={
-					'text-[32px] leading-[36px] md:leading-[55px] md:text-[50px] font-medium'
+					'text-[32px] leading-[36px] lg:leading-[55px] lg:text-[50px] font-medium'
 				}
 			>
 				{title}

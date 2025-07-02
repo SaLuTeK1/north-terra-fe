@@ -14,7 +14,7 @@ const OurRecommendations: FC = () => {
 	const activeItem = ourRecommendations.find(i => i.id === activeId)!
 
 	return (
-		<div className={'wrap mx-auto flex flex-col gap-[50px] items-center'}>
+		<div className={'w-wrap mx-auto flex flex-col gap-[50px] items-center'}>
 			<HaasGroteskText className={'font-medium text-[75px] text-center'}>
 				Our Partners
 			</HaasGroteskText>

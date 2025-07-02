@@ -34,8 +34,8 @@ const Introduction = () => {
 		<div className='w-full h-[80vh] relative overflow-hidden'>
 			{/* Текст поверх відео */}
 			<div className='absolute z-10 text-white h-full flex flex-col items-center justify-center gap-6'>
-				<div className='hidden md:flex flex-row items-center gap-3.5'>
-					<span className='text-[#d9d9d9] md:text-[22px] text-[16px]'>
+				<div className='hidden lg:flex flex-row items-center gap-3.5'>
+					<span className='text-[#d9d9d9] lg:text-[22px] text-[16px]'>
 						Commercial & Residential Work
 					</span>
 					<span className='relative w-[40px] h-[30px]'>
@@ -47,7 +47,7 @@ const Introduction = () => {
 							alt='excavator'
 						/>
 					</span>
-					<span className='text-[#d9d9d9] md:text-[22px] text-[16px] flex items-center gap-1.5'>
+					<span className='text-[#d9d9d9] lg:text-[22px] text-[16px] flex items-center gap-1.5'>
 						Toronto Great
 						<svg
 							width='19'
@@ -82,7 +82,7 @@ const Introduction = () => {
 						Toronto Area
 					</span>
 				</div>
-				<div className='flex md:hidden flex-col items-center gap-3.5'>
+				<div className='flex lg:hidden flex-col items-center gap-3.5'>
 					<span className='relative w-[40px] h-[30px]'>
 						<Image
 							className='w-[40px] h-[30px]'
@@ -92,10 +92,10 @@ const Introduction = () => {
 							alt='excavator'
 						/>
 					</span>
-					<span className='text-[#d9d9d9] md:text-[22px] text-[16px]'>
+					<span className='text-[#d9d9d9] lg:text-[22px] text-[16px]'>
 						Commercial & Residential Work
 					</span>
-					<span className='text-[#d9d9d9] md:text-[22px] text-[16px] flex items-center gap-1.5'>
+					<span className='text-[#d9d9d9] lg:text-[22px] text-[16px] flex items-center gap-1.5'>
 						Toronto
 						<svg
 							width='19'
@@ -130,7 +130,7 @@ const Introduction = () => {
 						Great Toronto Area
 					</span>
 				</div>
-				<span className='text-[32px] md:text-5xl font-bold text-center w-full md:w-[60%]'>
+				<span className='text-[32px] lg:text-5xl font-bold text-center w-full md:w-[60%]'>
 					We Deliver Excavation, Grading & Remediation Services for
 					All Scales of Development
 				</span>
@@ -140,7 +140,7 @@ const Introduction = () => {
 			<div className='relative h-[80vh] w-full'>
 				<video
 					ref={videoRef}
-					src={'videos/AEA/HomePage/HomePageVideoFinal.webm'}
+					src={'videos/HomePageVideoFinal.webm'}
 					muted
 					autoPlay
 					loop

@@ -17,17 +17,17 @@ const FaQs: FC = () => {
 	return (
 		<div
 			className={
-				'mx-4 md:wrap md:mx-auto my-[50px] md:my-[100px] flex flex-col items-center'
+				'max-w-max-wrap mx-4 lg:w-wrap lg:mx-auto my-[50px] lg:my-[100px] flex flex-col items-center'
 			}
 		>
 			<HaasGroteskText
 				className={
-					'md:text-[75px] text-[40px] font-medium text-center '
+					'lg:text-[75px] text-[40px] font-medium text-center '
 				}
 			>
 				Frequently Asked Questions
 			</HaasGroteskText>
-			<div className={'grid grid-cols-1 gap-5 mt-[50px]'}>
+			<div className={'w-full grid grid-cols-1 gap-5 mt-[50px]'}>
 				{faqsSection.map(i => (
 					<CustomAccordion
 						key={i.id}

@@ -3,12 +3,10 @@
 import React from 'react'
 
 import { CustomAccordion } from '@/components/shared/Accordion/CustomAccordion'
-import { CtaButton } from '@/components/ui/cta-button'
 import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
+import { VideoButton } from '@/components/ui/video-button'
 
 import { useSingleToggle } from '@/hooks/useToggleCard'
-
-import PenIcon from '@/assets/icons/PenIcon'
 
 import { digDipper } from '@/configs/db'
 
@@ -17,23 +15,22 @@ const DigDipper = () => {
 
 	return (
 		<div
-			className='grid justify-between mb-[100px]'
+			className='flex flex-col lg:grid justify-between mb-[50px] lg:mb-[100px]'
 			style={{ gridTemplateColumns: '500px 580px' }}
 		>
 			<div className={'flex flex-col gap-5'}>
-				<HaasGroteskText className='text-[55px] font-medium'>
+				<HaasGroteskText className='text-[40px] lg:text-[55px] font-medium'>
 					Let&#39;s Dig dipper
 				</HaasGroteskText>
-				<p className='font-inter font-medium text-maingrey'>
+				<p className='text-[16px] lg:text-[20px] mb-4 lg:mb-0 font-inter font-medium text-maingrey'>
 					Every project is unique — but our process is always precise.
 					Explore each stage of our work in detail.
 				</p>
-				<CtaButton
-					className={'w-full flex items-center justify-center'}
-				>
-					Become a client
-					<PenIcon color={'#fff'} size={18} />
-				</CtaButton>
+				<VideoButton
+					link={'/'}
+					className={'hidden lg:flex w-full h-[55px]'}
+					video={'videos/Buttons/ButtonBecameClient.webm'}
+				/>
 			</div>
 			<div className='flex flex-col gap-5'>
 				{digDipper.map(i => (
@@ -45,6 +42,11 @@ const DigDipper = () => {
 					/>
 				))}
 			</div>
+			<VideoButton
+				link={'/'}
+				className={'flex mt-6 lg:hidden w-full h-[55px]'}
+				video={'videos/Buttons/ButtonBecameClient.webm'}
+			/>
 		</div>
 	)
 }

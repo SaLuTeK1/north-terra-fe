@@ -12,4 +12,5 @@ export interface IVacancyForm {
 	lastName: string
 	email: string
 	phoneNumber: string
+	files: File[]
 }

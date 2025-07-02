@@ -17,7 +17,7 @@ const FooterSectionItem: FC<IProps> = ({ item }) => {
 		<section>
 			<span
 				className={
-					'font-inter font-semibold text-secondary-grey uppercase text-[20px]'
+					'font-inter font-semibold text-secondary-grey uppercase text-[14px] md:text-[20px]'
 				}
 			>
 				{title}

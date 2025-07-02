@@ -355,6 +355,88 @@ export const faqsSection = [
 	}
 ]
 
+export const mockVacancyDescription = `
+  <p><strong>Position Overview:</strong></p>
+  <p>
+    The Construction Project Manager (CPM) will oversee and coordinate all aspects of excavation projects,
+    ensuring they are completed safely, efficiently, on time, and within budget. This role requires strong
+    leadership, communication, and problem-solving skills to manage teams, subcontractors, schedules,
+    budgets, and client relationships effectively. The ideal candidate has extensive experience in excavation
+    and construction project management.
+  </p>
+
+  <p><strong>Key Responsibilities:</strong></p>
+  <ul>
+    <li><strong>1. Project Planning and Coordination:</strong>
+      <ul>
+        <li>Develop comprehensive project plans, including schedules, resources, and budgets.</li>
+        <li>Coordinate with clients, engineers, and other stakeholders to define project scope and requirements.</li>
+        <li>Ensure proper permits, licenses, and documentation are obtained prior to project initiation.</li>
+      </ul>
+    </li>
+    <li><strong>2. Site Management and Supervision:</strong>
+      <ul>
+        <li>Oversee daily site operations, including earthmoving, grading, trenching, and other excavation tasks.</li>
+        <li>Monitor progress and ensure compliance with project specifications, safety standards, and local regulations.</li>
+        <li>Troubleshoot on-site challenges and implement effective solutions.</li>
+      </ul>
+    </li>
+    <li><strong>3. Team Leadership and Collaboration:</strong>
+      <ul>
+        <li>Supervise construction crews, subcontractors, and vendors.</li>
+        <li>Assign tasks, set performance expectations, and ensure proper training for team members.</li>
+        <li>Foster a positive, collaborative work environment focused on safety and quality.</li>
+      </ul>
+    </li>
+    <li><strong>4. Budget and Cost Management:</strong>
+      <ul>
+        <li>Prepare cost estimates and maintain control over project expenses.</li>
+        <li>Track and report financial performance, identifying potential overruns and cost-saving opportunities.</li>
+        <li>Approve invoices, change orders, and project-related expenses.</li>
+      </ul>
+    </li>
+    <li><strong>5. Health and Safety Compliance:</strong>
+      <ul>
+        <li>Enforce strict adherence to OSHA regulations and company safety policies.</li>
+        <li>Conduct regular safety meetings and inspections.</li>
+        <li>Address and mitigate risks to ensure a safe work environment.</li>
+      </ul>
+    </li>
+    <li><strong>6. Reporting and Communication:</strong>
+      <ul>
+        <li>Maintain clear and accurate records of project progress, budgets, and incidents.</li>
+        <li>Provide regular updates to clients and internal stakeholders.</li>
+        <li>Prepare and deliver post-project reports, including lessons learned and recommendations for improvement.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <p><strong>Qualifications:</strong></p>
+  <ul>
+    <li>Bachelor’s degree in Construction Management, Civil Engineering, or a related field (preferred).</li>
+    <li>5+ years of project management experience in excavation or heavy civil construction.</li>
+    <li>Proficiency in construction management software (e.g., Procore, PlanGrid) and scheduling tools (e.g., Microsoft Project, Primavera).</li>
+    <li>Strong understanding of excavation techniques, equipment, and safety standards.</li>
+    <li>Excellent communication, organizational, and leadership skills.</li>
+    <li>Ability to manage multiple projects and deadlines simultaneously.</li>
+  </ul>
+
+  <p><strong>Additional Requirements:</strong></p>
+  <ul>
+    <li>Valid driver’s license with a clean driving record.</li>
+    <li>Willingness to travel to project sites as needed.</li>
+    <li>Physical ability to inspect job sites and operate in outdoor environments.</li>
+  </ul>
+
+  <p><strong>Salary:</strong> Competitive, based on experience and qualifications.</p>
+  <p><strong>Pay:</strong> $65,000.00 - $105,000.00 per year</p>
+
+  <p><strong>Additional Pay:</strong> Bonus pay</p>
+  <p><strong>Schedule:</strong> Monday to Friday</p>
+  <p><strong>Work Location:</strong> Hybrid remote in Concord, ON L4K 1J5</p>
+`
+
+
 export const vacancies: IVacancy[] = [
 	{
 		id: '1',
@@ -367,8 +449,7 @@ export const vacancies: IVacancy[] = [
 			'On-site parking',
 			'Paid time off'
 		],
-		fullDescription:
-			'We are looking for a Construction Project Manager to oversee excavation projects from start to finish. This role involves planning, coordination, safety control, and budget supervision. Strong leadership and organizational skills required.'
+		fullDescription: mockVacancyDescription
 	},
 	{
 		id: '2',
@@ -377,8 +458,7 @@ export const vacancies: IVacancy[] = [
 			'Entry-level role with learning opportunities in construction projects.',
 		extortion: ['Bachelor Degree', '0-1 Year Experience', 'On Site'],
 		benefits: ['Mentorship program', 'Company events', 'Travel allowance'],
-		fullDescription:
-			'Join our engineering team to assist in on-site project management and planning. This position is ideal for recent graduates with technical knowledge and a desire to grow in a fast-paced construction environment.'
+		fullDescription: mockVacancyDescription
 	},
 	{
 		id: '3',
@@ -395,8 +475,7 @@ export const vacancies: IVacancy[] = [
 			'Performance bonuses',
 			'Work gear provided'
 		],
-		fullDescription:
-			'We need a supervisor with field experience to lead excavation teams. You will be responsible for daily task management, team oversight, and ensuring compliance with safety regulations and project timelines.'
+		fullDescription: mockVacancyDescription
 	}
 ]
 
@@ -404,34 +483,64 @@ export const mockProjects: IProject[] = [
 	{
 		id: '1',
 		name: 'Maple Logistics Center',
-		description:
-			'Over 100 acres of bulk excavation, stormwater infrastructure, and detailed site shaping — all delivered with precision and coordination.  Scope of Work: • Bulk excavation & cut/fill balancing • Deep footing excavation near live utilities • Stormwater pond construction  Key Challenge: Managing overland water-flow during storm events, while operating near existing services — with zero disruption and full safety compliance.',
+		smallDescription:
+			'Over 100 acres of bulk excavation, stormwater infrastructure, and detailed site shaping — all delivered with precision and coordination',
 		area: {
 			location: 'Brampton, ON',
 			image: Location,
 			url: 'https://maps.google.com/?q=Brampton,ON'
-		}
+		},
+		fullDescription: `<p><strong>Scope of Work:</strong></p>
+			<ul>
+			  <li>Bulk excavation &amp; cut/fill balancing</li>
+			  <li>Deep footing excavation near live utilities</li>
+			  <li>Stormwater pond construction</li>
+			</ul>
+			
+			<p><strong>Key Challenge:</strong><br />
+			Managing overland water-flow during storm events, while operating near existing services — with zero disruption and full safety compliance.</p>
+		`
 	},
 	{
 		id: '2',
 		name: 'Northern Gateway Industrial Zone',
-		description:
+		smallDescription:
 			'Heavy industrial development with complex utility integration and large-scale excavation requirements.',
 		area: {
 			location: 'Edmonton, AB',
 			image: Location,
 			url: 'https://maps.google.com/?q=Edmonton,AB'
-		}
+		},
+		fullDescription: `<p><strong>Scope of Work:</strong></p>
+			<ul>
+			  <li>Bulk excavation &amp; cut/fill balancing</li>
+			  <li>Deep footing excavation near live utilities</li>
+			  <li>Stormwater pond construction</li>
+			</ul>
+			
+			<p><strong>Key Challenge:</strong><br />
+			Managing overland water-flow during storm events, while operating near existing services — with zero disruption and full safety compliance.</p>
+		`
 	},
 	{
 		id: '3',
 		name: 'Innovation Campus Phase II',
-		description:
+		smallDescription:
 			'Phase II expansion of the tech campus, including smart infrastructure and stormwater management systems.',
 		area: {
 			location: 'Waterloo, ON',
 			image: Location,
 			url: 'https://maps.google.com/?q=Waterloo,ON'
-		}
+		},
+		fullDescription: `<p><strong>Scope of Work:</strong></p>
+			<ul>
+			  <li>Bulk excavation &amp; cut/fill balancing</li>
+			  <li>Deep footing excavation near live utilities</li>
+			  <li>Stormwater pond construction</li>
+			</ul>
+			
+			<p><strong>Key Challenge:</strong><br />
+			Managing overland water-flow during storm events, while operating near existing services — with zero disruption and full safety compliance.</p>
+		`
 	}
 ]

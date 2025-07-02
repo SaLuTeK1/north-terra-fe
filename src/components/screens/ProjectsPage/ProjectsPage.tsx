@@ -6,7 +6,7 @@ const ProjectsPage = () => {
 	return (
 		<div>
 			<div className={'bg-gray-500 h-[300px] w-full'}></div>
-			<div className={'wrap mx-auto'}>
+			<div className={'w-wrap mx-auto'}>
 				<ProjectsList />
 			</div>
 		</div>
