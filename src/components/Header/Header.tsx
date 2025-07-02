@@ -9,7 +9,7 @@ import { AvalorText } from '@/components/ui/avalor-text'
 
 import logo from '@/assets/images/logo.png'
 
-const navItems = [
+export const navItems = [
 	{ title: 'Services', link: '/services' },
 	{ title: 'Projects', link: '/projects' },
 	{ title: 'Careers', link: '/careers' },
@@ -29,13 +29,13 @@ const Header = () => {
 		>
 			<header
 				className={
-					'flex flex-row relative items-center justify-between mx-4 md:wrap md:m-auto pt-5 md:pt-[26px] pb-2.5'
+					'flex flex-row max-w-max-wrap relative items-center justify-between mx-4 lg:w-wrap lg:m-auto pt-5 lg:pt-[26px] pb-2.5'
 				}
 			>
 				<Link href={'/'} className={'flex items-center gap-4'}>
 					<span
 						className={
-							'flex relative w-[63px] md:w-[80px] h-[62px]'
+							'flex relative w-[44px] h-[40px] lg:w-[80px] lg:h-[62px]'
 						}
 					>
 						<Image
@@ -45,11 +45,11 @@ const Header = () => {
 							fill
 						/>
 					</span>
-					<AvalorText className={'text-[14px] md:text-[22px]'}>
+					<AvalorText className={'text-[14px] lg:text-[22px]'}>
 						North Terra
 					</AvalorText>
 				</Link>
-				<nav className={'hidden md:flex flex-row gap-7 items-center'}>
+				<nav className={'hidden lg:flex flex-row gap-7 items-center'}>
 					{navItems.map(navItem =>
 						navItem.link === '/lets-talk' ? (
 							<LetTalkBtn key={navItem.title} item={navItem} />
@@ -58,7 +58,7 @@ const Header = () => {
 						)
 					)}
 				</nav>
-				<BurgerButton className={'flex md:hidden'} />
+				<BurgerButton className={'flex lg:hidden'} />
 			</header>
 		</div>
 	)

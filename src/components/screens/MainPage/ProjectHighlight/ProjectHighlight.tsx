@@ -9,6 +9,7 @@ import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
 import { VideoButton } from '@/components/ui/video-button'
 
 import { projects } from '@/configs/db'
+import { cn } from '@/lib/utils'
 
 const ProjectHighlight = () => {
 	const [activeId, setActiveId] = useState(1)
@@ -28,15 +29,42 @@ const ProjectHighlight = () => {
 	return (
 		<div
 			className={
-				'mt-[50px] md:mt-[100px] flex flex-col gap-4 md:gap-[50px] items-center'
+				'  mt-[50px] lg:mt-[100px] flex flex-col gap-4 lg:gap-[50px] items-center'
 			}
 		>
 			<HaasGroteskText
-				className={'font-medium md:text-[75px] text-[40px] text-center'}
+				className={'font-medium lg:text-[75px] text-[40px] text-center'}
 			>
 				Our Projects
 			</HaasGroteskText>
-			<div className='mx-4 md:wrap grid grid-cols-1 md:grid-cols-[500px_584px] justify-between items-center md:mx-auto gap-6 md:gap-0'>
+			<div className='max-w-max-wrap mx-4 lg:w-wrap grid grid-cols-1 lg:grid-cols-[500px_584px] justify-between items-center lg:mx-auto gap-6 lg:gap-0'>
+				<div
+					className={
+						'grid grid-cols-3 grid-rows-1 gap-2.5  lg:hidden order-[-1]'
+					}
+				>
+					{projects.map(p => (
+						<div
+							className={cn(
+								'grid place-content-center rounded-10  w-full py-3.5',
+								activeItem.id === p.id
+									? 'gradient-bg'
+									: 'bg-white border'
+							)}
+							key={p.id}
+						>
+							<span
+								onClick={() => setActiveId(p.id)}
+								className={cn(
+									'font-inter font-semibold text-[18px]',
+									activeItem.id === p.id && 'text-white'
+								)}
+							>
+								Case #{p.id}
+							</span>
+						</div>
+					))}
+				</div>
 				<ProjectInfo item={activeItem}>
 					<VideoButton
 						link={''}
@@ -45,8 +73,8 @@ const ProjectHighlight = () => {
 					/>
 				</ProjectInfo>
 
-				<div className='relative order-[-1] flex items-center justify-between gap-5 h-full'>
-					<div className='hidden md:flex flex-col items-center justify-between gap-5'>
+				<div className='relative order-[-1] lg:order-1 flex items-center justify-between gap-5 h-full'>
+					<div className='hidden lg:flex flex-col items-center justify-between gap-5'>
 						{items.map(item => (
 							<ActiveButton
 								key={item.id}
@@ -59,7 +87,7 @@ const ProjectHighlight = () => {
 					<CaseCard
 						id={activeId}
 						item={activeItem.area}
-						className='w-full aspect-[340/304] md:w-[500px] md:h-full'
+						className='w-full aspect-[340/304] lg:w-[500px] lg:h-full'
 					/>
 				</div>
 			</div>

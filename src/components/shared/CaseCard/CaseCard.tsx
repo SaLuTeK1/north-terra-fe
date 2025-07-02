@@ -36,9 +36,11 @@ const CaseCard: FC<IProps> = ({ item, className, id }) => {
 			<div className='absolute bottom-5 right-5 text-white text-sm z-10 space-y-1 max-w-[150px]'>
 				<div className='flex items-center gap-1'>
 					<GeoIcon />
-					<span className='uppercase text-xs'>Location</span>
+					<span className='uppercase text-[14px] lg:text-xs text-secondary-grey'>
+						Location
+					</span>
 				</div>
-				<div className='font-medium text-[22px]  font-inter'>
+				<div className='font-medium text-[14px] lg:text-[22px]  font-inter'>
 					{location}
 				</div>
 			</div>

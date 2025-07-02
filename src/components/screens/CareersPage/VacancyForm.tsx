@@ -1,59 +1,142 @@
+'use client'
+
 import { FC } from 'react'
-import { useForm } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
+import { z } from 'zod'
+import { zodResolver } from '@hookform/resolvers/zod'
 
+import { FormFileDropzone } from '@/components/shared/DragForm/DragForm'
 import { Input } from '@/components/ui/input'
-
-import { IVacancyForm } from '@/shared/interfaces/vacancies.interface'
+import { VideoButton } from '@/components/ui/video-button'
 
 interface IProps {
 	className?: string
 }
 
+// 🔷 Схема валідації Zod
+const VacancyFormSchema = z.object({
+	firstName: z.string().min(1, 'First name is required'),
+	lastName: z.string().min(1, 'Last name is required'),
+	email: z.string().email('Invalid email'),
+	phoneNumber: z.string().min(1, 'Phone number is required'),
+	files: z.array(z.instanceof(File)).min(1, 'At least one file is required')
+})
+
+// 🔷 Тип, який буде використовувати форма
+type IVacancyForm = z.infer<typeof VacancyFormSchema>
+
 const VacancyForm: FC<IProps> = () => {
-	const { handleSubmit, register } = useForm<IVacancyForm>()
-	const handleApply = async () => {}
+	const {
+		handleSubmit,
+		register,
+		control,
+		formState: { isValid, errors }
+	} = useForm<IVacancyForm>({
+		resolver: zodResolver(VacancyFormSchema),
+		mode: 'onChange'
+	})
+
+	const handleApply = async (data: IVacancyForm) => {
+		console.log(data)
+		// submit to API here
+	}
 
 	return (
 		<form
-			className={'bg-main-blue flex flex-col gap-5 z-20 py-5 px-[30px]'}
+			className='bg-main-blue flex flex-col gap-5 z-20 py-5 px-[30px]'
 			onSubmit={handleSubmit(handleApply)}
 		>
-			<span
-				className={
-					'font-inter font-semibold text-[22px] text-white uppercase mb-1'
-				}
-			>
+			<span className='font-inter font-semibold text-[22px] text-white uppercase mb-1'>
 				Apply / additional content
 			</span>
-			<div className={'flex items-end w-full justify-between gap-5'}>
-				<Input
-					isWhite
-					className={''}
-					label={'Full name'}
-					placeholder={'First Name'}
-					{...register('firstName')}
-				/>
-				<Input
-					isWhite
-					className={''}
-					placeholder={'Last Name'}
-					{...register('lastName')}
-				/>
+
+			<div className='flex items-end w-full justify-between gap-5'>
+				<div className='w-full'>
+					<Input
+						isWhite
+						label='Full name'
+						placeholder='First Name'
+						{...register('firstName')}
+					/>
+					{errors.firstName && (
+						<p className='text-red-400 text-sm'>
+							{errors.firstName.message}
+						</p>
+					)}
+				</div>
+				<div className='w-full'>
+					<Input
+						isWhite
+						placeholder='Last Name'
+						{...register('lastName')}
+					/>
+					{errors.lastName && (
+						<p className='text-red-400 text-sm'>
+							{errors.lastName.message}
+						</p>
+					)}
+				</div>
 			</div>
-			<div className={'flex flex-row justify-between gap-5'}>
-				<Input
-					isWhite
-					label={'Email'}
-					placeholder={'info@northterra.ca'}
-					{...register('email')}
-				/>
-				<Input
-					isWhite
-					label={'Phone Number'}
-					placeholder={'(905) 760-9895'}
-					{...register('phoneNumber')}
-				/>
+
+			<div className='flex flex-row justify-between gap-5'>
+				<div className='w-full'>
+					<Input
+						isWhite
+						label='Email'
+						placeholder='info@northterra.ca'
+						{...register('email')}
+					/>
+					{errors.email && (
+						<p className='text-red-400 text-sm'>
+							{errors.email.message}
+						</p>
+					)}
+				</div>
+				<div className='w-full'>
+					<Input
+						isWhite
+						label='Phone Number'
+						placeholder='(905) 760-9895'
+						{...register('phoneNumber')}
+					/>
+					{errors.phoneNumber && (
+						<p className='text-red-400 text-sm'>
+							{errors.phoneNumber.message}
+						</p>
+					)}
+				</div>
 			</div>
+
+			{/* Dropzone */}
+			<Controller
+				control={control}
+				name='files'
+				defaultValue={[]}
+				render={({ field }) => (
+					<div className='w-full'>
+						<FormFileDropzone
+							value={field.value}
+							onChange={field.onChange}
+						/>
+						{errors.files && (
+							<p className='text-red-400 text-sm mt-2'>
+								{errors.files.message}
+							</p>
+						)}
+					</div>
+				)}
+			/>
+
+			{isValid ? (
+				<VideoButton
+					video='videos/Buttons/ButtonApplyNow.webm'
+					className='w-full h-[55px] shadow-main'
+				/>
+			) : (
+				<div className='w-full bg-gray-500 py-3 rounded text-white text-center'>
+					<span className={'font-inter font-light'}>Apply Now</span>
+				</div>
+			)}
 		</form>
 	)
 }

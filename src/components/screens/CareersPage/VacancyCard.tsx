@@ -80,9 +80,10 @@ const VacancyCard: FC<IProps> = ({ vacancy, isActive, onToggle }) => {
 						<h3 className='text-[22px] font-semibold font-inter text-main-blue uppercase'>
 							Full-Description
 						</h3>
-						<p className='whitespace-pre-line text-[17px] leading-relaxed'>
-							{fullDescription}
-						</p>
+						<div
+							className='prose prose-invert max-w-none text-[17px] leading-relaxed'
+							dangerouslySetInnerHTML={{ __html: fullDescription }}
+						/>
 					</div>
 				</div>
 				<VacancyForm />

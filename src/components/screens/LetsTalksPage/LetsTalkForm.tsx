@@ -1,12 +1,11 @@
 'use client'
 
-import { Mail } from 'lucide-react'
 import { FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 
-import { CtaButton } from '@/components/ui/cta-button'
 import { Input } from '@/components/ui/input'
 import { TextArea } from '@/components/ui/text-area'
+import { VideoButton } from '@/components/ui/video-button'
 
 import { ITalk } from '@/shared/interfaces/lets-talk.interface'
 
@@ -27,15 +26,21 @@ const LetsTalkForm: FC = () => {
 				onSubmit={handleSubmit(submit)}
 				className={'flex flex-col gap-5'}
 			>
-				<div className={'flex items-end w-full justify-between gap-5'}>
+				<div
+					className={
+						'flex lg:flex-row flex-col lg:items-end w-full lg:justify-between gap-5'
+					}
+				>
+					<span className={'lg:hidden font-inter text-[20px]'}>
+						Full name
+					</span>
 					<Input
-						className={''}
-						label={'Full name'}
+						className={'w-full'}
 						placeholder={'First Name'}
 						{...register('firstName')}
 					/>
 					<Input
-						className={''}
+						className={'w-full'}
 						placeholder={'Last Name'}
 						{...register('lastName')}
 					/>
@@ -55,15 +60,13 @@ const LetsTalkForm: FC = () => {
 					placeholder={'Leave your message here...'}
 					{...register('message')}
 				/>
-				<CtaButton
+				<VideoButton
 					isLoading={isSubmitting}
 					disabled={isSubmitting}
 					type={'submit'}
-					className={'w-full flex items-center justify-center'}
-				>
-					Send a message
-					<Mail />
-				</CtaButton>
+					video={'videos/Buttons/ButtonSendAMessage.webm'}
+					className={'w-full h-[55px]'}
+				/>
 			</form>
 		</div>
 	)

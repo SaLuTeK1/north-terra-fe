@@ -23,7 +23,7 @@ const InfoCard: FC<IProps> = ({ className, cardInfo, isBig }) => {
 	return (
 		<Card
 			className={cn(
-				'relative rounded-10 md:rounded-[20px] overflow-hidden',
+				'relative rounded-10 lg:rounded-[20px] overflow-hidden',
 				className
 			)}
 			onMouseEnter={handleMouseEnter}
@@ -43,20 +43,20 @@ const InfoCard: FC<IProps> = ({ className, cardInfo, isBig }) => {
 
 			<div
 				className={cn(
-					'relative h-full px-5 z-10 flex flex-col justify-between gap-6 md:gap-12',
-					bg ? 'py-5' : 'py-6'
+					'relative h-full px-4 lg:px-5 z-10 flex flex-col justify-between gap-6 lg:gap-12 ',
+					bg ? 'lg:py-5 py-4' : 'lg:py-6 py-4'
 				)}
 			>
 				<span>#{id}</span>
-				<div className={'flex flex-col gap-4 md:gap-0'}>
+				<div className={'flex flex-col gap-4 lg:gap-0'}>
 					<HaasGroteskText
-						className={'text-[32px] md:text-[55px] font-medium'}
+						className={'text-[32px] lg:text-[55px] font-medium'}
 					>
 						{title}
 					</HaasGroteskText>
 					<span
 						className={cn(
-							'font-medium text-[16px] font-inter leading-5 md:leading-[27px] md:text-[22px] text-maingrey',
+							'font-medium text-[16px] font-inter leading-5 lg:leading-[27px] lg:text-[22px] text-maingrey',
 							isBig && 'w-1/2'
 						)}
 					>

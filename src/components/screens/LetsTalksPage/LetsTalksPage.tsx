@@ -7,10 +7,18 @@ const LetsTalksPage = () => {
 	return (
 		<>
 			<div className={'bg-gray-500 h-[300px] w-full'}></div>
-			<div className={'wrap mx-auto my-[100px]'}>
-				<div className={'flex justify-between gap-5'}>
+			<div
+				className={'mx-4 lg:w-wrap lg:mx-auto my-[50px] lg:my-[100px]'}
+			>
+				<div
+					className={
+						'flex lg:flex-row flex-col justify-between gap-5'
+					}
+				>
 					<LetsTalkForm />
-					<div className={'bg-gray-500 flex-1'}></div>
+					<div
+						className={'bg-gray-500 w-full aspect-square lg:flex-1'}
+					></div>
 				</div>
 			</div>
 			<FaQs />

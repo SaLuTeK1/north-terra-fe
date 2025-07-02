@@ -22,13 +22,16 @@ const CustomAccordion: FC<IProps> = ({ isActive, item, onToggle }) => {
 	const { contentRef, arrowRef } = useToggleCard(isActive)
 
 	return (
-		<Card className='p-5 rounded-10 cursor-pointer' onClick={onToggle}>
+		<Card
+			className='p-3.5 lg:p-5 rounded-10 cursor-pointer'
+			onClick={onToggle}
+		>
 			<div className='flex flex-row items-center justify-between'>
 				<div className='flex flex-row items-center gap-4'>
-					<span className='gradient-text font-inter font-medium text-[20px]'>
+					<span className='gradient-text font-inter font-medium text-[16px] lg:text-[20px]'>
 						#{id}
 					</span>
-					<span className='font-inter font-medium text-[22px]'>
+					<span className='font-inter font-medium text-[16px] lg:text-[22px] pr-2 lg:pr-0'>
 						{name}
 					</span>
 				</div>
@@ -40,7 +43,7 @@ const CustomAccordion: FC<IProps> = ({ isActive, item, onToggle }) => {
 				ref={contentRef}
 				style={{ overflow: 'hidden', height: 0, opacity: 0 }}
 			>
-				<p className='font-inter font-medium text-[16px] text-maingrey'>
+				<p className='font-inter font-medium text-[16px] lg:text-[22px] text-maingrey '>
 					{description}
 				</p>
 			</div>
