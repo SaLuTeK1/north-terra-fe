@@ -10,6 +10,7 @@ import { VideoButton } from '@/components/ui/video-button'
 
 import { projects } from '@/configs/db'
 import { cn } from '@/lib/utils'
+import ProjectsCarousel from '@/components/screens/MainPage/ProjectHighlight/ProjectsCarousel'
 
 const ProjectHighlight = () => {
 	const [activeId, setActiveId] = useState(1)
@@ -37,7 +38,7 @@ const ProjectHighlight = () => {
 			>
 				Our Projects
 			</HaasGroteskText>
-			<div className='max-w-max-wrap mx-4 lg:w-wrap grid grid-cols-1 lg:grid-cols-[500px_584px] justify-between items-center lg:mx-auto gap-6 lg:gap-0'>
+			<div className='hidden md:flex max-w-max-wrap mx-4 lg:w-wrap lg:grid grid-cols-1 lg:grid-cols-[500px_584px] justify-between items-center lg:mx-auto gap-6 lg:gap-0'>
 				<div
 					className={
 						'grid grid-cols-3 grid-rows-1 gap-2.5  lg:hidden order-[-1]'
@@ -90,6 +91,9 @@ const ProjectHighlight = () => {
 						className='w-full aspect-[340/304] lg:w-[500px] lg:h-full'
 					/>
 				</div>
+			</div>
+			<div className={'md:hidden px-4 w-full  justify-between items-center'}>
+			<ProjectsCarousel/>
 			</div>
 		</div>
 	)

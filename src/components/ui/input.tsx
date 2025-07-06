@@ -15,7 +15,7 @@ const Input: FC<InputProps> = ({ label, className, isWhite, ...props }) => {
 				<label
 					htmlFor={props.id}
 					className={cn(
-						'font-inter text-[20px]',
+						'font-inter text-[14px] md:text-[20px]',
 						isWhite && 'text-white'
 					)}
 				>

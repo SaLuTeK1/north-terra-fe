@@ -43,14 +43,14 @@ const VacancyForm: FC<IProps> = () => {
 
 	return (
 		<form
-			className='bg-main-blue flex flex-col gap-5 z-20 py-5 px-[30px]'
+			className='bg-main-blue flex flex-col gap-5 z-20 py-5 px-4 md:px-[30px]'
 			onSubmit={handleSubmit(handleApply)}
 		>
-			<span className='font-inter font-semibold text-[22px] text-white uppercase mb-1'>
+			<span className='font-inter font-semibold text-[16px] md:text-[22px] text-white uppercase mb-1'>
 				Apply / additional content
 			</span>
 
-			<div className='flex items-end w-full justify-between gap-5'>
+			<div className='flex flex-col md:flex-row items-end w-full justify-between gap-5'>
 				<div className='w-full'>
 					<Input
 						isWhite
@@ -78,7 +78,7 @@ const VacancyForm: FC<IProps> = () => {
 				</div>
 			</div>
 
-			<div className='flex flex-row justify-between gap-5'>
+			<div className='flex flex-col md:flex-row justify-between gap-5'>
 				<div className='w-full'>
 					<Input
 						isWhite
@@ -108,6 +108,7 @@ const VacancyForm: FC<IProps> = () => {
 			</div>
 
 			{/* Dropzone */}
+			<span className={'font-inter text-[14px] md:text-[20px] text-white'}>Resume / Cover letter / Additional content</span>
 			<Controller
 				control={control}
 				name='files'

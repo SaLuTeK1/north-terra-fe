@@ -14,6 +14,7 @@ const ServicesPage = () => {
 	return (
 		<>
 			<div className={'bg-gray-500 h-[300px] w-full'}></div>
+
 			<div className={'mx-4 max-w-max-wrap lg:mx-auto lg:w-wrap'}>
 				<section className='mb-[50px] w-full lg:mb-[100px] mt-6 lg:mt-[50px]'>
 					{/* Mobile слайдер */}
