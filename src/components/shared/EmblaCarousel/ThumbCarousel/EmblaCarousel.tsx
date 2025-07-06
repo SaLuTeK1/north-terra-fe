@@ -65,7 +65,7 @@ const EmblaCarousel: React.FC<EmblaCarouselProps> = ({
 
 			<div className='overflow-hidden' ref={emblaMainRef}>
 				<div className='flex'>
-					{slides.map((item, index) => (
+					{slides.map((item) => (
 						<div
 							className='min-w-full pl-4 first:pl-0'
 							key={item.id}
