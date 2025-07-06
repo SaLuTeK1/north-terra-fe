@@ -6,7 +6,7 @@ const CareersPage = () => {
 	return (
 		<>
 			<div className={'bg-gray-500 h-[300px] w-full'}></div>
-			<div className={'w-wrap max-w-wrap mx-auto my-[100px]'}>
+			<div className={'px-4 md:w-wrap w-full md:max-w-wrap md:mx-auto my-[100px]'}>
 				<Vacancies />
 			</div>
 		</>

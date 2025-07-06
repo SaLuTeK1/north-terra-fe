@@ -31,7 +31,7 @@ const ProjectCard = ({
 			)}
 		>
 			<div className={'flex items-center justify-between'}>
-				<HaasGroteskText className={'font-medium text-[55px]'}>
+				<HaasGroteskText className={'font-medium text-[40px] md:text-[55px]'}>
 					{name}
 				</HaasGroteskText>
 				<ArrowIcon
@@ -46,7 +46,7 @@ const ProjectCard = ({
 			</div>
 			<p
 				className={cn(
-					'font-inter mt-5 font-medium text-[22px] text-maingrey transition-all duration-300 ease-in-out overflow-hidden',
+					'font-inter mt-5 font-medium text-[16px] md:text-[22px] text-maingrey transition-all duration-300 ease-in-out overflow-hidden',
 					isActive
 						? 'line-clamp-none max-h-[1000px]'
 						: 'line-clamp-2 max-h-[60px]'
@@ -57,12 +57,12 @@ const ProjectCard = ({
 
 			<div
 				ref={contentRef}
-				className='mt-5 font-inter text-[22px] text-maingrey prose prose-invert max-w-none'
+				className='mt-5 font-inter text-[16px] md:text-[22px] text-maingrey prose prose-invert max-w-none'
 				dangerouslySetInnerHTML={{ __html: fullDescription }}
 			/>
 			<div
 				className={
-					'relative w-full mt-5 h-[400px] rounded-10 shadow-[0_0_20px_rgba(0,0,0,0.25)]'
+					'relative w-full mt-5 aspect-[350/305] md:aspect-auto md:h-[400px] rounded-10 shadow-[0_0_20px_rgba(0,0,0,0.25)]'
 				}
 			>
 				<Image

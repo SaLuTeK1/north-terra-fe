@@ -441,7 +441,7 @@ export const vacancies: IVacancy[] = [
 	{
 		id: '1',
 		title: 'Construction Site Coordinator',
-		smallDescription: 'DescDescDescDescDescDescDescDescDescDesc.',
+		smallDescription: 'DescDescDescDescDe scDescDescDescDescDesc.',
 		extortion: ['Bachelor Degree', '2-3 Years Experience', 'On Site'],
 		benefits: [
 			'Company events',
