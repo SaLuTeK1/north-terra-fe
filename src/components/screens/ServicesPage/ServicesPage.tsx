@@ -9,11 +9,12 @@ import { MoreAboutUs } from '@/components/shared/MoreAboutUs/MoreAboutUs'
 import videoImage from '@/assets/images/Video.png'
 
 import { ourServices } from '@/configs/db'
+import { HeaderImage } from '@/components/shared/HeaderImage/HeaderImage'
 
 const ServicesPage = () => {
 	return (
 		<>
-			<div className={'bg-gray-500 h-[300px] w-full'}></div>
+			<HeaderImage text={'What We Do?'} url={'/images/HeaderImages/HeaderPicture2.jpg'} objectPosition={'center'}/>
 
 			<div className={'mx-4 max-w-max-wrap lg:mx-auto lg:w-wrap'}>
 				<section className='mb-[50px] w-full lg:mb-[100px] mt-6 lg:mt-[50px]'>

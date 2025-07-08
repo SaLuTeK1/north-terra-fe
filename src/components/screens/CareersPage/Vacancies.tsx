@@ -6,9 +6,9 @@ import { VacancyCard } from '@/components/screens/CareersPage/VacancyCard'
 
 import { useSingleToggle } from '@/hooks/useToggleCard'
 
-import { vacancies } from '@/configs/db'
+import { IVacancy } from '@/shared/interfaces/vacancies.interface'
 
-const Vacancies = () => {
+const Vacancies = ({vacancies}: { vacancies: IVacancy[] }) => {
 	const { toggle, isActive } = useSingleToggle<string>('1')
 
 	return (
