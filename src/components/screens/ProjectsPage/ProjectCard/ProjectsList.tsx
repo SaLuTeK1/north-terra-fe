@@ -6,13 +6,17 @@ import { ProjectCard } from '@/components/screens/ProjectsPage/ProjectCard/Proje
 
 import { useSingleToggle } from '@/hooks/useToggleCard'
 
-import { mockProjects } from '@/configs/db'
+import { IProject } from '@/shared/interfaces/project.interface'
 
-const ProjectsList = () => {
+interface IProps {
+	projects: IProject[]
+}
+
+const ProjectsList = ({ projects }: IProps) => {
 	const { toggle, isActive } = useSingleToggle<string>('1')
 	return (
 		<div className={'mt-10'}>
-			{mockProjects.map(project => (
+			{projects.map(project => (
 				<ProjectCard
 					key={project.id}
 					data={project}

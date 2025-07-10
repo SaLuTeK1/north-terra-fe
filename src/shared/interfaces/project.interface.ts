@@ -11,6 +11,7 @@ export interface IProject {
 	id: string
 	name: string
 	smallDescription: string
+	showOfDescription: string
 	area: ILocation
 	fullDescription: string
 }

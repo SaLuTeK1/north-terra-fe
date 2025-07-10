@@ -13,7 +13,7 @@ interface IProps {
 }
 
 const CaseCard: FC<IProps> = ({ item, className, id }) => {
-	const { image, location } = item
+	const { images, location } = item
 	return (
 		<div
 			className={cn(
@@ -22,7 +22,7 @@ const CaseCard: FC<IProps> = ({ item, className, id }) => {
 			)}
 		>
 			<Image
-				src={image}
+				src={images[0]}
 				alt={location}
 				fill
 				style={{ objectFit: 'cover' }}

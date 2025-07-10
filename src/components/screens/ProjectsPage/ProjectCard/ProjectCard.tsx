@@ -67,7 +67,7 @@ const ProjectCard = ({
 			>
 				<Image
 					className={'rounded-10'}
-					src={area.image}
+					src={area.images[0]}
 					alt={area.location}
 					fill
 					objectFit={'cover'}

@@ -10,13 +10,16 @@ import { FaQs } from '@/components/shared/FAQs/FAQs'
 import { MoreAboutUs } from '@/components/shared/MoreAboutUs/MoreAboutUs'
 
 import videoImage from '@/assets/images/Hook.png'
+import { projectsService } from '@/services/projects.service'
 
-const MainPage = () => {
+const MainPage = async () => {
+	const projectRes = await projectsService.getFeatured()
+
 	return (
 		<main className={'h-full'}>
 			<Introduction />
 			<OurCalculation />
-			<ProjectHighlight />
+			<ProjectHighlight projects={projectRes.data}/>
 			<OurServices />
 			<OurEquip />
 			<MoreAboutUs background={videoImage} />

@@ -94,7 +94,7 @@ const VacancyCard: FC<IProps> = ({ vacancy, isActive, onToggle }) => {
 						/>
 					</div>
 				</div>
-				<VacancyForm />
+				<VacancyForm vacancyId={vacancy.id}/>
 			</div>
 		</Card>
 	)

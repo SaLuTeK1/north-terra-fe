@@ -8,24 +8,24 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { FormFileDropzone } from '@/components/shared/DragForm/DragForm'
 import { Input } from '@/components/ui/input'
 import { VideoButton } from '@/components/ui/video-button'
+import { vacanciesService } from '@/services/vacancies.service'
 
 interface IProps {
 	className?: string
+	vacancyId: string
 }
 
-// 🔷 Схема валідації Zod
 const VacancyFormSchema = z.object({
 	firstName: z.string().min(1, 'First name is required'),
-	lastName: z.string().min(1, 'Last name is required'),
+	secondName: z.string().min(1, 'Last name is required'),
 	email: z.string().email('Invalid email'),
 	phoneNumber: z.string().min(1, 'Phone number is required'),
 	files: z.array(z.instanceof(File)).min(1, 'At least one file is required')
 })
 
-// 🔷 Тип, який буде використовувати форма
 type IVacancyForm = z.infer<typeof VacancyFormSchema>
 
-const VacancyForm: FC<IProps> = () => {
+const VacancyForm: FC<IProps> = ({vacancyId}) => {
 	const {
 		handleSubmit,
 		register,
@@ -37,8 +37,19 @@ const VacancyForm: FC<IProps> = () => {
 	})
 
 	const handleApply = async (data: IVacancyForm) => {
-		console.log(data)
-		// submit to API here
+		const formData = new FormData()
+
+		formData.append('firstName', data.firstName)
+		formData.append('secondName', data.secondName)
+		formData.append('email', data.email)
+		formData.append('phoneNumber', data.phoneNumber)
+
+		data.files.forEach((file: File) => {
+			formData.append('files', file)
+		})
+
+		const res = await vacanciesService.apply(vacancyId, formData)
+		console.log(res)
 	}
 
 	return (
@@ -68,11 +79,11 @@ const VacancyForm: FC<IProps> = () => {
 					<Input
 						isWhite
 						placeholder='Last Name'
-						{...register('lastName')}
+						{...register('secondName')}
 					/>
-					{errors.lastName && (
+					{errors.secondName && (
 						<p className='text-red-400 text-sm'>
-							{errors.lastName.message}
+							{errors.secondName.message}
 						</p>
 					)}
 				</div>

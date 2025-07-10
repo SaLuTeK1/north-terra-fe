@@ -2,28 +2,35 @@
 
 import React, { useMemo, useState } from 'react'
 
+import ProjectsCarousel from '@/components/screens/MainPage/ProjectHighlight/ProjectsCarousel'
 import { ActiveButton } from '@/components/shared/ActiveButton/ActiveButton'
 import { CaseCard } from '@/components/shared/CaseCard/CaseCard'
 import { ProjectInfo } from '@/components/shared/ProjectInfo/ProjectInfo'
 import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
 import { VideoButton } from '@/components/ui/video-button'
 
-import { projects } from '@/configs/db'
 import { cn } from '@/lib/utils'
-import ProjectsCarousel from '@/components/screens/MainPage/ProjectHighlight/ProjectsCarousel'
+import { IProject } from '@/shared/interfaces/project.interface'
 
-const ProjectHighlight = () => {
-	const [activeId, setActiveId] = useState(1)
+interface IProps {
+	projects: IProject[]
+}
+
+const ProjectHighlight = ({ projects }: IProps) => {
+	const [activeId, setActiveId] = useState<{ id: string; index: number }>({
+		id: projects[0].id,
+		index: 1
+	})
 
 	const activeItem = useMemo(() => {
-		return projects.find(p => p.id === activeId)!
+		return projects.find(p => p.id === activeId.id)!
 	}, [activeId])
 
 	const items = useMemo(() => {
 		return projects.map(p => ({
 			id: p.id,
 			name: p.area.location,
-			image: p.area.image
+			image: p.area.images[0]
 		}))
 	}, [])
 
@@ -44,7 +51,7 @@ const ProjectHighlight = () => {
 						'grid grid-cols-3 grid-rows-1 gap-2.5  lg:hidden order-[-1]'
 					}
 				>
-					{projects.map(p => (
+					{projects.map((p, index) => (
 						<div
 							className={cn(
 								'grid place-content-center rounded-10  w-full py-3.5',
@@ -55,13 +62,15 @@ const ProjectHighlight = () => {
 							key={p.id}
 						>
 							<span
-								onClick={() => setActiveId(p.id)}
+								onClick={() =>
+									setActiveId({ id: p.id, index: index + 1 })
+								}
 								className={cn(
 									'font-inter font-semibold text-[18px]',
 									activeItem.id === p.id && 'text-white'
 								)}
 							>
-								Case #{p.id}
+								Case #{index}
 							</span>
 						</div>
 					))}
@@ -76,25 +85,30 @@ const ProjectHighlight = () => {
 
 				<div className='relative order-[-1] lg:order-1 flex items-center justify-between gap-5 h-full'>
 					<div className='hidden lg:flex flex-col items-center justify-between gap-5'>
-						{items.map(item => (
+						{items.map((item, index) => (
 							<ActiveButton
 								key={item.id}
-								activeId={activeId}
+								activeId={{ id: activeId.id, index: index + 1 }}
 								item={item}
-								onClick={() => setActiveId(item.id)}
+								onClick={() =>
+									setActiveId({
+										id: item.id,
+										index: index + 1
+									})
+								}
 							/>
 						))}
 					</div>
 					<CaseCard
-						id={activeId}
+						id={activeId.index}
 						item={activeItem.area}
 						className='w-full aspect-[340/304] lg:w-[500px] lg:h-full'
 					/>
 				</div>
 			</div>
-			<div className={'md:hidden px-4 w-full  justify-between items-center'}>
-			<ProjectsCarousel/>
-			</div>
+			{/*<div className={'md:hidden px-4 w-full  justify-between items-center'}>*/}
+			{/*<ProjectsCarousel/>*/}
+			{/*</div>*/}
 		</div>
 	)
 }
