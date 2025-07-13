@@ -9,7 +9,7 @@ const OurServices = () => {
 	return (
 		<div
 			className={
-				'mx-4 max-w-max-wrap flex flex-col items-center mt-[50px] lg:mt-[100px] lg:w-wrap lg:mx-auto'
+				'mx-4 max-w-max-wrap flex flex-col items-center mt-[50px] md:mt-[100px] md:w-wrap md:mx-auto'
 			}
 		>
 			<HaasGroteskText
@@ -34,7 +34,7 @@ const OurServices = () => {
 				</div>
 
 				{/* Desktop grid */}
-				<div className='hidden md:grid grid-cols-1 lg:grid-cols-3 gap-5'>
+				<div className='hidden md:grid md:grid-cols-3 gap-5'>
 					{ourServices.map(service => (
 						<InfoCard
 							key={service.id}

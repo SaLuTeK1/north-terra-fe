@@ -14,15 +14,13 @@ const FooterSectionItem: FC<IProps> = ({ item }) => {
 	const { title } = item
 
 	return (
-		<section>
 			<span
 				className={
-					'font-inter font-semibold text-secondary-grey uppercase text-[14px] md:text-[20px]'
+					'flex font-inter font-semibold text-secondary-grey uppercase text-[14px] md:text-[16px] lg:text-[20px]'
 				}
 			>
 				{title}
 			</span>
-		</section>
 	)
 }
 

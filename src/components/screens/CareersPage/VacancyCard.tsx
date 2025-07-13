@@ -68,7 +68,11 @@ const VacancyCard: FC<IProps> = ({ vacancy, isActive, onToggle }) => {
 			</div>
 			<div
 				ref={contentRef}
-				style={{ overflow: 'hidden', height: 0, opacity: 0 }}
+				style={
+					isActive
+						? { overflow: 'hidden' }
+						: { overflow: 'hidden', height: 0, opacity: 0, display: 'none' }
+				}
 			>
 				<div className={'py-5 px-4 md:px-[30px]'}>
 					{benefits?.length > 0 && (

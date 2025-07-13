@@ -13,12 +13,12 @@ const LetsTalksPage = () => {
 			>
 				<div
 					className={
-						'flex lg:flex-row flex-col justify-between gap-5'
+						'flex md:flex-row flex-col justify-between gap-5'
 					}
 				>
 					<LetsTalkForm />
 					<div
-						className={'bg-gray-500 w-full aspect-square lg:flex-1'}
+						className={'bg-gray-500 w-full aspect-square md:flex-1'}
 					></div>
 				</div>
 			</div>

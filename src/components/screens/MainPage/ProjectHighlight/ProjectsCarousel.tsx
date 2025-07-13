@@ -7,14 +7,14 @@ import EmblaCarousel from '@/components/shared/EmblaCarousel/ThumbCarousel/Embla
 import { ProjectInfo } from '@/components/shared/ProjectInfo/ProjectInfo'
 import { VideoButton } from '@/components/ui/video-button'
 
-import { projects } from '@/configs/db'
 import { cn } from '@/lib/utils'
+import { IProject } from '@/shared/interfaces/project.interface'
 
-const ProjectsCarousel = () => {
+const ProjectsCarousel = ({projects}:{projects:IProject[]}) => {
 	return (
 		<div className={''}>
 			<EmblaCarousel
-				renderThumb={(item, active, onClick) => (
+				renderThumb={(item, active,index, onClick) => (
 					<div
 						className={cn(
 							'grid place-content-center transition rounded-10 w-full py-3.5',
@@ -29,14 +29,14 @@ const ProjectsCarousel = () => {
 								active && 'text-white'
 							)}
 						>
-							Case #{item.id}
+							Case #{index+1}
 						</span>
 					</div>
 				)}
-				renderSlide={item => (
+				renderSlide={(item, index) => (
 					<>
 						<CaseCard
-							id={item.id}
+							id={index+1}
 							item={item.area}
 							className='w-full mb-6 aspect-[340/304] lg:w-[500px] lg:h-full'
 						/>

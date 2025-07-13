@@ -66,7 +66,7 @@ const FooterSocials: FC = () => {
 							{social.icon}
 							<Link
 								className={
-									'font-inter text-white text-[14px] md:text-[22px]'
+									'font-inter text-white text-[14px] md:text-[16px] lg:text-[20px]'
 								}
 								href={social.href}
 							>
@@ -79,7 +79,7 @@ const FooterSocials: FC = () => {
 			<div className={'flex flex-col gap-5 mt-4 md:mt-0'}>
 				<span
 					className={
-						'text-secondary-grey font-inter font-semibold uppercase text-[14px] md:text-[20px]'
+						'text-secondary-grey font-inter font-semibold uppercase text-[14px] md:text-[16px] lg:text-[20px]'
 					}
 				>
 					HQ Address
@@ -88,7 +88,7 @@ const FooterSocials: FC = () => {
 					<GeoIcon size={isPhone ? 23 : 38} />
 					<span
 						className={
-							'font-inter text-white text-[14px] md:text-[22px]'
+							'font-inter text-white text-[14px] md:text-[16px] lg:text-[20px]'
 						}
 					>
 						421 Bowes Rd, Concord, {!isPhone && <br />} ON L4K 1J5

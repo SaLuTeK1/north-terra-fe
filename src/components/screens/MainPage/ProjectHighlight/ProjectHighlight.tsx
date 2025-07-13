@@ -45,10 +45,10 @@ const ProjectHighlight = ({ projects }: IProps) => {
 			>
 				Our Projects
 			</HaasGroteskText>
-			<div className='hidden md:flex max-w-max-wrap mx-4 lg:w-wrap lg:grid grid-cols-1 lg:grid-cols-[500px_584px] justify-between items-center lg:mx-auto gap-6 lg:gap-0'>
+			<div className='hidden max-w-max-wrap w-wrap md:grid grid-cols-2 justify-between items-center mx-auto gap-6'>
 				<div
 					className={
-						'grid grid-cols-3 grid-rows-1 gap-2.5  lg:hidden order-[-1]'
+						'grid grid-cols-3 grid-rows-1 gap-2.5  md:hidden order-[-1]'
 					}
 				>
 					{projects.map((p, index) => (
@@ -83,8 +83,8 @@ const ProjectHighlight = ({ projects }: IProps) => {
 					/>
 				</ProjectInfo>
 
-				<div className='relative order-[-1] lg:order-1 flex items-center justify-between gap-5 h-full'>
-					<div className='hidden lg:flex flex-col items-center justify-between gap-5'>
+				<div className='relative order-[-1] md:order-1 flex items-center justify-between gap-5 h-full'>
+					<div className='hidden md:flex flex-col items-center justify-between gap-5'>
 						{items.map((item, index) => (
 							<ActiveButton
 								key={item.id}
@@ -102,13 +102,13 @@ const ProjectHighlight = ({ projects }: IProps) => {
 					<CaseCard
 						id={activeId.index}
 						item={activeItem.area}
-						className='w-full aspect-[340/304] lg:w-[500px] lg:h-full'
+						className='w-full aspect-[340/304] md:w-[500px] lg:h-full'
 					/>
 				</div>
 			</div>
-			{/*<div className={'md:hidden px-4 w-full  justify-between items-center'}>*/}
-			{/*<ProjectsCarousel/>*/}
-			{/*</div>*/}
+			<div className={'md:hidden px-4 w-full  justify-between items-center'}>
+			<ProjectsCarousel projects={projects}/>
+			</div>
 		</div>
 	)
 }

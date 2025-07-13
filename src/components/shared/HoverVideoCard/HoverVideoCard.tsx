@@ -42,12 +42,12 @@ const HoverVideoCard: FC<{
 				</span>
 				{name && description && (
 					<div className={'flex flex-col gap-4'}>
-						<HaasGroteskText className={'text-[55px] font-medium'}>
+						<HaasGroteskText className={'text-[32px] lg:text-[55px] font-medium'}>
 							{name}
 						</HaasGroteskText>
 						<span
 							className={
-								'font-inter text-maingrey font-medium text-[22px]'
+								'font-inter text-maingrey font-medium text-[16px] lg:text-[22px]'
 							}
 						>
 							{description}

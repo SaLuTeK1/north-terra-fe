@@ -39,12 +39,14 @@ const Introduction = () => {
 						Commercial & Residential Work
 					</span>
 					<span className='relative w-[40px] h-[30px]'>
-						<Image
-							className='w-[40px] h-[30px]'
-							height={1000}
-							width={1000}
-							src={excavator}
-							alt='excavator'
+						<video
+							ref={videoRef}
+							src={'videos/Icons/Scoop.webm'}
+							muted
+							autoPlay
+							loop
+							playsInline
+							className='w-full h-full object-cover z-0'
 						/>
 					</span>
 					<span className='text-[#d9d9d9] lg:text-[22px] text-[16px] flex items-center gap-1.5'>
@@ -84,12 +86,14 @@ const Introduction = () => {
 				</div>
 				<div className='flex lg:hidden flex-col items-center gap-3.5'>
 					<span className='relative w-[40px] h-[30px]'>
-						<Image
-							className='w-[40px] h-[30px]'
-							height={1000}
-							width={1000}
-							src={excavator}
-							alt='excavator'
+						<video
+							ref={videoRef}
+							src={'videos/Icons/Scoop.webm'}
+							muted
+							autoPlay
+							loop
+							playsInline
+							className='w-full h-full object-cover z-0'
 						/>
 					</span>
 					<span className='text-[#d9d9d9] lg:text-[22px] text-[16px]'>

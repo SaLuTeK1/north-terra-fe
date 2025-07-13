@@ -27,7 +27,7 @@ const ProjectCard = ({
 				'py-5 transition',
 				isActive
 					? 'border-t-[3px] border-black'
-					: 'border-t border-main-grey-2'
+					: 'border-t-[2px] border-maingrey'
 			)}
 		>
 			<div className={'flex items-center justify-between'}>

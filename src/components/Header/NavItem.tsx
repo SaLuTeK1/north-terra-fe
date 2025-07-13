@@ -30,7 +30,7 @@ const NavItem: FC<Props> = ({ item }) => {
 			className={cn(
 				isLetsTalk &&
 					'border border-secondary-blue py-2.5 px-4 rounded-10 text-secondary-blue flex flex-row items-center gap-2',
-				'font-inter text-[20px] font-medium',
+				'font-inter text-[1.25rem] md:text-[20px] font-medium',
 				isActive && 'gradient-text'
 			)}
 		>

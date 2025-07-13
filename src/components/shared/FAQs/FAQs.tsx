@@ -17,7 +17,7 @@ const FaQs: FC = () => {
 	return (
 		<div
 			className={
-				'max-w-max-wrap mx-4 lg:w-wrap lg:mx-auto my-[50px] lg:my-[100px] flex flex-col items-center'
+				'max-w-max-wrap mx-4 md:w-wrap md:mx-auto my-[50px] md:my-[100px] flex flex-col items-center'
 			}
 		>
 			<HaasGroteskText

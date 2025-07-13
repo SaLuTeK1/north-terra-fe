@@ -15,20 +15,19 @@ const DigDipper = () => {
 
 	return (
 		<div
-			className='flex flex-col lg:grid justify-between mb-[50px] lg:mb-[100px]'
-			style={{ gridTemplateColumns: '500px 580px' }}
+			className='flex flex-col md:grid md:grid-cols-2 md:gap-[10%] justify-between mb-[50px] lg:mb-[100px]'
 		>
-			<div className={'flex flex-col gap-5'}>
+			<div className={'flex w-full flex-col gap-5'}>
 				<HaasGroteskText className='text-[40px] lg:text-[55px] font-medium'>
 					Let&#39;s Dig dipper
 				</HaasGroteskText>
-				<p className='text-[16px] lg:text-[20px] mb-4 lg:mb-0 font-inter font-medium text-maingrey'>
+				<p className='text-[14px] md:text-[16px] lg:text-[20px] mb-4 lg:mb-0 font-inter font-medium text-maingrey'>
 					Every project is unique — but our process is always precise.
 					Explore each stage of our work in detail.
 				</p>
 				<VideoButton
 					link={'/'}
-					className={'hidden lg:flex w-full h-[55px]'}
+					className={'hidden md:flex w-full h-[55px]'}
 					video={'videos/Buttons/ButtonBecameClient.webm'}
 				/>
 			</div>
@@ -44,7 +43,7 @@ const DigDipper = () => {
 			</div>
 			<VideoButton
 				link={'/'}
-				className={'flex mt-6 lg:hidden w-full h-[55px]'}
+				className={'flex mt-6 md:hidden w-full h-[55px]'}
 				video={'videos/Buttons/ButtonBecameClient.webm'}
 			/>
 		</div>
