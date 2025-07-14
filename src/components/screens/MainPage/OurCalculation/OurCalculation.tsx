@@ -6,6 +6,7 @@ import YCarousel from '@/components/shared/EmblaCarousel/YCarousel/YCarousel'
 import { InfoCard } from '@/components/shared/InfoCard/InfoCard'
 
 import { cardData } from '@/configs/db'
+import { ICard } from '@/shared/interfaces/info.card.interface'
 
 const OurCalculation = () => {
 	return (
@@ -21,9 +22,14 @@ const OurCalculation = () => {
 				<InfoCard cardInfo={cardData[4]} className='md:col-span-2' />
 			</div>
 			<div className={'md:hidden mt-[100px] mx-4'}>
-				<YCarousel
+				<YCarousel<ICard>
+					slideClassName={'h-[220px]'}
 					slides={cardData}
-					renderSlide={card => <InfoCard cardInfo={card} />}
+					renderSlide={card => (
+						<div className={'p-4'}>
+							<InfoCard cardInfo={card} />
+						</div>
+					)}
 				/>
 			</div>
 		</>

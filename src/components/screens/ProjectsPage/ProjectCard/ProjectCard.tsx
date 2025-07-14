@@ -31,7 +31,9 @@ const ProjectCard = ({
 			)}
 		>
 			<div className={'flex items-center justify-between'}>
-				<HaasGroteskText className={'font-medium text-[40px] md:text-[55px]'}>
+				<HaasGroteskText
+					className={'font-medium text-[40px] md:text-[55px]'}
+				>
 					{name}
 				</HaasGroteskText>
 				<ArrowIcon

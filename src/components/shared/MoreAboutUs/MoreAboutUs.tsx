@@ -55,7 +55,8 @@ const MoreAboutUs: FC<IProps> = ({ background }) => {
 			)}
 
 			<div className='relative z-10 mx-4 md:w-wrap md:mx-auto py-[4rem] md:py-[10.875rem] flex flex-row justify-between items-end'>
-				<div className='flex flex-col' data-speed='1.05'>
+				{isMobile ?
+				<div className='flex flex-col'>
 					<HaasGroteskText
 						style={{ lineHeight: '55px' }}
 						className='flex text-[32px] lg:text-[55px] gap-5 items-center font-medium text-white'
@@ -76,6 +77,27 @@ const MoreAboutUs: FC<IProps> = ({ background }) => {
 						to know more about us?
 					</HaasGroteskText>
 				</div>
+				:<div className='flex flex-col' data-speed='1.05'>
+						<HaasGroteskText
+							style={{ lineHeight: '55px' }}
+							className='flex text-[32px] lg:text-[55px] gap-5 items-center font-medium text-white'
+						>
+						<span className='relative bg-white rounded-full flex aspect-square h-[30px] lg:h-[55px] w-[30px] lg:w-[55px]'>
+							<video
+								src={'videos/Icons/MiniLogo.webm'}
+								muted
+								autoPlay
+								loop
+								playsInline
+								className='w-full h-full object-cover z-0'
+							/>
+						</span>
+							Do you want
+						</HaasGroteskText>
+						<HaasGroteskText className='flex text-[32px] lg:text-[55px] font-medium text-white'>
+							to know more about us?
+						</HaasGroteskText>
+					</div>}
 			</div>
 
 			<div className='flex w-full absolute bottom-5 px-4 md:hidden'>

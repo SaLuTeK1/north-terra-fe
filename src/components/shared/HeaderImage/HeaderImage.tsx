@@ -16,7 +16,7 @@ const HeaderImage: FC<IProps> = ({ url, objectPosition, text }: IProps) => {
 				className={'absolute w-full top-[-10px]'}
 				style={{
 					background:
-						'linear-gradient(180deg, #fff 45.42%, rgba(255, 255, 255, 0) 65.61%)',
+						'linear-gradient(180deg, rgba(253, 252, 246, 100%) 45.42%, rgba(253, 252, 246, 0) 65.61%)',
 					zIndex: 22,
 					height: '50px'
 				}}
@@ -34,7 +34,7 @@ const HeaderImage: FC<IProps> = ({ url, objectPosition, text }: IProps) => {
 			{text && (
 				<HaasGroteskText
 					className={
-						'absolute z-20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 font-medium text-white text-[75px]'
+						'absolute w-max z-20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 font-medium text-white text-[40px] md:text-[75px]'
 					}
 				>
 					{text}
@@ -43,7 +43,7 @@ const HeaderImage: FC<IProps> = ({ url, objectPosition, text }: IProps) => {
 			<div
 				className={'absolute w-full bottom-[-10px]'}
 				style={{
-					background: 'linear-gradient(0deg, #fff 45.42%, rgba(255, 255, 255, 0) 65.61%)',
+					background: 'linear-gradient(0deg, rgba(253, 252, 246, 100%) 45.42%, rgba(253, 252, 246, 0) 65.61%)',
 					zIndex: 22,
 					height: '50px',
 				}}

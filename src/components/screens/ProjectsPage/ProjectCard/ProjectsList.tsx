@@ -14,6 +14,7 @@ interface IProps {
 
 const ProjectsList = ({ projects }: IProps) => {
 	const { toggle, isActive } = useSingleToggle<string>('1')
+	console.log(projects)
 	return (
 		<div className={'mt-10'}>
 			{projects.map(project => (

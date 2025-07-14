@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { FC } from 'react'
+import React, { FC } from 'react'
 
 import { GeoIcon } from '@/assets/icons/GeoIcon'
 
@@ -35,7 +35,16 @@ const CaseCard: FC<IProps> = ({ item, className, id }) => {
 
 			<div className='absolute bottom-5 right-5 text-white text-sm z-10 space-y-1 max-w-[150px]'>
 				<div className='flex items-center gap-1'>
-					<GeoIcon />
+					<div className={'w-[40px] h-[40px]'}>
+						<video
+							src={'videos/Icons/MapPin.webm'}
+							muted
+							autoPlay
+							loop
+							playsInline
+							className='w-full h-full object-cover z-0'
+						/>
+					</div>
 					<span className='uppercase text-[14px] lg:text-xs text-secondary-grey'>
 						Location
 					</span>

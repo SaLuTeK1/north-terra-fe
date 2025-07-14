@@ -12,7 +12,6 @@
     display: flex;
     touch-action: pan-x pinch-zoom;
     margin-top: calc(var(--slide-spacing) * -1);
-    height: 200px;
     flex-direction: column;
 }
 .embla__slide {

@@ -13,7 +13,7 @@ const CareersPage = async () => {
 			<HeaderImage url={'/images/HeaderImages/HeaderPicture3.jpg'} objectPosition={'center 75%'} text={'Our Roles'}/>
 			<div
 				className={
-					'px-4 md:w-wrap w-full md:max-w-max-wrap md:mx-auto my-[100px]'
+					'px-4 md:w-wrap w-full md:max-w-max-wrap md:mx-auto my-[50px] md:my-[100px]'
 				}
 			>
 				<Vacancies vacancies={res.data} />
