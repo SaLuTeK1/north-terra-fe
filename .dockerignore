@@ -1,0 +1,10 @@
+node_modules
+dist
+uploads
+*.log
+Dockerfile
+.dockerignore
+.git
+.gitignore
+.idea
+.env

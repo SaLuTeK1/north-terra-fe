@@ -4,12 +4,10 @@ import React, { FC } from 'react'
 
 import YCarousel from '@/components/shared/EmblaCarousel/YCarousel/YCarousel'
 import { HoverVideoCard } from '@/components/shared/HoverVideoCard/HoverVideoCard'
-import { InfoCard } from '@/components/shared/InfoCard/InfoCard'
 import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
 
-import { cardData, ourEquip } from '@/configs/db'
+import { ourEquip } from '@/configs/db'
 import { IEquipment } from '@/shared/interfaces/equipments.interface'
-import { ICard } from '@/shared/interfaces/info.card.interface'
 
 const OurEquip: FC = () => {
 	return (

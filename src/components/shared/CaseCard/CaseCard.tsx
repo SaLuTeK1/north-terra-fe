@@ -1,8 +1,6 @@
 import Image from 'next/image'
 import React, { FC } from 'react'
 
-import { GeoIcon } from '@/assets/icons/GeoIcon'
-
 import { cn } from '@/lib/utils'
 import { ILocation } from '@/shared/interfaces/recommendations.interface'
 
