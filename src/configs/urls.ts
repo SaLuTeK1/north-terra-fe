@@ -1,4 +1,4 @@
-const BASE_URL = 'http://backend:3001';
+const BASE_URL = 'https://api.northterra.ca';
 
 
 const urls = {
