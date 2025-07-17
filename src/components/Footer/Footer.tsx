@@ -15,12 +15,12 @@ const Footer: FC = () => {
 		<footer className={'bg-main-blue'}>
 			<div
 				className={
-					'mx-4 lg:w-wrap max-w-max-wrap lg:mx-auto py-5 md:pt-[50px]'
+					'mx-4 md:w-wrap max-w-max-wrap md:mx-auto py-5 md:pt-[50px]'
 				}
 			>
 				<section
 					className={
-						'flex flex-col md:flex-row justify-between items-start border-b pb-4 md:pb-[50px] border-secondary-grey'
+						'flex flex-col md:flex-row justify-between items-start md:items-center border-b gap-4 pb-4 md:pb-[50px] border-secondary-grey'
 					}
 				>
 					<Link href={'/'} className={'flex items-center gap-4'}>
@@ -37,18 +37,18 @@ const Footer: FC = () => {
 							/>
 						</span>
 						<AvalorText
-							className={'text-[14px] md:text-[22px] text-white'}
+							className={'text-[14px] md:text-[16px] lg:text-[20px] text-white'}
 						>
 							North Terra
 						</AvalorText>
 					</Link>
 					<div
 						className={
-							'grid mt-5 md:mt-0 gap-4 w-full lg:w-auto grid-cols-1 md:grid-cols-4 md:gap-[80px]'
+							'flex flex-row mt-5 md:mt-0 gap-[10px] w-auto  md:gap-[10px] lg:gap-[40px]'
 						}
 					>
 						{footerSections.map((i, index) => (
-							<FooterSectionItem key={index} item={i} />
+							<FooterSectionItem  key={index} item={i} />
 						))}
 					</div>
 				</section>

@@ -24,7 +24,7 @@ export default function RootLayout({
 					<Header />
 					<div
 						style={{
-							paddingTop: '102px'
+							paddingTop: '100px'
 						}}
 					>
 						{children}

@@ -6,6 +6,7 @@ import { Card } from '@/components/ui/card'
 import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
 
 import { useHoverVideo } from '@/hooks/useHoverVideo'
+import { useIsMobile } from '@/hooks/useIsMobile'
 
 import { cn } from '@/lib/utils'
 
@@ -17,6 +18,7 @@ const HoverVideoCard: FC<{
 	className?: string
 }> = ({ id, video, name, description, className }) => {
 	const { videoRef, handleMouseEnter, handleMouseLeave } = useHoverVideo()
+	const isMobile = useIsMobile()
 
 	return (
 		<Card
@@ -32,22 +34,32 @@ const HoverVideoCard: FC<{
 			</span>
 			<div className={'flex flex-col'}>
 				<span className='flex justify-center z-0 w-full items-center'>
-					<video
-						ref={videoRef}
-						src={video}
-						muted
-						playsInline
-						className='w-full h-full object-cover rounded-lg'
-					/>
+					{isMobile ? (
+						<video
+							src={video}
+							muted
+							className='w-full h-full object-cover rounded-lg'
+						/>
+					) : (
+						<video
+							ref={videoRef}
+							src={video}
+							muted
+							playsInline
+							className='w-full h-full object-cover rounded-lg'
+						/>
+					)}
 				</span>
 				{name && description && (
 					<div className={'flex flex-col gap-4'}>
-						<HaasGroteskText className={'text-[55px] font-medium'}>
+						<HaasGroteskText
+							className={'text-[32px] lg:text-[55px] font-medium'}
+						>
 							{name}
 						</HaasGroteskText>
 						<span
 							className={
-								'font-inter text-maingrey font-medium text-[22px]'
+								'font-inter text-maingrey font-medium text-[16px] lg:text-[22px]'
 							}
 						>
 							{description}

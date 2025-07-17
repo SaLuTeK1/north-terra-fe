@@ -9,7 +9,7 @@ export interface IVacancy {
 
 export interface IVacancyForm {
 	firstName: string
-	lastName: string
+	secondName: string
 	email: string
 	phoneNumber: string
 	files: File[]

@@ -1,9 +1,6 @@
 'use client'
 
-import Image from 'next/image'
 import React, { useEffect, useRef } from 'react'
-
-import excavator from '@/assets/icons/Excavator.svg'
 
 const Introduction = () => {
 	const videoRef = useRef<HTMLVideoElement>(null)
@@ -31,123 +28,148 @@ const Introduction = () => {
 	}, [])
 
 	return (
-		<div className='w-full h-[80vh] relative overflow-hidden'>
-			{/* Текст поверх відео */}
-			<div className='absolute z-10 text-white h-full flex flex-col items-center justify-center gap-6'>
-				<div className='hidden lg:flex flex-row items-center gap-3.5'>
-					<span className='text-[#d9d9d9] lg:text-[22px] text-[16px]'>
-						Commercial & Residential Work
-					</span>
-					<span className='relative w-[40px] h-[30px]'>
-						<Image
-							className='w-[40px] h-[30px]'
-							height={1000}
-							width={1000}
-							src={excavator}
-							alt='excavator'
-						/>
-					</span>
-					<span className='text-[#d9d9d9] lg:text-[22px] text-[16px] flex items-center gap-1.5'>
-						Toronto Great
-						<svg
-							width='19'
-							height='19'
-							viewBox='0 0 19 19'
-							fill='none'
-						>
-							<line
-								x1='8.21088'
-								y1='0.181223'
-								x2='1.21088'
-								y2='18.1812'
-								stroke='#D9D9D9'
-							/>
-							<line
-								x1='13.2109'
-								y1='0.181223'
-								x2='6.21088'
-								y2='18.1812'
-								stroke='#D9D9D9'
-								strokeOpacity='0.7'
-							/>
-							<line
-								x1='18.2109'
-								y1='0.181223'
-								x2='11.2109'
-								y2='18.1812'
-								stroke='#D9D9D9'
-								strokeOpacity='0.1'
-							/>
-						</svg>
-						Toronto Area
-					</span>
-				</div>
-				<div className='flex lg:hidden flex-col items-center gap-3.5'>
-					<span className='relative w-[40px] h-[30px]'>
-						<Image
-							className='w-[40px] h-[30px]'
-							height={1000}
-							width={1000}
-							src={excavator}
-							alt='excavator'
-						/>
-					</span>
-					<span className='text-[#d9d9d9] lg:text-[22px] text-[16px]'>
-						Commercial & Residential Work
-					</span>
-					<span className='text-[#d9d9d9] lg:text-[22px] text-[16px] flex items-center gap-1.5'>
-						Toronto
-						<svg
-							width='19'
-							height='19'
-							viewBox='0 0 19 19'
-							fill='none'
-						>
-							<line
-								x1='8.21088'
-								y1='0.181223'
-								x2='1.21088'
-								y2='18.1812'
-								stroke='#D9D9D9'
-							/>
-							<line
-								x1='13.2109'
-								y1='0.181223'
-								x2='6.21088'
-								y2='18.1812'
-								stroke='#D9D9D9'
-								strokeOpacity='0.7'
-							/>
-							<line
-								x1='18.2109'
-								y1='0.181223'
-								x2='11.2109'
-								y2='18.1812'
-								stroke='#D9D9D9'
-								strokeOpacity='0.1'
-							/>
-						</svg>
-						Great Toronto Area
-					</span>
-				</div>
-				<span className='text-[32px] lg:text-5xl font-bold text-center w-full md:w-[60%]'>
-					We Deliver Excavation, Grading & Remediation Services for
-					All Scales of Development
-				</span>
-			</div>
+		<div className={'relative'}>
+			<div
+				className={'absolute w-full top-[-10px]'}
+				style={{
+					background:
+						'linear-gradient(180deg, rgba(253, 252, 246, 100%) 45.42%, rgba(253, 252, 246, 0) 65.61%)',
+					zIndex: 22,
+					height: '50px'
+				}}
+			/>
 
-			{/* Відео */}
-			<div className='relative h-[80vh] w-full'>
-				<video
-					ref={videoRef}
-					src={'videos/Home page Video.webm'}
-					muted
-					autoPlay
-					loop
-					playsInline
-					className='w-full h-full object-cover z-0'
-				/>
+			<div className='w-full h-[80vh] relative overflow-hidden'>
+				{/* Текст поверх відео */}
+				<div className='absolute z-10 text-white h-full flex flex-col items-center justify-center gap-6'>
+					<div className='hidden lg:flex flex-row items-center gap-3.5'>
+						<span className='text-[#d9d9d9] lg:text-[22px] text-[16px]'>
+							Commercial & Residential Work
+						</span>
+						<span className='relative w-[40px] h-[30px]'>
+							<video
+								ref={videoRef}
+								src={'videos/Icons/Scoop.webm'}
+								muted
+								autoPlay
+								loop
+								playsInline
+								className='w-full h-full object-cover z-0'
+							/>
+						</span>
+						<span className='text-[#d9d9d9] lg:text-[22px] text-[16px] flex items-center gap-1.5'>
+							Toronto Great
+							<svg
+								width='19'
+								height='19'
+								viewBox='0 0 19 19'
+								fill='none'
+							>
+								<line
+									x1='8.21088'
+									y1='0.181223'
+									x2='1.21088'
+									y2='18.1812'
+									stroke='#D9D9D9'
+								/>
+								<line
+									x1='13.2109'
+									y1='0.181223'
+									x2='6.21088'
+									y2='18.1812'
+									stroke='#D9D9D9'
+									strokeOpacity='0.7'
+								/>
+								<line
+									x1='18.2109'
+									y1='0.181223'
+									x2='11.2109'
+									y2='18.1812'
+									stroke='#D9D9D9'
+									strokeOpacity='0.1'
+								/>
+							</svg>
+							Toronto Area
+						</span>
+					</div>
+					<div className='flex lg:hidden flex-col items-center gap-3.5'>
+						<span className='relative w-[40px] h-[30px]'>
+							<video
+								ref={videoRef}
+								src={'videos/Icons/Scoop.webm'}
+								muted
+								autoPlay
+								loop
+								playsInline
+								className='w-full h-full object-cover z-0'
+							/>
+						</span>
+						<span className='text-[#d9d9d9] lg:text-[22px] text-[16px]'>
+							Commercial & Residential Work
+						</span>
+						<span className='text-[#d9d9d9] lg:text-[22px] text-[16px] flex items-center gap-1.5'>
+							Toronto
+							<svg
+								width='19'
+								height='19'
+								viewBox='0 0 19 19'
+								fill='none'
+							>
+								<line
+									x1='8.21088'
+									y1='0.181223'
+									x2='1.21088'
+									y2='18.1812'
+									stroke='#D9D9D9'
+								/>
+								<line
+									x1='13.2109'
+									y1='0.181223'
+									x2='6.21088'
+									y2='18.1812'
+									stroke='#D9D9D9'
+									strokeOpacity='0.7'
+								/>
+								<line
+									x1='18.2109'
+									y1='0.181223'
+									x2='11.2109'
+									y2='18.1812'
+									stroke='#D9D9D9'
+									strokeOpacity='0.1'
+								/>
+							</svg>
+							Great Toronto Area
+						</span>
+					</div>
+					<span className='text-[32px] lg:text-5xl font-bold text-center w-full md:w-[60%]'>
+						We Deliver Excavation, Grading & Remediation Services
+						for All Scales of Development
+					</span>
+				</div>
+
+				{/* Відео */}
+				<div className='relative h-[80vh] w-full'>
+					<video
+						ref={videoRef}
+						src={'videos/Home page Video.webm'}
+						muted
+						autoPlay
+						loop
+						playsInline
+						className='w-full h-full object-cover z-0'
+					/>
+				</div>
 			</div>
+			<div
+				className={'absolute z-20 w-full bottom-[-10px]'}
+				style={{
+					background:
+						'linear-gradient(0deg, rgba(253, 252, 246, 100%) 45.42%, rgba(253, 252, 246, 0) 65.61%)',
+					zIndex: 22,
+					height: '50px'
+				}}
+			/>
 		</div>
 	)
 }

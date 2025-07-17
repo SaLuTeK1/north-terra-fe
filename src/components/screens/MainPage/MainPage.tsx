@@ -9,14 +9,20 @@ import ProjectHighlight from '@/components/screens/MainPage/ProjectHighlight/Pro
 import { FaQs } from '@/components/shared/FAQs/FAQs'
 import { MoreAboutUs } from '@/components/shared/MoreAboutUs/MoreAboutUs'
 
+import { projectsService } from '@/services/projects.service'
+
 import videoImage from '@/assets/images/Hook.png'
 
-const MainPage = () => {
+const MainPage = async () => {
+	const projectRes = await projectsService.getFeatured()
+
 	return (
 		<main className={'h-full'}>
 			<Introduction />
 			<OurCalculation />
-			<ProjectHighlight />
+			{projectRes.data && projectRes.data.length > 0 && (
+				<ProjectHighlight projects={projectRes.data} />
+			)}
 			<OurServices />
 			<OurEquip />
 			<MoreAboutUs background={videoImage} />

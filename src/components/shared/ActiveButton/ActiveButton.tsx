@@ -3,10 +3,13 @@ import React, { FC } from 'react'
 import { ActiveIndicatorWithVideo } from '@/components/ui/video-active-indicator'
 
 interface IProps {
-	onClick: (id: number) => void
-	activeId: number
+	onClick: (id: string) => void
+	activeId: {
+		id: string
+		index: number
+	}
 	item: {
-		id: number
+		id: string
 	}
 }
 
@@ -18,12 +21,12 @@ const ActiveButton: FC<IProps> = ({ activeId, item, onClick }) => {
 			onClick={() => onClick(item.id)}
 		>
 			<span className='font-inter text-[14px] font-medium w-[16px]'>
-				#{item.id}
+				#{activeId.index}
 			</span>
 
 			<ActiveIndicatorWithVideo
 				className='h-[35px] aspect-square'
-				isActive={activeId === item.id}
+				isActive={activeId.id === item.id}
 				activeVideo='videos/Buttons/ProjectsCircleBlueNew.webm'
 				inactiveVideo='videos/Buttons/ProjectsCircleWhiteNew.webm'
 			/>

@@ -3,14 +3,14 @@ import { FC, PropsWithChildren } from 'react'
 import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
 
 import { cn } from '@/lib/utils'
-import { IProjectHighlight } from '@/shared/interfaces/project.interface'
+import { IProject } from '@/shared/interfaces/project.interface'
 
 interface IProps extends PropsWithChildren {
-	item: IProjectHighlight
+	item: IProject
 }
 
 const ProjectInfo: FC<IProps> = ({ item, children }) => {
-	const { title, description } = item
+	const { name, showOfDescription } = item
 	return (
 		<div className={cn('flex flex-col gap-5')}>
 			<HaasGroteskText
@@ -18,21 +18,12 @@ const ProjectInfo: FC<IProps> = ({ item, children }) => {
 					'text-[32px] leading-[36px] lg:leading-[55px] lg:text-[50px] font-medium'
 				}
 			>
-				{title}
+				{name}
 			</HaasGroteskText>
-			<ul className={'list-disc pl-6'}>
-				{description.map((li, index) => (
-					<li
-						style={{
-							lineHeight: '27px'
-						}}
-						className={'text-[22px] font-medium text-maingrey'}
-						key={index + li}
-					>
-						{li}
-					</li>
-				))}
-			</ul>
+			<div
+				className='mt-5 font-inter text-[22px] text-maingrey prose prose-invert max-w-none [&_ul]:list-disc [&_ul]:pl-5'
+				dangerouslySetInnerHTML={{ __html: showOfDescription }}
+			/>
 			<span>{children}</span>
 		</div>
 	)

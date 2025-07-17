@@ -10,7 +10,7 @@ const OurValues = () => {
 	return (
 		<div
 			className={
-				'max-w-max-wrap lg:w-wrap mx-4 lg:mx-auto mt-[50px] lg:mt-[100px]'
+				'max-w-max-wrap md:w-wrap mx-4 md:mx-auto mt-[50px] md:mt-[100px]'
 			}
 		>
 			<div className={'flex flex-col gap-5 items-center mb-[50px]'}>
@@ -23,7 +23,7 @@ const OurValues = () => {
 				</HaasGroteskText>
 				<span
 					className={
-						'text-center text-maingrey text-[22px] font-inter font-medium w-full lg:w-[70%]'
+						'text-center text-maingrey text-[16px] lg:text-[22px] font-inter font-medium w-full md:w-[70%] '
 					}
 				>
 					At North Terra, our values are more than words — they guide
@@ -47,7 +47,7 @@ const OurValues = () => {
 				</div>
 
 				{/* Desktop grid */}
-				<div className='hidden md:grid lg:grid-cols-3 grid-cols-2 lg:grid-rows-2 gap-5'>
+				<div className='hidden md:grid md:grid-cols-3 md:grid-rows-2 gap-5'>
 					{ourValues.map(i => (
 						<HoverVideoCard
 							className='px-5 py-6'

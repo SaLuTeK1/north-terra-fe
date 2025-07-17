@@ -1,7 +1,5 @@
 import Image from 'next/image'
-import { FC } from 'react'
-
-import { GeoIcon } from '@/assets/icons/GeoIcon'
+import React, { FC } from 'react'
 
 import { cn } from '@/lib/utils'
 import { ILocation } from '@/shared/interfaces/recommendations.interface'
@@ -13,7 +11,7 @@ interface IProps {
 }
 
 const CaseCard: FC<IProps> = ({ item, className, id }) => {
-	const { image, location } = item
+	const { images, location } = item
 	return (
 		<div
 			className={cn(
@@ -22,7 +20,7 @@ const CaseCard: FC<IProps> = ({ item, className, id }) => {
 			)}
 		>
 			<Image
-				src={image}
+				src={images[0]}
 				alt={location}
 				fill
 				style={{ objectFit: 'cover' }}
@@ -35,7 +33,16 @@ const CaseCard: FC<IProps> = ({ item, className, id }) => {
 
 			<div className='absolute bottom-5 right-5 text-white text-sm z-10 space-y-1 max-w-[150px]'>
 				<div className='flex items-center gap-1'>
-					<GeoIcon />
+					<div className={'w-[40px] h-[40px]'}>
+						<video
+							src={'videos/Icons/MapPin.webm'}
+							muted
+							autoPlay
+							loop
+							playsInline
+							className='w-full h-full object-cover z-0'
+						/>
+					</div>
 					<span className='uppercase text-[14px] lg:text-xs text-secondary-grey'>
 						Location
 					</span>

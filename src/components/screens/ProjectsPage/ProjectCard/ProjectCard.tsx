@@ -27,11 +27,13 @@ const ProjectCard = ({
 				'py-5 transition',
 				isActive
 					? 'border-t-[3px] border-black'
-					: 'border-t border-main-grey-2'
+					: 'border-t-[2px] border-maingrey'
 			)}
 		>
 			<div className={'flex items-center justify-between'}>
-				<HaasGroteskText className={'font-medium text-[40px] md:text-[55px]'}>
+				<HaasGroteskText
+					className={'font-medium text-[40px] md:text-[55px]'}
+				>
 					{name}
 				</HaasGroteskText>
 				<ArrowIcon
@@ -67,7 +69,7 @@ const ProjectCard = ({
 			>
 				<Image
 					className={'rounded-10'}
-					src={area.image}
+					src={area.images[0]}
 					alt={area.location}
 					fill
 					objectFit={'cover'}
