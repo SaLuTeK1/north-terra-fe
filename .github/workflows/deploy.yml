@@ -1,19 +1,15 @@
-name: Deploy to EC2
+# .github/workflows/deploy.yml
+name: Deploy Frontend
 
 on:
   push:
-    branches: [main]
+    branches: [ main ]
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    environment: Production
-
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v3
-
-      - name: Deploy via SSH
+      - name: SSH to EC2 and deploy frontend
         uses: appleboy/ssh-action@v1.0.0
         with:
           host: ${{ secrets.EC2_HOST }}
@@ -22,8 +18,5 @@ jobs:
           script: |
             cd ~/northterra-app/frontend
             git pull origin main
-            cd ../backend
-            git pull origin main
             cd ..
-            docker compose -f docker-compose.yml down
-            docker compose -f docker-compose.yml up -d --build
+            docker compose -f docker-compose.yml up -d --build frontend
