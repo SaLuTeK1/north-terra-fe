@@ -25,7 +25,7 @@ jobs:
 
   deploy:
     needs: build
-    runs-on: [self-hosted, front-runner]
+    runs-on: self-hosted
     steps:
       - name: Stop and remove old container
         run: |
