@@ -17,6 +17,7 @@ interface IProps {
 }
 
 const ProjectHighlight = ({ projects }: IProps) => {
+	console.log(projects)
 	const [activeId, setActiveId] = useState<{ id: string; index: number }>({
 		id: projects[0].id,
 		index: 1

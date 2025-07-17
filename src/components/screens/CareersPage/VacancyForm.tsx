@@ -20,7 +20,7 @@ const VacancyFormSchema = z.object({
 	secondName: z.string().min(1, 'Last name is required'),
 	email: z.string().email('Invalid email'),
 	phoneNumber: z.string().min(1, 'Phone number is required'),
-	files: z.array(z.instanceof(File)).min(1, 'At least one file is required')
+	files: z.array(z.any()).min(1, 'At least one file is required')
 })
 
 type IVacancyForm = z.infer<typeof VacancyFormSchema>
