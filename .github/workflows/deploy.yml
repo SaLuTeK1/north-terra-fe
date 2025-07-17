@@ -8,6 +8,7 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    environment: Production
     steps:
       - name: SSH to EC2 and deploy frontend
         uses: appleboy/ssh-action@v1.0.0
