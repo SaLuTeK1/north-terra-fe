@@ -1,26 +1,25 @@
 import { FC } from 'react'
+import Link from 'next/link'
 
 interface IProps {
 	item: {
 		title: string
-		links: {
-			title: string
-			link: string
-		}[]
+		link: string
 	}
 }
 
 const FooterSectionItem: FC<IProps> = ({ item }) => {
-	const { title } = item
+	const { title, link } = item
 
 	return (
-			<span
+			<Link
+				href={link}
 				className={
 					'flex font-inter font-semibold text-secondary-grey uppercase text-[14px] md:text-[16px] lg:text-[20px]'
 				}
 			>
 				{title}
-			</span>
+			</Link>
 	)
 }
 

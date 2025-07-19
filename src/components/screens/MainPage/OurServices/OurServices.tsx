@@ -1,13 +1,26 @@
+"use client"
+
 import React from 'react'
 
 import { InfoCard } from '@/components/shared/InfoCard/InfoCard'
 import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
 
 import { ourServices } from '@/configs/db'
+import { useGsapFadeInStagger } from '@/hooks/animations/useGsapFadeInStagger'
 
 const OurServices = () => {
+
+	const containerRef = useGsapFadeInStagger('.info-card', {
+		y: 100,
+		duration: 1,
+		stagger: 0.25,
+		start: 'top 45%',
+		end: 'bottom 30%'
+	})
+
 	return (
 		<div
+			ref={containerRef}
 			className={
 				'mx-4 max-w-max-wrap flex flex-col items-center mt-[50px] md:mt-[100px] md:w-wrap md:mx-auto'
 			}
@@ -38,7 +51,7 @@ const OurServices = () => {
 					{ourServices.map(service => (
 						<InfoCard
 							key={service.id}
-							className='h-[30.563rem]'
+							className='w-full aspect-[380/489] info-card opacity-0 invisible'
 							cardInfo={service}
 						/>
 					))}

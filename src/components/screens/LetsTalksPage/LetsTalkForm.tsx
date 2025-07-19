@@ -24,42 +24,44 @@ const LetsTalkForm: FC = () => {
 		<div className={'flex-1'}>
 			<form
 				onSubmit={handleSubmit(submit)}
-				className={'flex flex-col gap-5'}
+				className={'flex flex-col justify-between h-full'}
 			>
-				<div
-					className={
-						'flex lg:flex-row flex-col lg:items-end w-full lg:justify-between gap-5'
-					}
-				>
-					<span className={'lg:hidden font-inter text-[20px]'}>
-						Full name
-					</span>
+				<div className={'flex flex-col gap-5 pb-5'}>
+					<div
+						className={
+							'flex lg:flex-row flex-col lg:items-end w-full lg:justify-between gap-5'
+						}
+					>
+						<span className={'lg:hidden font-inter text-[20px]'}>
+							Full name
+						</span>
+						<Input
+							className={'w-full'}
+							placeholder={'First Name'}
+							{...register('firstName')}
+						/>
+						<Input
+							className={'w-full'}
+							placeholder={'Last Name'}
+							{...register('lastName')}
+						/>
+					</div>
 					<Input
-						className={'w-full'}
-						placeholder={'First Name'}
-						{...register('firstName')}
+						label={'Email'}
+						placeholder={'info@northterra.ca'}
+						{...register('email')}
 					/>
 					<Input
-						className={'w-full'}
-						placeholder={'Last Name'}
-						{...register('lastName')}
+						label={'Phone number'}
+						placeholder={'info@northterra.ca'}
+						{...register('phoneNumber')}
+					/>
+					<TextArea
+						label={'Message'}
+						placeholder={'Leave your message here...'}
+						{...register('message')}
 					/>
 				</div>
-				<Input
-					label={'Email'}
-					placeholder={'info@northterra.ca'}
-					{...register('email')}
-				/>
-				<Input
-					label={'Phone number'}
-					placeholder={'info@northterra.ca'}
-					{...register('phoneNumber')}
-				/>
-				<TextArea
-					label={'Message'}
-					placeholder={'Leave your message here...'}
-					{...register('message')}
-				/>
 				<VideoButton
 					isLoading={isSubmitting}
 					disabled={isSubmitting}

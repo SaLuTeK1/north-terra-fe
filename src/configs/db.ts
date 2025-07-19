@@ -214,56 +214,20 @@ export const ourRecommendations = [
 export const footerSections = [
 	{
 		title: 'Career',
-		links: [
-			{
-				title: 'Opportunities',
-				link: ''
-			}
-		]
+		link: '/careers'
 	},
 	{
-		title: 'About us',
-		links: [
-			{
-				title: 'Equipment',
-				link: ''
-			},
-			{
-				title: 'OurValues',
-				link: ''
-			}
-		]
-	},
-	{
-		title: 'Services',
-		links: [
-			{
-				title: 'Processes',
-				link: ''
-			},
-			{
-				title: 'Cases',
-				link: 'FAQ’s'
-			}
-		]
+		title: 'Our Services',
+		link: '/services'
 	},
 	{
 		title: 'Our Cases',
-		links: [
-			{
-				title: 'Case #1',
-				link: ''
-			},
-			{
-				title: 'Case #2',
-				link: ''
-			},
-			{
-				title: 'Case #3',
-				link: ''
-			}
-		]
-	}
+		link: '/projects'
+	},
+	{
+		title: 'Contact us',
+		link: '/lets-talk'
+	},
 ]
 
 export const faqsSection = [

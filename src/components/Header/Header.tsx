@@ -1,3 +1,5 @@
+'use client'
+
 import Image from 'next/image'
 import Link from 'next/link'
 import React from 'react'
@@ -8,6 +10,7 @@ import NavItem from '@/components/Header/NavItem'
 import { AvalorText } from '@/components/ui/avalor-text'
 
 import logo from '@/assets/images/logo.png'
+import { useGsapFadeIn } from '@/hooks/animations/useGsapFadeIn'
 
 export const navItems = [
 	{ title: 'Services', link: '/services' },
@@ -17,9 +20,13 @@ export const navItems = [
 ]
 
 const Header = () => {
+
+	const blockRef = useGsapFadeIn({ y: -100, duration: 1.2 })
+
 	return (
 		<div
-			className={'absolute w-full'}
+			ref={blockRef}
+			className={'absolute w-full opacity-0 invisible'}
 
 		>
 			<header
