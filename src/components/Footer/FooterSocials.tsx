@@ -1,6 +1,5 @@
 'use client'
 
-import Link from 'next/link'
 import { FC } from 'react'
 
 import { useIsMobile } from '@/hooks/useIsMobile'
@@ -18,22 +17,22 @@ const FooterSocials: FC = () => {
 		{
 			name: 'LinkedIn',
 			icon: <LinkedInIcon size={isPhone ? 23 : 36} />,
-			href: ''
+			href: 'https://www.linkedin.com/company/north-terra/'
 		},
 		{
 			name: 'Instagram',
 			icon: <InstagramIcon size={isPhone ? 23 : 36} />,
-			href: ''
+			href: 'https://www.instagram.com/northterraconstruction/profilecard/?igsh=ZWVqbmp5dmd5YnMw'
 		},
 		{
 			name: 'Gmail',
 			icon: <EmailIcon size={isPhone ? 23 : 36} />,
-			href: ''
+			href: 'mailto:info@northterra.ca'
 		},
 		{
 			name: '+1 (905) 760-9895',
 			icon: <PhoneIcon size={isPhone ? 23 : 36} />,
-			href: ''
+			href: 'tel:+19057609895'
 		}
 	]
 
@@ -64,14 +63,15 @@ const FooterSocials: FC = () => {
 							key={index}
 						>
 							{social.icon}
-							<Link
+							<a
+								target={'_blank'}
 								className={
 									'font-inter text-white text-[14px] md:text-[16px] lg:text-[20px]'
 								}
 								href={social.href}
 							>
 								{social.name}
-							</Link>
+							</a>
 						</span>
 					))}
 				</div>

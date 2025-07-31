@@ -17,7 +17,7 @@ const TextArea: FC<TextAreaProps> = ({ label, className, ...props }) => {
 			)}
 			<textarea
 				className={cn(
-					'border border-secondary-grey rounded-[10px] px-4 py-3.5 bg-[#fdfdfd] focus:shadow-[0_0_10px_0_rgba(0,0,0,0.25)] focus:outline-none transition-shadow duration-200 min-h-[51px] max-h-[224px]',
+					'border border-secondary-grey rounded-[10px] px-4 py-3.5 bg-[#fdfdfd] focus:shadow-[0_0_10px_0_rgba(0,0,0,0.25)] focus:outline-none transition-shadow duration-200 h-full min-h-[51px] max-h-[220px]',
 					className
 				)}
 				{...props}

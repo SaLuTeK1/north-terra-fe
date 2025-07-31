@@ -9,7 +9,7 @@ const LetsTalksPage = () => {
 		<>
 			<HeaderImage url={'/images/HeaderImages/HeaderPicture3.jpg'} objectPosition={'center 75%'} text={'Lets Talk'}/>
 			<div
-				className={'mx-4 lg:w-wrap lg:mx-auto my-[50px] lg:my-[100px]'}
+				className={'mx-4 lg:w-wrap max-w-max-wrap lg:mx-auto my-[50px] lg:my-[100px]'}
 			>
 				<div
 					className={

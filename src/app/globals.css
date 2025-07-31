@@ -93,6 +93,7 @@
 
 @theme {
     --spacing-wrap: 81.945%;
+    --breakpoint-3xl: 120rem;
 
     --spacing-max-wrap: 1320px;
     --shadow-main: 0 0 20px rgba(0, 0, 0, 0.25);
@@ -140,6 +141,11 @@
 
 *{
     line-height: inherit;
+}
+
+.stagger-card {
+    opacity: 0;
+    visibility: hidden;
 }
 
 .underline-thick {
