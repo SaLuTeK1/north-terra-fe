@@ -17,7 +17,6 @@ interface IProps {
 }
 
 const ProjectHighlight = ({ projects }: IProps) => {
-	console.log(projects)
 	const [activeId, setActiveId] = useState<{ id: string; index: number }>({
 		id: projects[0].id,
 		index: 1
@@ -25,7 +24,7 @@ const ProjectHighlight = ({ projects }: IProps) => {
 
 	const activeItem = useMemo(() => {
 		return projects.find(p => p.id === activeId.id)!
-	}, [activeId])
+	}, [activeId, projects])
 
 	const items = useMemo(() => {
 		return projects.map(p => ({
@@ -33,7 +32,7 @@ const ProjectHighlight = ({ projects }: IProps) => {
 			name: p.area.location,
 			image: p.area.images[0]
 		}))
-	}, [])
+	}, [projects])
 
 	return (
 		<div

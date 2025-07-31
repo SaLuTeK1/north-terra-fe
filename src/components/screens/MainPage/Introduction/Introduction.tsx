@@ -94,7 +94,7 @@ const Introduction = () => {
 							</span>
 						</div>
 						<div className='flex lg:hidden flex-col items-center gap-3.5'>
-							<span className='relative w-[1.5vw] h-[1.5vw]'>
+							<span className='relative min-h-[30px] min-w-[30px] w-[1.5vw] h-[1.5vw]'>
 								<video
 									ref={videoRef}
 									src={'videos/Icons/Scoop.webm'}

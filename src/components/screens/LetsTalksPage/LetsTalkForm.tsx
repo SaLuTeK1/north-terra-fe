@@ -27,24 +27,27 @@ const LetsTalkForm: FC = () => {
 				className={'flex flex-col justify-between h-full'}
 			>
 				<div className={'flex flex-col gap-5 pb-5'}>
-					<div
-						className={
-							'flex lg:flex-row flex-col lg:items-end w-full lg:justify-between gap-5'
-						}
-					>
-						<span className={'lg:hidden font-inter text-[20px]'}>
+					<div className={'flex flex-col gap-4'}>
+						<span className={'lg:flex font-inter text-[20px]'}>
 							Full name
 						</span>
-						<Input
-							className={'w-full'}
-							placeholder={'First Name'}
-							{...register('firstName')}
-						/>
-						<Input
-							className={'w-full'}
-							placeholder={'Last Name'}
-							{...register('lastName')}
-						/>
+
+						<div
+							className={
+								'flex lg:flex-row flex-col lg:items-end w-full lg:justify-between gap-5'
+							}
+						>
+							<Input
+								className={'w-full'}
+								placeholder={'First Name'}
+								{...register('firstName')}
+							/>
+							<Input
+								className={'w-full'}
+								placeholder={'Last Name'}
+								{...register('lastName')}
+							/>
+						</div>
 					</div>
 					<Input
 						label={'Email'}

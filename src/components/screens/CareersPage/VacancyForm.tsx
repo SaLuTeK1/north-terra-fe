@@ -48,8 +48,8 @@ const VacancyForm: FC<IProps> = ({vacancyId}) => {
 			formData.append('files', file)
 		})
 
-		const res = await vacanciesService.apply(vacancyId, formData)
-		console.log(res)
+		await vacanciesService.apply(vacancyId, formData)
+
 	}
 
 	return (

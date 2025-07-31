@@ -1,6 +1,5 @@
 'use client'
 
-import Link from 'next/link'
 import { FC } from 'react'
 
 import { useIsMobile } from '@/hooks/useIsMobile'
@@ -33,7 +32,7 @@ const FooterSocials: FC = () => {
 		{
 			name: '+1 (905) 760-9895',
 			icon: <PhoneIcon size={isPhone ? 23 : 36} />,
-			href: 'https://wa.me/19057609895?text=Привіт!%20Я%20хочу%20дізнатися%20більше%20про%20ваші%20послуги.'
+			href: 'tel:+19057609895'
 		}
 	]
 
@@ -64,7 +63,7 @@ const FooterSocials: FC = () => {
 							key={index}
 						>
 							{social.icon}
-							<Link
+							<a
 								target={'_blank'}
 								className={
 									'font-inter text-white text-[14px] md:text-[16px] lg:text-[20px]'
@@ -72,7 +71,7 @@ const FooterSocials: FC = () => {
 								href={social.href}
 							>
 								{social.name}
-							</Link>
+							</a>
 						</span>
 					))}
 				</div>

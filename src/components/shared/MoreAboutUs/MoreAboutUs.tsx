@@ -42,7 +42,7 @@ const MoreAboutUs: FC<IProps> = ({ background }) => {
 	return (
 		<section
 			ref={sectionRef}
-			className='relative w-full h-[270px] lg:h-[400px] overflow-hidden'
+			className='relative w-full h-[270px] lg:h-auto overflow-hidden'
 		>
 			{background && (
 				<Image
@@ -55,7 +55,7 @@ const MoreAboutUs: FC<IProps> = ({ background }) => {
 				/>
 			)}
 
-			<div className='relative z-10 mx-4 md:w-wrap md:mx-auto py-[4rem] md:py-[10.875rem] flex flex-row justify-between items-end'>
+			<div className='relative z-10 mx-4 md:w-wrap md:mx-auto py-[4rem] md:py-[10.875rem] '>
 				{isMobile ? (
 					<div className='flex flex-col'>
 						<HaasGroteskText
@@ -79,7 +79,7 @@ const MoreAboutUs: FC<IProps> = ({ background }) => {
 						</HaasGroteskText>
 					</div>
 				) : (
-					<div className='flex flex-col' data-speed='1.05'>
+					<div className='flex flex-col'>
 						<HaasGroteskText
 							style={{ lineHeight: '55px' }}
 							className='flex text-[32px] lg:text-[55px] gap-5 items-center font-medium text-white'
