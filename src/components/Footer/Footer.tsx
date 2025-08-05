@@ -37,14 +37,14 @@ const Footer: FC = () => {
 							/>
 						</span>
 						<AvalorText
-							className={'text-[14px] md:text-[16px] lg:text-[20px] text-white'}
+							className={'text-[14px] md:text-[16px] w-max lg:text-[20px] text-white'}
 						>
 							North Terra
 						</AvalorText>
 					</Link>
 					<div
 						className={
-							'flex flex-row mt-5 md:mt-0 gap-[10px] w-auto  md:gap-[10px] lg:gap-[40px]'
+							'flex flex-row mt-5 md:mt-0 gap-[10px] w-full  md:gap-[10px] lg:gap-[40px] justify-between md:justify-end'
 						}
 					>
 						{footerSections.map((i, index) => (

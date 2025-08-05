@@ -47,7 +47,7 @@ const Introduction = () => {
 							<span className='text-[#d9d9d9] 3xl:text-[1vw] lg:text-[22px] text-[16px]'>
 								Commercial & Residential Work
 							</span>
-							<span className='relative w-[40px] h-[30px]'>
+							<span className='relative w-[40px] h-[30px] hidden md:flex'>
 								<video
 									ref={videoRef}
 									src={'videos/Icons/Scoop.webm'}
@@ -94,7 +94,7 @@ const Introduction = () => {
 							</span>
 						</div>
 						<div className='flex lg:hidden flex-col items-center gap-3.5'>
-							<span className='relative min-h-[30px] min-w-[30px] w-[1.5vw] h-[1.5vw]'>
+							<span className='relative hidden md:flex min-h-[30px] min-w-[30px] w-[1.5vw] h-[1.5vw]'>
 								<video
 									ref={videoRef}
 									src={'videos/Icons/Scoop.webm'}

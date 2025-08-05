@@ -9,8 +9,9 @@ import { LetTalkBtn } from '@/components/Header/LetTalkBtn'
 import NavItem from '@/components/Header/NavItem'
 import { AvalorText } from '@/components/ui/avalor-text'
 
+import { useBurgerMenu } from '@/hooks/useBurgerMenu'
+
 import logo from '@/assets/images/logo.png'
-import { useGsapFadeIn } from '@/hooks/animations/useGsapFadeIn'
 
 export const navItems = [
 	{ title: 'Services', link: '/services' },
@@ -20,14 +21,12 @@ export const navItems = [
 ]
 
 const Header = () => {
-
-	const blockRef = useGsapFadeIn({ y: -100, duration: 1.2 })
+	const { isOpen, toggle } = useBurgerMenu()
 
 	return (
 		<div
-			ref={blockRef}
-			className={'absolute w-full opacity-0 invisible'}
-
+			// ref={blockRef}
+			className={'absolute w-full '}
 		>
 			<header
 				className={
@@ -47,7 +46,9 @@ const Header = () => {
 							fill
 						/>
 					</span>
-					<AvalorText className={'text-[14px] md:text-[16px] lg:text-[22px]'}>
+					<AvalorText
+						className={'text-[14px] md:text-[16px] lg:text-[22px]'}
+					>
 						North Terra
 					</AvalorText>
 				</Link>
@@ -60,7 +61,11 @@ const Header = () => {
 						)
 					)}
 				</nav>
-				<BurgerButton className={'flex md:hidden'} />
+				<BurgerButton
+					isOpen={isOpen}
+					toggle={toggle}
+					className={'flex md:hidden'}
+				/>
 			</header>
 		</div>
 	)

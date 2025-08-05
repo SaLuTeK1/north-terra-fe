@@ -44,7 +44,7 @@ const OurEquip: FC = () => {
 				</span>
 			</span>
 
-			<div className='hidden md:grid md:grid-cols-3 grid-cols-1 md:grid-rows-2 gap-5 mb-[50px] md:mb-[100px]'>
+			<div className='grid md:grid-cols-3 grid-cols-1 gap-5 mb-[50px] md:mb-[100px]'>
 				{ourEquip.map(i => (
 					<HoverVideoCard
 						className={
@@ -55,22 +55,6 @@ const OurEquip: FC = () => {
 						video={i.video}
 					/>
 				))}
-			</div>
-			<div className={'md:hidden mt-[25px] mb-[70px]'}>
-				<YCarousel<IEquipment>
-					slides={ourEquip}
-					slideClassName={'h-[240px]'}
-					renderSlide={e => (
-						<div className={'p-4'}>
-							<HoverVideoCard
-								className={'h-[200px]'}
-								key={e.id}
-								id={e.id}
-								video={e.video}
-							/>
-						</div>
-					)}
-				/>
 			</div>
 		</div>
 	)

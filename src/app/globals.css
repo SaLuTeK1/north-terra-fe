@@ -108,11 +108,12 @@
 
 @layer utilities {
     .burger-line {
-        @apply w-[21px] h-[2px] bg-main-blue transition-all duration-300;
+        @apply relative w-[21px] h-[2px] bg-main-blue transition-all duration-300;
+        transform-origin: center;
     }
 
     .burger-top-open {
-        transform: translateY(6px) rotate(45deg);
+        transform: translateY(9px) rotate(45deg) ;
     }
 
     .burger-middle-open {
@@ -121,17 +122,19 @@
     }
 
     .burger-bottom-open {
-        transform: translateY(-6px) rotate(-45deg);
+        transform: translateY(-9px) rotate(-45deg) ;
     }
 
     .burger-overlay {
-        @apply fixed inset-0 z-50 bg-white px-4 py-5 opacity-0 pointer-events-none transition-opacity duration-300;
+        @apply fixed inset-0 z-100 bg-white px-4 py-5  pointer-events-none transition-opacity duration-300;
     }
 
     .burger-overlay-open {
-        @apply opacity-100 pointer-events-auto;
+        @apply pointer-events-auto;
     }
 }
+
+
 
 
 
@@ -166,8 +169,6 @@ body{
 .gradient-bg{
     background: linear-gradient(90deg, #1E458A 0%, #4582EE 76%);
 }
-
-
 
 @layer base {
     * {

@@ -52,7 +52,7 @@ const FooterSocials: FC = () => {
 				</span>
 				<div
 					className={
-						'grid grid-cols-2 md:flex md:flex-row items-center gap-5'
+						'grid grid-cols-2 md:flex md:flex-row items-center gap-5 '
 					}
 				>
 					{socials.map((social, index) => (

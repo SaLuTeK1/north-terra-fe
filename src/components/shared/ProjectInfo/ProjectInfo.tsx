@@ -12,7 +12,7 @@ interface IProps extends PropsWithChildren {
 const ProjectInfo: FC<IProps> = ({ item, children }) => {
 	const { name, showOfDescription } = item
 	return (
-		<div className={cn('flex flex-col gap-5')}>
+		<div className={cn('flex flex-col gap-5 px-3')}>
 			<HaasGroteskText
 				className={
 					'text-[32px] leading-[36px] lg:leading-[55px] lg:text-[50px] font-medium'
