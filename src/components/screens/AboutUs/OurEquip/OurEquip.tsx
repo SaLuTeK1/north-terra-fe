@@ -2,7 +2,6 @@
 
 import React, { FC } from 'react'
 
-import YCarousel from '@/components/shared/EmblaCarousel/YCarousel/YCarousel'
 import { HoverVideoCard } from '@/components/shared/HoverVideoCard/HoverVideoCard'
 import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
 
@@ -10,7 +9,6 @@ import { useGsapFadeIn } from '@/hooks/animations/useGsapFadeIn'
 import { useGsapFadeInStagger } from '@/hooks/animations/useGsapFadeInStagger'
 
 import { ourEquip } from '@/configs/db'
-import { IEquipment } from '@/shared/interfaces/equipments.interface'
 
 const OurEquip: FC = () => {
 	const containerRef = useGsapFadeInStagger('.stagger-card', {

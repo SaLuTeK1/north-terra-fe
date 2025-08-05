@@ -5,8 +5,6 @@ import { FC } from 'react'
 import { Card } from '@/components/ui/card'
 import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
 
-import { useHoverVideo } from '@/hooks/useHoverVideo'
-
 import { cn } from '@/lib/utils'
 import { ICard } from '@/shared/interfaces/info.card.interface'
 
@@ -34,7 +32,7 @@ const InfoCard: FC<IProps> = ({ className, cardInfo, isBig }) => {
 						loop
 						muted
 						playsInline
-						className="w-full h-full object-contain rounded-lg"
+						className='w-full h-full object-contain rounded-lg'
 					/>
 				</span>
 			)}
@@ -48,7 +46,9 @@ const InfoCard: FC<IProps> = ({ className, cardInfo, isBig }) => {
 				<span>#{id}</span>
 				<div className={'flex flex-col gap-4 lg:gap-0'}>
 					<HaasGroteskText
-						className={'text-[32px] md:text-[38px] lg:text-[55px] font-medium'}
+						className={
+							'text-[32px] md:text-[38px] lg:text-[55px] font-medium'
+						}
 					>
 						{title}
 					</HaasGroteskText>

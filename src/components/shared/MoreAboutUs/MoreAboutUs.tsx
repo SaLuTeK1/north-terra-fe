@@ -2,7 +2,6 @@
 
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ArrowUpRight } from 'lucide-react'
 import Image, { StaticImageData } from 'next/image'
 import { useRouter } from 'next/navigation'
 import React, { FC, useEffect, useRef, useState } from 'react'
@@ -47,7 +46,7 @@ const MoreAboutUs: FC<IProps> = ({ background }) => {
 	return (
 		<>
 			<section
-				onClick={()=>isMobile? {} :router.push('/lets-talk')}
+				onClick={() => (isMobile ? {} : router.push('/lets-talk'))}
 				onMouseEnter={() => setHovered(true)}
 				onMouseLeave={() => setHovered(false)}
 				ref={sectionRef}
@@ -55,7 +54,8 @@ const MoreAboutUs: FC<IProps> = ({ background }) => {
 			>
 				<CursorFollowerInsideSection
 					active={hovered && !isMobile}
-					containerRef={sectionRef as React.RefObject<HTMLDivElement>}/>
+					containerRef={sectionRef as React.RefObject<HTMLDivElement>}
+				/>
 
 				{background && (
 					<Image

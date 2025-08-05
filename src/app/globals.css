@@ -126,11 +126,11 @@
     }
 
     .burger-overlay {
-        @apply fixed inset-0 z-100 bg-white px-4 py-5  pointer-events-none transition-opacity duration-300;
+        @apply fixed inset-0 z-100 bg-white px-4 py-5 opacity-0 pointer-events-none transition-opacity duration-300;
     }
 
     .burger-overlay-open {
-        @apply pointer-events-auto;
+        @apply opacity-100 pointer-events-auto;
     }
 }
 
@@ -169,6 +169,14 @@ body{
 .gradient-bg{
     background: linear-gradient(90deg, #1E458A 0%, #4582EE 76%);
 }
+
+/*@keyframes fadeIn {*/
+/*    from { opacity: 0; transform: scale(0.5) translate(-50%, -50%); }*/
+/*    to { opacity: 1; transform: scale(1) translate(-50%, -50%); }*/
+/*}*/
+
+
+
 
 @layer base {
     * {

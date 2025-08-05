@@ -44,7 +44,7 @@ export const useGsapFadeIn = (
 		}, ref)
 
 		return () => ctx.revert()
-	}, [])
+	}, [options.delay, options.duration, options.ease, options.end, options.start, options.y])
 
 	return ref
 }

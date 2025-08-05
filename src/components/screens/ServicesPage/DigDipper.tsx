@@ -38,7 +38,7 @@ const DigDipper = () => {
 		})
 
 		return () => ctx.revert()
-	}, [])
+	}, [isMobile])
 
 	useEffect(() => {
 		const timeout = setTimeout(() => ScrollTrigger.refresh(), 300)

@@ -38,7 +38,7 @@ export const useGsapWaveText = (
 		}, textRef)
 
 		return () => ctx.revert()
-	}, [])
+	}, [options.delay, options.duration, options.ease, options.stagger, options.y])
 
 	return textRef
 }
