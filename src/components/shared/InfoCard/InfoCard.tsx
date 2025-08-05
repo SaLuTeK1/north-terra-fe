@@ -5,8 +5,6 @@ import { FC } from 'react'
 import { Card } from '@/components/ui/card'
 import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
 
-import { useHoverVideo } from '@/hooks/useHoverVideo'
-
 import { cn } from '@/lib/utils'
 import { ICard } from '@/shared/interfaces/info.card.interface'
 
@@ -18,7 +16,6 @@ interface IProps {
 
 const InfoCard: FC<IProps> = ({ className, cardInfo, isBig }) => {
 	const { id, description, title, bg } = cardInfo
-	const { videoRef, handleMouseEnter, handleMouseLeave } = useHoverVideo()
 
 	return (
 		<Card
@@ -26,14 +23,13 @@ const InfoCard: FC<IProps> = ({ className, cardInfo, isBig }) => {
 				'relative rounded-10 lg:rounded-[20px] overflow-hidden',
 				className
 			)}
-			onMouseEnter={handleMouseEnter}
-			onMouseLeave={handleMouseLeave}
 		>
 			{bg && (
 				<span className='absolute z-0 w-full h-full'>
 					<video
-						ref={videoRef}
 						src={bg}
+						autoPlay
+						loop
 						muted
 						playsInline
 						className='w-full h-full object-contain rounded-lg'
@@ -50,7 +46,9 @@ const InfoCard: FC<IProps> = ({ className, cardInfo, isBig }) => {
 				<span>#{id}</span>
 				<div className={'flex flex-col gap-4 lg:gap-0'}>
 					<HaasGroteskText
-						className={'text-[32px] md:text-[38px] lg:text-[55px] font-medium'}
+						className={
+							'text-[32px] md:text-[38px] lg:text-[55px] font-medium'
+						}
 					>
 						{title}
 					</HaasGroteskText>

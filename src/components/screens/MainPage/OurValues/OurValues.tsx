@@ -1,5 +1,8 @@
+'use client'
+
 import React from 'react'
 
+import HCarousel from '@/components/shared/EmblaCarousel/HCarousel/HCarousel'
 import { HoverVideoCard } from '@/components/shared/HoverVideoCard/HoverVideoCard'
 import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
 import { VideoButton } from '@/components/ui/video-button'
@@ -13,7 +16,7 @@ const OurValues = () => {
 				'max-w-max-wrap md:w-wrap mx-4 md:mx-auto mt-[50px] md:mt-[100px]'
 			}
 		>
-			<div className={'flex flex-col gap-5 items-center mb-[50px]'}>
+			<div className={'flex flex-col gap-5 items-center mb-6 md:mb-[50px]'}>
 				<HaasGroteskText
 					className={
 						'font-medium lg:text-[75px] text-[40px] text-center'
@@ -33,8 +36,12 @@ const OurValues = () => {
 			</div>
 			<div>
 				<div className='md:hidden flex gap-5 overflow-x-auto snap-x py-3.5 snap-mandatory scroll-pl-4'>
-					{ourValues.map(i => (
-						<div key={i.id} className='snap-start shrink-0 w-[85%]'>
+					<HCarousel
+						slides={ourValues}
+						options={{
+							align: 'center'
+						}}
+						renderSlide={i => (
 							<HoverVideoCard
 								className='px-5 py-6 h-full shadow-main-tf'
 								id={i.id}
@@ -42,8 +49,8 @@ const OurValues = () => {
 								name={i.name}
 								description={i.description}
 							/>
-						</div>
-					))}
+						)}
+					/>
 				</div>
 
 				{/* Desktop grid */}
@@ -60,9 +67,9 @@ const OurValues = () => {
 					))}
 				</div>
 				<VideoButton
-					className={'w-full h-[50px] lg:h-[75px] mt-[50px]'}
+					className={'w-full h-[50px] lg:h-[75px] mt-6 md:mt-[50px]'}
 					video={'videos/Buttons/ButtonOurValues.webm'}
-					link={'/'}
+					link={'/careers'}
 				/>
 			</div>
 		</div>

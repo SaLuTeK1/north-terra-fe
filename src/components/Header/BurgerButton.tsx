@@ -9,18 +9,17 @@ import { BurgerNavItem } from '@/components/Header/BurgerNavItem'
 import { navItems } from '@/components/Header/Header'
 import { AvalorText } from '@/components/ui/avalor-text'
 
-import { useBurgerMenu } from '@/hooks/useBurgerMenu'
-
 import logo from '@/assets/images/logo.png'
 
 import { cn } from '@/lib/utils'
 
 interface IProps {
 	className?: string
+	toggle: () => void
+	isOpen: boolean
 }
 
-const BurgerButton: FC<IProps> = ({ className }) => {
-	const { isOpen, toggle } = useBurgerMenu()
+const BurgerButton: FC<IProps> = ({ className, isOpen, toggle }) => {
 	const router = useRouter()
 
 	const onLetsTalk = () => {
@@ -33,7 +32,7 @@ const BurgerButton: FC<IProps> = ({ className }) => {
 			<div
 				onClick={toggle}
 				className={cn(
-					'bg-white z-[51] shadow-main-tf rounded-[5px] flex flex-col justify-between py-2.5 px-[7px] place-content-center aspect-square cursor-pointer transition-all duration-300',
+					'bg-white z-[101] shadow-main-tf rounded-[5px] flex flex-col justify-between py-2.5 px-[7px] place-content-center aspect-square cursor-pointer transition-all duration-300',
 					className
 				)}
 			>

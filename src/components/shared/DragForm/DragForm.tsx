@@ -43,13 +43,13 @@ export const FormFileDropzone: FC<IProps> = ({ value, onChange }) => {
 	return (
 		<div
 			{...getRootProps()}
-			className='border border-dashed w-full h-[250px] border-main-blue rounded-md p-6 bg-white text-white text-center cursor-pointer transition hover:bg-white/90'
+			className='border border-dashed w-full h-[250px] flex flex-col justify-center md:justify-start border-main-blue rounded-md p-6 bg-white text-white text-center cursor-pointer transition hover:bg-white/90'
 		>
 			<input {...getInputProps()} />
 			{isDragActive ? (
 				<p>Drop the files here ...</p>
 			) : (
-				<div className='flex justify-center flex-col items-center mt-10'>
+				<div className='flex justify-center flex-col items-center md:mt-10'>
 					<CloudUpload color='#1849d6' size={36} />
 					<p className='text-black font-medium'>
 						Drag your file(s) or{' '}

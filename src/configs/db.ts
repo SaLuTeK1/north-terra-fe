@@ -54,19 +54,19 @@ export const ourValues = [
 		description: 'Collaboration drives every project’s success'
 	},
 	{
-		id: 6,
+		id: 4,
 		video: 'videos/OurValues/Excellence.webm',
 		name: 'Excellence',
 		description: 'Smart planning, smooth execution, zero waste'
 	},
 	{
-		id: 4,
+		id: 5,
 		video: 'videos/OurValues/Discipline.webm',
 		name: 'Discipline',
 		description: 'Precision, clarity, and high standards—always'
 	},
 	{
-		id: 5,
+		id: 6,
 		video: 'videos/OurValues/Efficiency.webm',
 		name: 'Efficiency',
 		description:

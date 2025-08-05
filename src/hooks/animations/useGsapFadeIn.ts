@@ -23,11 +23,11 @@ export const useGsapFadeIn = (
 			gsap.fromTo(
 				ref.current,
 				{
-					autoAlpha: 0,
+					opacity: 0,
 					y: options.y ?? 50
 				},
 				{
-					autoAlpha: 1,
+					opacity: 1,
 					y: 0,
 					duration: options.duration ?? 1,
 					delay: options.delay ?? 0,
@@ -40,10 +40,11 @@ export const useGsapFadeIn = (
 					}
 				}
 			)
+
 		}, ref)
 
 		return () => ctx.revert()
-	}, [])
+	}, [options.delay, options.duration, options.ease, options.end, options.start, options.y])
 
 	return ref
 }

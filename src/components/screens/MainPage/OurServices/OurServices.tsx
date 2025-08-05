@@ -7,8 +7,9 @@ import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
 
 import { ourServices } from '@/configs/db'
 import { useGsapFadeInStagger } from '@/hooks/animations/useGsapFadeInStagger'
+import HCarousel from '@/components/shared/EmblaCarousel/HCarousel/HCarousel'
 
-const OurServices = () => {
+const OurServices = ({noTitle}:{noTitle?:boolean}) => {
 
 	const containerRef = useGsapFadeInStagger('.info-card', {
 		y: 100,
@@ -22,28 +23,32 @@ const OurServices = () => {
 		<div
 			ref={containerRef}
 			className={
-				'mx-4 max-w-max-wrap flex flex-col items-center mt-[50px] md:mt-[100px] md:w-wrap md:mx-auto'
+				'mx-4 max-w-max-wrap flex flex-col items-center my-[50px] md:my-[100px] md:w-wrap md:mx-auto'
 			}
 		>
+			{!noTitle &&
 			<HaasGroteskText
-				className={'lg:text-[75px] text-[40px] text-center font-medium'}
+				className={'lg:text-[75px] text-[40px] text-center font-medium mb-6 md:mb-[50px]'}
 			>
 				Our Services
 			</HaasGroteskText>
-			<section className='mb-[50px] w-full lg:mb-[100px] mt-6 lg:mt-[50px]'>
+			}
+			<section className=' w-full'>
 				{/* Mobile слайдер */}
-				<div className='md:hidden py-3.5 flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-pl-4'>
-					{ourServices.map(service => (
-						<div
-							key={service.id}
-							className='snap-start shrink-0 w-[55%]'
-						>
+				<div className='md:hidden py-3.5 flex gap-5'>
+					<HCarousel
+						slides={ourServices}
+						options={{
+							align: 'center',
+						}}
+						renderSlide={(service) => (
 							<InfoCard
 								className='aspect-[224/307] h-[310px] shadow-main-tf'
 								cardInfo={service}
 							/>
-						</div>
-					))}
+						)}
+					/>
+
 				</div>
 
 				{/* Desktop grid */}
