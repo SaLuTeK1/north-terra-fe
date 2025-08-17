@@ -3,6 +3,7 @@ import React from 'react'
 import { LetsTalkForm } from '@/components/screens/LetsTalksPage/LetsTalkForm'
 import { FaQs } from '@/components/shared/FAQs/FAQs'
 import { HeaderImage } from '@/components/shared/HeaderImage/HeaderImage'
+import StyledMap from '@/components/shared/StyledMap/StyledMap'
 
 const LetsTalksPage = () => {
 	return (
@@ -13,13 +14,14 @@ const LetsTalksPage = () => {
 			>
 				<div
 					className={
-						'flex md:flex-row flex-col justify-between gap-5'
+						'flex md:flex-row flex-col justify-between gap-10 '
 					}
 				>
 					<LetsTalkForm />
-					<div
-						className={'bg-gray-500 w-full aspect-square md:flex-1'}
-					></div>
+					<div className="flex-1  aspect-square ">
+						<StyledMap />
+					</div>
+
 				</div>
 			</div>
 			<FaQs />

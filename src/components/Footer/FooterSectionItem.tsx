@@ -15,7 +15,7 @@ const FooterSectionItem: FC<IProps> = ({ item }) => {
 			<Link
 				href={link}
 				className={
-					'flex font-inter font-semibold text-secondary-grey uppercase text-[14px] md:text-[16px] lg:text-[20px]'
+					'flex font-inter font-semibold transition text-secondary-grey uppercase text-[14px] md:text-[16px] lg:text-[20px] hover:text-secondary-blue'
 				}
 			>
 				{title}

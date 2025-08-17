@@ -21,7 +21,7 @@ const LetsTalkForm: FC = () => {
 		reset()
 	}
 	return (
-		<div className={'flex-1'}>
+		<div className={'flex-1 aspect-square'}>
 			<form
 				onSubmit={handleSubmit(submit)}
 				className={'flex flex-col justify-between h-full'}
@@ -34,7 +34,7 @@ const LetsTalkForm: FC = () => {
 
 						<div
 							className={
-								'flex lg:flex-row flex-col lg:items-end w-full lg:justify-between gap-5'
+								'flex lg:flex-row flex-col lg:items-end w-full lg:justify-between gap-4'
 							}
 						>
 							<Input
