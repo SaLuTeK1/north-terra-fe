@@ -15,7 +15,7 @@ const OurServices = ({noTitle}:{noTitle?:boolean}) => {
 		y: 100,
 		duration: 1,
 		stagger: 0.25,
-		start: 'top 45%',
+		start: `top ${noTitle? '85%' : '45%'}`,
 		end: 'bottom 30%'
 	})
 

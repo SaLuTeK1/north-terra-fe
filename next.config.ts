@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+	/* config options here */
 	images: {
 		remotePatterns: [
 			{
@@ -16,6 +16,29 @@ const nextConfig: NextConfig = {
 				pathname: '/**'
 			}
 		],
+	},
+	// Performance optimizations
+	experimental: {
+		optimizePackageImports: ['gsap', 'lucide-react'],
+	},
+	// Enable compression
+	compress: true,
+	// Optimize bundle size (enabled by default in Next.js 13+)
+	// Enable webpack optimizations
+	webpack: (config, { dev, isServer }) => {
+		// Optimize video loading
+		config.module.rules.push({
+			test: /\.(webm|mp4|ogg)$/,
+			use: {
+				loader: 'file-loader',
+				options: {
+					publicPath: '/_next/static/videos/',
+					outputPath: 'static/videos/',
+				},
+			},
+		})
+
+		return config
 	},
 };
 

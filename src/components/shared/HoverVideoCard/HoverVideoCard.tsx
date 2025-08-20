@@ -4,9 +4,10 @@ import { FC } from 'react'
 
 import { Card } from '@/components/ui/card'
 import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
+import { LazyVideo } from '@/components/ui/LazyVideo'
 
-import { useHoverVideo } from '@/hooks/useHoverVideo'
 import { useIsMobile } from '@/hooks/useIsMobile'
+import { useHoverVideo } from '@/hooks/useHoverVideo'
 
 import { cn } from '@/lib/utils'
 
@@ -17,8 +18,8 @@ const HoverVideoCard: FC<{
 	description?: string
 	className?: string
 }> = ({ id, video, name, description, className }) => {
-	const { videoRef, handleMouseEnter, handleMouseLeave } = useHoverVideo()
 	const isMobile = useIsMobile()
+	const { videoRef, handleMouseEnter, handleMouseLeave } = useHoverVideo()
 
 	return (
 		<Card
@@ -26,8 +27,8 @@ const HoverVideoCard: FC<{
 				'relative overflow-hidden w-full rounded-[10px] flex items-center',
 				className
 			)}
-			onMouseEnter={handleMouseEnter}
-			onMouseLeave={handleMouseLeave}
+			onMouseEnter={!isMobile ? handleMouseEnter : undefined}
+			onMouseLeave={!isMobile ? handleMouseLeave : undefined}
 		>
 			<span className='absolute top-5 z-10 left-5 font-inter font-medium text-[20px] text-maingrey'>
 				#{id}
@@ -35,18 +36,20 @@ const HoverVideoCard: FC<{
 			<div className={'flex flex-col'}>
 				<span className='flex justify-center z-0 w-full items-center'>
 					{isMobile ? (
-						<video
-							src={video}
+						<LazyVideo
+							src={video || ''}
 							muted
 							className='w-full h-full object-cover rounded-lg'
+							preload="metadata"
 						/>
 					) : (
 						<video
 							ref={videoRef}
-							src={video}
+							src={video || ''}
 							muted
 							playsInline
 							className='w-full h-full object-cover rounded-lg'
+							preload="metadata"
 						/>
 					)}
 				</span>

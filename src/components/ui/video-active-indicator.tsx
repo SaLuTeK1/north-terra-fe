@@ -1,6 +1,6 @@
 import { FC } from 'react'
 
-import { useHoverVideo } from '@/hooks/useHoverVideo'
+import { LazyVideo } from '@/components/ui/LazyVideo'
 
 import { cn } from '@/lib/utils'
 
@@ -18,21 +18,17 @@ const ActiveIndicatorWithVideo: FC<IProps> = ({
 	inactiveVideo,
 	...rest
 }) => {
-	const { videoRef, handleMouseEnter, handleMouseLeave } = useHoverVideo()
-
 	return (
 		<div
-			onMouseEnter={handleMouseEnter}
-			onMouseLeave={handleMouseLeave}
 			className={cn('relative', className)}
 			{...rest}
 		>
-			<video
-				ref={videoRef}
+			<LazyVideo
 				src={isActive ? activeVideo : inactiveVideo}
 				className='absolute inset-0 w-full h-full object-cover rounded-full pointer-events-none'
 				muted
 				playsInline
+				preload="metadata"
 			/>
 		</div>
 	)

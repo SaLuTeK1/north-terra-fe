@@ -3,143 +3,72 @@ import React from 'react'
 
 import { Footer } from '@/components/Footer/Footer'
 import Header from '@/components/Header/Header'
-import SmoothScrollLayout from '@/components/layouts/ScrollSmootherLayout'
-
 import './globals.css'
 
 export const metadata: Metadata = {
 	metadataBase: new URL('https://northterra.ca'),
-
 	title: {
 		default: 'North Terra',
-		template: '%s | NorthTerra'
+		template: '%s | NorthTerra',
 	},
-
 	description:
 		'Excavation, Earthworks, Site Grading, and Remediation services for industrial, commercial, and institutional projects across Toronto & GTA, backed by 30+ years of proven expertise.',
-
 	keywords: [
-		'NorthTerra',
-		'Excavation',
-		'Land Grading',
-		'Bulk Excavation',
-		'Site Preparation',
-		'Trenching',
-		'Backfilling',
-		'Foundation Excavation',
-		'Underground Parking Excavation',
-		'Stormwater Management Construction',
-		'Earthworks',
-		'Siteworks',
-		'Industrial Excavation',
-		'Commercial Excavation',
-		'Groundwork',
-		'Site Grading',
-		'Remediation Services'
+		'NorthTerra','Excavation','Land Grading','Bulk Excavation','Site Preparation',
+		'Trenching','Backfilling','Foundation Excavation','Underground Parking Excavation',
+		'Stormwater Management Construction','Earthworks','Siteworks','Industrial Excavation',
+		'Commercial Excavation','Groundwork','Site Grading','Remediation Services'
 	],
-
 	openGraph: {
 		title: 'NorthTerra — Solid Foundations',
-		description:
-			'Excavation, Earthworks & Grading Services Backed by 30+ Years of Proven Experience',
+		description: 'Excavation, Earthworks & Grading Services Backed by 30+ Years of Proven Experience',
 		url: '/',
 		siteName: 'NorthTerra',
 		type: 'website',
 		locale: 'en_CA',
 		images: [
-			{
-				url: '/images/logo-1200x630.png',
-				width: 1200,
-				height: 630,
-				alt: 'NorthTerra Logo'
-			},
-			{
-				url: '/images/logo-800x418.png',
-				width: 800,
-				height: 418,
-				alt: 'NorthTerra Logo Wide'
-			},
-			{
-				url: '/images/logo-800x800.png',
-				width: 800,
-				height: 800,
-				alt: 'NorthTerra Logo Square'
-			},
-			{
-				url: '/images/logo-280x150.png',
-				width: 280,
-				height: 150,
-				alt: 'NorthTerra Logo Small'
-			}
-		]
+			{ url: '/images/logo-1200x630.png', width: 1200, height: 630, alt: 'NorthTerra Logo' },
+			{ url: '/images/logo-800x418.png',  width: 800,  height: 418, alt: 'NorthTerra Logo Wide' },
+			{ url: '/images/logo-800x800.png',  width: 800,  height: 800, alt: 'NorthTerra Logo Square' },
+			{ url: '/images/logo-280x150.png',  width: 280,  height: 150, alt: 'NorthTerra Logo Small' },
+		],
 	},
-
 	twitter: {
 		card: 'summary_large_image',
 		title: 'NorthTerra — Solid Foundations',
-		description:
-			'Excavation, Earthworks & Grading Services Backed by 30+ Years of Proven Experience',
-		images: ['/images/logo-1200x630.png']
+		description: 'Excavation, Earthworks & Grading Services Backed by 30+ Years of Proven Experience',
+		images: ['/images/logo-1200x630.png'],
 	},
-
+	alternates: {
+		canonical: '/',
+		// languages: { 'en-CA': '/', 'uk-UA': '/uk' }
+	},
 	icons: {
 		icon: [
-			{
-				url: '/icons/favicon-16x16.ico',
-				sizes: '16x16',
-				type: 'image/x-icon'
-			},
-			{
-				url: '/icons/favicon-32x32.ico',
-				sizes: '32x32',
-				type: 'image/x-icon'
-			}
+			{ url: '/icons/favicon-16x16.ico', sizes: '16x16', type: 'image/x-icon' },
+			{ url: '/icons/favicon-32x32.ico', sizes: '32x32', type: 'image/x-icon' },
 		],
 		shortcut: '/icons/favicon-32x32.ico',
 		apple: [
-			{
-				url: '/icons/favicon-180x180.ico',
-				sizes: '180x180',
-				type: 'image/x-icon'
-			}
+			{ url: '/icons/favicon-180x180.ico', sizes: '180x180', type: 'image/x-icon' },
 		],
 		other: [
-			{
-				rel: 'icon',
-				url: '/icons/favicon-512x512.ico',
-				sizes: '512x512',
-				type: 'image/x-icon'
-			}
-		]
+			{ rel: 'icon', url: '/icons/favicon-512x512.ico', sizes: '512x512', type: 'image/x-icon' },
+		],
 	},
-
-	robots: {
-		index: true,
-		follow: true,
-		nocache: false
-	}
+	robots: { index: true, follow: true, nocache: false },
 }
 
-export default function RootLayout({
-	children
-}: Readonly<{
-	children: React.ReactNode
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
 	return (
-		<html lang='en'>
-			<body className={`antialiased`}>
-				<SmoothScrollLayout>
-					<Header />
-					<div
-						style={{
-							paddingTop: '100px'
-						}}
-					>
-						{children}
-					</div>
-					<Footer />
-				</SmoothScrollLayout>
-			</body>
+		<html lang="en">
+		<body className="antialiased">
+
+			<Header />
+			<div style={{ paddingTop: '100px' }}>{children}</div>
+			<Footer />
+
+		</body>
 		</html>
 	)
 }

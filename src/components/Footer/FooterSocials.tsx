@@ -57,18 +57,19 @@ const FooterSocials: FC = () => {
 				>
 					{socials.map((social, index) => (
 						<span
-							className={
-								'flex flex-row items-center gap-1 md:gap-2.5'
-							}
 							key={index}
+							className='group flex flex-row items-center gap-1 md:gap-2.5 cursor-pointer'
 						>
-							{social.icon}
+							{/* іконка */}
+							<span className='text-white transition group-hover:text-secondary-blue'>
+								{social.icon}
+							</span>
+
+							{/* посилання */}
 							<a
-								target={'_blank'}
-								className={
-									'font-inter text-white text-[14px] md:text-[16px] lg:text-[20px]'
-								}
+								target='_blank'
 								href={social.href}
+								className='font-inter transition text-white text-[14px] md:text-[16px] lg:text-[20px] group-hover:text-secondary-blue'
 							>
 								{social.name}
 							</a>

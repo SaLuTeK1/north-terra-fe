@@ -1,31 +1,9 @@
 'use client'
 
-import React, { useEffect, useRef } from 'react'
+import React from 'react'
+import { LazyVideo } from '@/components/ui/LazyVideo'
 
 const Introduction = () => {
-	const videoRef = useRef<HTMLVideoElement>(null)
-
-	useEffect(() => {
-		const videoElement = videoRef.current
-		if (!videoElement) return
-
-		const observer = new IntersectionObserver(
-			([entry]) => {
-				if (entry.isIntersecting) {
-					videoElement.play().catch(() => {})
-				} else {
-					videoElement.pause()
-				}
-			},
-			{ threshold: 0.2 }
-		)
-
-		observer.observe(videoElement)
-
-		return () => {
-			observer.unobserve(videoElement)
-		}
-	}, [])
 
 	return (
 		<div className={'relative'}>
@@ -48,14 +26,14 @@ const Introduction = () => {
 								Commercial & Residential Work
 							</span>
 							<span className='relative w-[40px] h-[30px] hidden md:flex'>
-								<video
-									ref={videoRef}
+								<LazyVideo
 									src={'videos/Icons/Scoop.webm'}
 									muted
 									autoPlay
 									loop
 									playsInline
 									className='w-full h-full object-cover z-0'
+									preload="metadata"
 								/>
 							</span>
 							<span className='text-[#d9d9d9] 3xl:text-[1vw] lg:text-[22px] text-[16px] flex items-center gap-1.5'>
@@ -95,14 +73,14 @@ const Introduction = () => {
 						</div>
 						<div className='flex lg:hidden flex-col items-center gap-3.5'>
 							<span className='relative hidden md:flex min-h-[30px] min-w-[30px] w-[1.5vw] h-[1.5vw]'>
-								<video
-									ref={videoRef}
+								<LazyVideo
 									src={'videos/Icons/Scoop.webm'}
 									muted
 									autoPlay
 									loop
 									playsInline
 									className='w-full h-full object-cover z-0'
+									preload="metadata"
 								/>
 							</span>
 							<span className='text-[#d9d9d9] 3xl:text-[1vw] lg:text-[22px] text-[16px] '>
@@ -151,14 +129,14 @@ const Introduction = () => {
 				</div>
 				{/* Відео */}
 				<div className='relative h-[80vh] w-full'>
-					<video
-						ref={videoRef}
+					<LazyVideo
 						src={'videos/Home page Video.webm'}
 						muted
 						autoPlay
 						loop
 						playsInline
 						className='w-full h-full object-cover z-0'
+						preload="metadata"
 					/>
 				</div>
 			</div>
