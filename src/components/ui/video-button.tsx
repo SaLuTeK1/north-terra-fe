@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { ButtonHTMLAttributes, PropsWithChildren } from 'react'
 
-import { useHoverVideo } from '@/hooks/useHoverVideo'
+import { LazyVideo } from '@/components/ui/LazyVideo'
 
 import { cn } from '@/lib/utils'
 
@@ -26,7 +26,6 @@ const VideoButton = ({
 	disabled,
 	...rest
 }: IProps) => {
-	const { videoRef, handleMouseEnter, handleMouseLeave } = useHoverVideo()
 
 	const commonClasses = cn(
 		'w-[155px] h-[44px] cursor-pointer relative flex items-center justify-center overflow-hidden rounded-lg transition-opacity',
@@ -36,12 +35,12 @@ const VideoButton = ({
 
 	const content = (
 		<>
-			<video
-				ref={videoRef}
+			<LazyVideo
 				src={video}
 				muted
 				playsInline
 				className='absolute inset-0 w-full h-full object-cover z-0'
+				preload="metadata"
 			/>
 			<span className='relative z-10 flex items-center gap-2'>
 				{isLoading ? 'Loading...' : children}
@@ -54,8 +53,6 @@ const VideoButton = ({
 			<Link
 				href={link}
 				className={commonClasses}
-				onMouseEnter={handleMouseEnter}
-				onMouseLeave={handleMouseLeave}
 				aria-disabled={disabled}
 			>
 				{content}
@@ -66,8 +63,6 @@ const VideoButton = ({
 	return (
 		<button
 			className={commonClasses}
-			onMouseEnter={handleMouseEnter}
-			onMouseLeave={handleMouseLeave}
 			disabled={disabled}
 			{...rest}
 		>

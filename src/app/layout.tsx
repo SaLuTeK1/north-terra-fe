@@ -1,11 +1,9 @@
 import type { Metadata } from 'next'
-import dynamic from 'next/dynamic'
 import React from 'react'
 
 import { Footer } from '@/components/Footer/Footer'
 import Header from '@/components/Header/Header'
 import './globals.css'
-import ClientSmooth from '@/components/layouts/ClientSmooth'
 
 export const metadata: Metadata = {
 	metadataBase: new URL('https://northterra.ca'),
