@@ -37,7 +37,7 @@ const HoverVideoCard: FC<{
 				#{id}
 			</span>
 			<div className={'flex flex-col w-full'}>
-				<span className='flex justify-center relative h-[132px] z-0 w-full items-center'>
+				<span className='flex justify-center relative md:static h-[132px] md:h-auto z-0 w-full items-center'>
 					{isMobile ? (
 						image ? (
 							<Image
