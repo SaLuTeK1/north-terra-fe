@@ -7,6 +7,7 @@ import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
 
 import { useGsapFadeIn } from '@/hooks/animations/useGsapFadeIn'
 import { useGsapFadeInStagger } from '@/hooks/animations/useGsapFadeInStagger'
+import { useIsMobile } from '@/hooks/useIsMobile'
 
 import { ourEquip } from '@/configs/db'
 
@@ -25,6 +26,8 @@ const OurEquip: FC = () => {
 		start: 'top 45%',
 		end: 'bottom 30%'
 	})
+
+	const isMobile = useIsMobile()
 
 	return (
 		<div
@@ -51,6 +54,8 @@ const OurEquip: FC = () => {
 						key={i.id}
 						id={i.id}
 						video={i.video}
+						image={i.image}
+						{...(isMobile ? { currentTime: 0.1 } : {})}
 					/>
 				))}
 			</div>

@@ -1,6 +1,7 @@
 'use client'
 
 import { FC } from 'react'
+import Image from 'next/image'
 
 import { Card } from '@/components/ui/card'
 import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
@@ -14,12 +15,14 @@ import { cn } from '@/lib/utils'
 const HoverVideoCard: FC<{
 	id: number
 	video?: string
+	image?: string
 	name?: string
 	description?: string
 	className?: string
-}> = ({ id, video, name, description, className }) => {
+	currentTime?: number
+}> = ({ id, video, image, name, description, className, currentTime }) => {
 	const isMobile = useIsMobile()
-	const { videoRef, handleMouseEnter, handleMouseLeave } = useHoverVideo()
+	const { videoRef, handleMouseEnter, handleMouseLeave } = useHoverVideo(currentTime)
 
 	return (
 		<Card
@@ -33,15 +36,24 @@ const HoverVideoCard: FC<{
 			<span className='absolute top-5 z-10 left-5 font-inter font-medium text-[20px] text-maingrey'>
 				#{id}
 			</span>
-			<div className={'flex flex-col'}>
-				<span className='flex justify-center z-0 w-full items-center'>
+			<div className={'flex flex-col w-full'}>
+				<span className='flex justify-center relative h-[132px] z-0 w-full items-center'>
 					{isMobile ? (
-						<LazyVideo
-							src={video || ''}
-							muted
-							className='w-full h-full object-cover rounded-lg'
-							preload="metadata"
-						/>
+						image ? (
+							<Image
+								src={image}
+								alt={name || `Equipment ${id}`}
+								fill
+								className='w-full h-full object-cover rounded-lg'
+							/>
+						) : (
+							<LazyVideo
+								src={video || ''}
+								muted
+								className='w-full h-full object-cover rounded-lg'
+								preload="metadata"
+							/>
+						)
 					) : (
 						<video
 							ref={videoRef}

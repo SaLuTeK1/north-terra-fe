@@ -5,32 +5,38 @@ export const ourEquip = [
 	{
 		id: 1,
 		name: 'caterpillar',
-		video: 'videos/OurEquipment/Caterpillar.webm'
+		video: 'videos/OurEquipment/Caterpillar.webm',
+		image: '/images/OurEquip/Caterpillar.png'
 	},
 	{
 		id: 2,
 		name: 'komatsu',
-		video: 'videos/OurEquipment/Kamatsu.webm'
+		video: 'videos/OurEquipment/Kamatsu.webm',
+		image: '/images/OurEquip/komatsu.png'
 	},
 	{
 		id: 3,
 		name: 'volvo',
-		video: 'videos/OurEquipment/Volvo.webm'
+		video: 'videos/OurEquipment/Volvo.webm',
+		image: '/images/OurEquip/volvo.png'
 	},
 	{
 		id: 4,
 		name: 'johndeere',
-		video: 'videos/OurEquipment/JohnDeere.webm'
+		video: 'videos/OurEquipment/JohnDeere.webm',
+		image: '/images/OurEquip/johndeere.png'
 	},
 	{
 		id: 5,
 		name: 'topcon',
-		video: 'videos/OurEquipment/Topcon.webm'
+		video: 'videos/OurEquipment/Topcon.webm',
+		image: '/images/OurEquip/topcon.png'
 	},
 	{
 		id: 6,
 		name: 'agtech',
-		video: 'videos/OurEquipment/Agtek.webm'
+		video: 'videos/OurEquipment/Agtek.webm',
+		image: '/images/OurEquip/Agtek.png'
 	}
 ]
 
@@ -38,36 +44,42 @@ export const ourValues = [
 	{
 		id: 1,
 		video: 'videos/OurValues/Integrity.webm',
+		image:'/images/OurValues/Integrity.png',
 		name: 'Integrity',
 		description: 'Honest work, clear communication, no shortcuts'
 	},
 	{
 		id: 2,
 		video: 'videos/OurValues/Precision.webm',
+		image:'/images/OurValues/Precision.png',
 		name: 'Precision',
 		description: 'Attention to detail at every stage'
 	},
 	{
 		id: 3,
 		video: 'videos/OurValues/Teamwork.webm',
+		image:'/images/OurValues/Teamwork.png',
 		name: 'Teamwork',
 		description: 'Collaboration drives every project’s success'
 	},
 	{
 		id: 4,
 		video: 'videos/OurValues/Excellence.webm',
+		image:'/images/OurValues/Excellence.png',
 		name: 'Excellence',
 		description: 'Smart planning, smooth execution, zero waste'
 	},
 	{
 		id: 5,
 		video: 'videos/OurValues/Discipline.webm',
+		image:'/images/OurValues/Discipline.png',
 		name: 'Discipline',
 		description: 'Precision, clarity, and high standards—always'
 	},
 	{
 		id: 6,
 		video: 'videos/OurValues/Efficiency.webm',
+		image:'/images/OurValues/Efficiency.png',
 		name: 'Efficiency',
 		description:
 			'Order, responsibility, and steady execution define our daily work'

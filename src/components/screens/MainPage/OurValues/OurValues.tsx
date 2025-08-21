@@ -46,6 +46,7 @@ const OurValues = () => {
 								className='px-5 py-6 h-full shadow-main-tf'
 								id={i.id}
 								video={i.video}
+								image={i.image}
 								name={i.name}
 								description={i.description}
 							/>

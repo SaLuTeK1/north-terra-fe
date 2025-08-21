@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-export const useHoverVideo = () => {
+export const useHoverVideo = (currentTime?: number) => {
 	const videoRef = useRef<HTMLVideoElement>(null)
 	const [isHovered, setIsHovered] = useState(false)
 
@@ -10,18 +10,28 @@ export const useHoverVideo = () => {
 
 		const handleEnded = () => {
 			if (isHovered) {
-				vid.currentTime = 0
+				if (currentTime !== undefined) {
+					vid.currentTime = currentTime
+				} else {
+					vid.currentTime = 0
+				}
 				vid.play()
 			}
 		}
 
 		vid.addEventListener('ended', handleEnded)
 		return () => vid.removeEventListener('ended', handleEnded)
-	}, [isHovered])
+	}, [isHovered, currentTime])
 
 	const handleMouseEnter = () => {
 		setIsHovered(true)
-		videoRef.current?.play()
+		const vid = videoRef.current
+		if (vid) {
+			if (currentTime !== undefined) {
+				vid.currentTime = currentTime
+			}
+			vid.play()
+		}
 	}
 
 	const handleMouseLeave = () => {
