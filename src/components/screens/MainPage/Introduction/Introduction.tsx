@@ -2,8 +2,12 @@
 
 import React from 'react'
 import { LazyVideo } from '@/components/ui/LazyVideo'
+import { useIsMobile } from '@/hooks/useIsMobile'
+import Image from 'next/image'
 
 const Introduction = () => {
+
+	const isMobile = useIsMobile()
 
 	return (
 		<div className={'relative'}>
@@ -129,8 +133,17 @@ const Introduction = () => {
 				</div>
 				{/* Відео */}
 				<div className='relative h-[80vh] w-full'>
+					{isMobile?
+
+						<Image
+							src={'/images/home.png'}
+							alt={ `intro `}
+							fill
+							className='w-full h-full object-cover rounded-lg'
+						/>
+						:
 					<LazyVideo
-						src={'videos/Home page Video.webm'}
+						src={'https://northterra-bucket.s3.ca-central-1.amazonaws.com/Home+Page+Video+Final.MP4'}
 						muted
 						autoPlay
 						loop
@@ -138,6 +151,7 @@ const Introduction = () => {
 						className='w-full h-full object-cover z-0'
 						preload="metadata"
 					/>
+					}
 				</div>
 			</div>
 			<div
