@@ -81,7 +81,7 @@ const mapStyle = [
 export default function StyledMap() {
 	const { isLoaded } = useJsApiLoader({
 		id: 'google-map-script',
-		googleMapsApiKey: process.env.GOOGLE_MAPS_API_KEY!,
+		googleMapsApiKey: 'AIzaSyCdTeXcviSfheVJ-fsH_oOFUI-rxvw6p-Y',
 	})
 
 	const center = useMemo(() => ({ lat: 43.8135744, lng: -79.49491829999999 }
