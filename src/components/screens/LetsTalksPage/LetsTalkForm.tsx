@@ -8,6 +8,7 @@ import { TextArea } from '@/components/ui/text-area'
 import { VideoButton } from '@/components/ui/video-button'
 
 import { ITalk } from '@/shared/interfaces/lets-talk.interface'
+import { BASE_URL } from '@/configs/urls'
 
 const LetsTalkForm: FC = () => {
 	const [isSuccess, setIsSuccess] = useState(false)
@@ -24,7 +25,7 @@ const LetsTalkForm: FC = () => {
 		try {
 			setError(null)
 			
-			const response = await fetch('http://localhost:3001/contacts', {
+			const response = await fetch(`${BASE_URL}/contacts`, {
 				method: 'POST',
 				headers: {
 					'Content-Type': 'application/json',
