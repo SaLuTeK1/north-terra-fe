@@ -54,7 +54,7 @@ const DigDipper = () => {
 						className='flex flex-col h-max gap-5 w-full  z-10'
 					>
 						<HaasGroteskText className='text-[40px] lg:text-[55px] font-medium'>
-							Let&#39;s Dig dipper
+							Let&#39;s Dig Deeper
 						</HaasGroteskText>
 						<p className='text-[14px] md:text-[16px] lg:text-[20px] mb-4 lg:mb-0 font-inter font-medium text-maingrey'>
 							Every project is unique — but our process is always

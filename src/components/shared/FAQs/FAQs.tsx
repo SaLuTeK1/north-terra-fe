@@ -6,13 +6,11 @@ import { CustomAccordion } from '@/components/shared/Accordion/CustomAccordion'
 import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
 
 import { faqsSection } from '@/configs/db'
+import { useMultiToggle } from '@/hooks/useMultiToggle'
 
 const FaQs: FC = () => {
-	const [activeId, setActiveId] = useState<number | null>(1) // активний за замовчуванням
 
-	const handleToggle = (id: number) => {
-		setActiveId(prev => (prev === id ? null : id))
-	}
+	const { isActive, toggle } = useMultiToggle<number>();
 
 	return (
 		<div
@@ -32,8 +30,8 @@ const FaQs: FC = () => {
 					<CustomAccordion
 						key={i.id}
 						item={i}
-						isActive={i.id === activeId}
-						onToggle={() => handleToggle(i.id)}
+						isActive={isActive(i.id)}
+						onToggle={() => toggle(i.id)}
 					/>
 				))}
 			</div>

@@ -4,7 +4,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Image, { StaticImageData } from 'next/image'
 import { useRouter } from 'next/navigation'
-import React, { FC, useEffect, useRef, useState } from 'react'
+import React, { FC, useLayoutEffect, useRef, useState } from 'react'
 
 import { CursorFollowerInsideSection } from '@/components/shared/CustomCursor/CustomCursor'
 import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
@@ -24,22 +24,30 @@ const MoreAboutUs: FC<IProps> = ({ background }) => {
 	const router = useRouter()
 	const [hovered, setHovered] = useState(false)
 
-	useEffect(() => {
-		if (typeof window === 'undefined' || isMobile) return
+	useLayoutEffect(() => {
+		if (!sectionRef.current || !imageRef.current || isMobile) return
 
 		const el = imageRef.current
-
-		if (el && sectionRef.current) {
+		const ctx = gsap.context(() => {
 			gsap.to(el, {
-				objectPosition: 'center 0%',
+				// objectPosition: 'center 0%',
+				yPercent: -20,
 				ease: 'none',
 				scrollTrigger: {
-					trigger: sectionRef.current,
+					trigger: sectionRef.current!,
 					start: 'top bottom',
 					end: 'bottom top',
-					scrub: true
+					scrub: true,
+					markers: true
 				}
 			})
+		}, sectionRef)
+
+		const id = setTimeout(() => ScrollTrigger.refresh(), 0)
+
+		return () => {
+			clearTimeout(id)
+			ctx.revert()
 		}
 	}, [isMobile])
 

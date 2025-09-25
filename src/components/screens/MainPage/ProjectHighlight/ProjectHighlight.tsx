@@ -43,7 +43,7 @@ const ProjectHighlight = ({ projects }: IProps) => {
 			<HaasGroteskText
 				className={'font-medium lg:text-[75px] text-[40px] text-center'}
 			>
-				Our Projects
+				Featured Projects
 			</HaasGroteskText>
 			<div className='hidden max-w-max-wrap w-wrap md:grid grid-cols-2 justify-between items-center mx-auto gap-6'>
 				<div
