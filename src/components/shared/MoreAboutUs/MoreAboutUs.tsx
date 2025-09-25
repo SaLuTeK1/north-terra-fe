@@ -30,15 +30,14 @@ const MoreAboutUs: FC<IProps> = ({ background }) => {
 		const el = imageRef.current
 		const ctx = gsap.context(() => {
 			gsap.to(el, {
-				// objectPosition: 'center 0%',
-				yPercent: -20,
+				objectPosition: 'center 0%',
+				// yPercent: -20,
 				ease: 'none',
 				scrollTrigger: {
 					trigger: sectionRef.current!,
 					start: 'top bottom',
 					end: 'bottom top',
-					scrub: true,
-					markers: true
+					scrub: true
 				}
 			})
 		}, sectionRef)

@@ -10,7 +10,7 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 
 const Input: FC<InputProps> = ({ label, className, isWhite, ...props }) => {
 	return (
-		<div className='flex flex-col gap-4 flex-1'>
+		<div className='flex flex-col gap-4'>
 			{label && (
 				<label
 					htmlFor={props.id}

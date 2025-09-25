@@ -7,6 +7,7 @@ import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
 
 import { cn } from '@/lib/utils'
 import { ICard } from '@/shared/interfaces/info.card.interface'
+import Image from 'next/image'
 
 interface IProps {
 	className?: string
@@ -15,7 +16,7 @@ interface IProps {
 }
 
 const InfoCard: FC<IProps> = ({ className, cardInfo, isBig }) => {
-	const { id, description, title, bg } = cardInfo
+	const { id, description, title, bg, image } = cardInfo
 
 	return (
 		<Card
@@ -32,8 +33,11 @@ const InfoCard: FC<IProps> = ({ className, cardInfo, isBig }) => {
 						loop
 						muted
 						playsInline
-						className='w-full h-full object-contain rounded-lg'
+						className='hidden md:flex w-full h-full object-contain rounded-lg'
 					/>
+					{image &&
+						<Image className={'flex md:hidden'} src={image} alt={title} fill/>
+					}
 				</span>
 			)}
 

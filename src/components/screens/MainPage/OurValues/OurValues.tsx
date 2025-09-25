@@ -4,8 +4,10 @@ import React from 'react'
 
 import HCarousel from '@/components/shared/EmblaCarousel/HCarousel/HCarousel'
 import { HoverVideoCard } from '@/components/shared/HoverVideoCard/HoverVideoCard'
+import { Button } from '@/components/ui/button'
 import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
-import { VideoButton } from '@/components/ui/video-button'
+
+import { ArrowIcon } from '@/assets/icons/ArrowIcon'
 
 import { ourValues } from '@/configs/db'
 
@@ -16,7 +18,9 @@ const OurValues = () => {
 				'max-w-max-wrap md:w-wrap mx-4 md:mx-auto mt-[50px] md:mt-[100px]'
 			}
 		>
-			<div className={'flex flex-col gap-5 items-center mb-6 md:mb-[50px]'}>
+			<div
+				className={'flex flex-col gap-5 items-center mb-6 md:mb-[50px]'}
+			>
 				<HaasGroteskText
 					className={
 						'font-medium lg:text-[75px] text-[40px] text-center'
@@ -67,11 +71,14 @@ const OurValues = () => {
 						/>
 					))}
 				</div>
-				<VideoButton
-					className={'w-full h-[50px] lg:h-[75px] mt-6 md:mt-[50px]'}
-					video={'videos/Buttons/ButtonOurValues.webm'}
-					link={'/careers'}
-				/>
+				<Button className={'w-full mt-6 md:mt-[50px]'}>
+					Grow with North Terra
+					<ArrowIcon
+						className={`fill-white`}
+						width={20}
+						height={20}
+					/>
+				</Button>
 			</div>
 		</div>
 	)

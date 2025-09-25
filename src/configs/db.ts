@@ -125,6 +125,7 @@ export const ourServices = [
 	{
 		id: '1',
 		title: 'Project Planning',
+		image: '/images/OurServices/ProjectPlaning.png',
 		description:
 			'Site analysis, planning and coordination prepare the site in advance',
 		bg: 'videos/OurServices/Step-1.webm'
@@ -132,6 +133,7 @@ export const ourServices = [
 	{
 		id: '2',
 		title: 'Earthworks Execution',
+		image: '/images/OurServices/Execution.png',
 		description:
 			'Excavation, backfilling, and grading executed with precision and safety',
 		bg: 'videos/OurServices/Step-2.webm'
@@ -139,6 +141,7 @@ export const ourServices = [
 	{
 		id: '3',
 		title: 'Final Site Shaping',
+		image: '/images/OurServices/Shaping.png',
 		description:
 			'Final grading and drainage control prepare the site for follow-up work',
 		bg: 'videos/OurServices/Step-3.webm'

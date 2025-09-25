@@ -1,14 +1,15 @@
 'use client'
 
-import { FC, useState } from 'react'
+import React, { FC, useState } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 
 import { Input } from '@/components/ui/input'
 import { TextArea } from '@/components/ui/text-area'
-import { VideoButton } from '@/components/ui/video-button'
 
 import { ITalk } from '@/shared/interfaces/lets-talk.interface'
 import { BASE_URL } from '@/configs/urls'
+import { Button } from '@/components/ui/button'
+import { EmailIcon } from '@/assets/icons/EmailIcon'
 
 const LetsTalkForm: FC = () => {
 	const [isSuccess, setIsSuccess] = useState(false)
@@ -56,7 +57,7 @@ const LetsTalkForm: FC = () => {
 				onSubmit={handleSubmit(submit)}
 				className={'flex flex-col justify-between h-full'}
 			>
-				<div className={'flex flex-col gap-5 pb-5'}>
+				<div className={'flex flex-col gap-5 pb-5 h-full'}>
 					{/* Success Message */}
 					{isSuccess && (
 						<div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
@@ -109,13 +110,48 @@ const LetsTalkForm: FC = () => {
 						{...register('message')}
 					/>
 				</div>
-				<VideoButton
-					isLoading={isSubmitting}
+				{/*<VideoButton*/}
+				{/*	isLoading={isSubmitting}*/}
+				{/*	disabled={isSubmitting}*/}
+				{/*	type={'submit'}*/}
+				{/*	video={'videos/Buttons/ButtonSendAMessage.webm'}*/}
+				{/*	className={'w-full min-h-[55px]'}*/}
+				{/*/>*/}
+				<Button
+					type="submit"
 					disabled={isSubmitting}
-					type={'submit'}
-					video={'videos/Buttons/ButtonSendAMessage.webm'}
-					className={'w-full min-h-[55px]'}
-				/>
+					className="w-full flex items-center justify-center gap-2"
+				>
+					{isSubmitting ? (
+						<>
+							<svg
+								className="animate-spin h-5 w-5 text-white"
+								xmlns="http://www.w3.org/2000/svg"
+								fill="none"
+								viewBox="0 0 24 24"
+							>
+								<circle
+									className="opacity-25"
+									cx="12"
+									cy="12"
+									r="10"
+									stroke="currentColor"
+									strokeWidth="4"
+								/>
+								<path
+									className="opacity-75"
+									fill="currentColor"
+									d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+								/>
+							</svg>
+							Loading...
+						</>
+					) : (
+						"Send a message"
+					)}
+					<EmailIcon size={24}/>
+				</Button>
+
 			</form>
 		</div>
 	)

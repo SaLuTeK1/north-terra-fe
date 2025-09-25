@@ -1,4 +1,3 @@
-// hooks/useMultiToggle.ts
 import { useState, useCallback } from 'react';
 
 export const useMultiToggle = <T extends string | number>(initial: T[] = []) => {
@@ -9,6 +8,7 @@ export const useMultiToggle = <T extends string | number>(initial: T[] = []) => 
 	const toggle = useCallback((id: T) => {
 		setOpenIds(prev => {
 			const next = new Set(prev);
+			// eslint-disable-next-line @typescript-eslint/no-unused-expressions
 			next.has(id) ? next.delete(id) : next.add(id);
 			return next;
 		});

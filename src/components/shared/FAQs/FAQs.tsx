@@ -1,16 +1,16 @@
 'use client'
 
-import { FC, useState } from 'react'
+import { FC } from 'react'
 
 import { CustomAccordion } from '@/components/shared/Accordion/CustomAccordion'
 import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
 
-import { faqsSection } from '@/configs/db'
 import { useMultiToggle } from '@/hooks/useMultiToggle'
 
-const FaQs: FC = () => {
+import { faqsSection } from '@/configs/db'
 
-	const { isActive, toggle } = useMultiToggle<number>();
+const FaQs: FC = () => {
+	const { isActive, toggle } = useMultiToggle<number>()
 
 	return (
 		<div

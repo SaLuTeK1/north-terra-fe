@@ -1,33 +1,27 @@
 'use client'
 
 import Link from 'next/link'
-import { FC } from 'react'
+import React, { FC } from 'react'
 
 import { HeaderItem } from '@/components/Header/shared/interfaces/header.item.interface'
+import { Button } from '@/components/ui/button'
 
-import { useHoverVideo } from '@/hooks/useHoverVideo'
+import PenIcon from '@/assets/icons/PenIcon'
 
 interface IProps {
 	item: HeaderItem
 }
 
 const LetTalkBtn: FC<IProps> = ({ item }) => {
-	const { videoRef, handleMouseEnter, handleMouseLeave } = useHoverVideo()
-
 	return (
 		<Link
 			href={item.link}
 			className='w-[155px] h-[44px] cursor-pointer relative flex items-center justify-center overflow-hidden rounded-lg'
-			onMouseEnter={handleMouseEnter}
-			onMouseLeave={handleMouseLeave}
 		>
-			<video
-				ref={videoRef}
-				src={'videos/Buttons/ButtonLetsTalkNew.webm'}
-				muted
-				playsInline
-				className='w-full h-full object-cover z-0'
-			/>
+			<Button className={'w-full gap-2'}>
+				Let&#39;s Talk
+				<PenIcon size={24} color={'#ffffff'} />
+			</Button>
 		</Link>
 	)
 }

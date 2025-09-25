@@ -6,8 +6,10 @@ import ProjectsCarousel from '@/components/screens/MainPage/ProjectHighlight/Pro
 import { ActiveButton } from '@/components/shared/ActiveButton/ActiveButton'
 import { CaseCard } from '@/components/shared/CaseCard/CaseCard'
 import { ProjectInfo } from '@/components/shared/ProjectInfo/ProjectInfo'
+import { Button } from '@/components/ui/button'
 import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
-import { VideoButton } from '@/components/ui/video-button'
+
+import { ArrowIcon } from '@/assets/icons/ArrowIcon'
 
 import { cn } from '@/lib/utils'
 import { IProject } from '@/shared/interfaces/project.interface'
@@ -76,11 +78,14 @@ const ProjectHighlight = ({ projects }: IProps) => {
 					))}
 				</div>
 				<ProjectInfo item={activeItem}>
-					<VideoButton
-						link={''}
-						video={'videos/Buttons/ButtonOurProject.webm'}
-						className={'w-full flex justify-center items-center'}
-					/>
+					<Button className={'w-full'}>
+						Experience Our Projects
+						<ArrowIcon
+							className={`fill-white`}
+							width={20}
+							height={20}
+						/>
+					</Button>
 				</ProjectInfo>
 
 				<div className='relative order-[-1] md:order-1 flex items-center justify-between gap-5 h-full'>
@@ -106,8 +111,12 @@ const ProjectHighlight = ({ projects }: IProps) => {
 					/>
 				</div>
 			</div>
-			<div className={'md:hidden px-4 w-full  justify-between items-center'}>
-			<ProjectsCarousel projects={projects}/>
+			<div
+				className={
+					'md:hidden px-4 w-full  justify-between items-center'
+				}
+			>
+				<ProjectsCarousel projects={projects} />
 			</div>
 		</div>
 	)
