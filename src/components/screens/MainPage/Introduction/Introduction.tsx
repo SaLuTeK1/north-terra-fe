@@ -41,7 +41,7 @@ const Introduction = () => {
 								/>
 							</span>
 							<span className='text-[#d9d9d9] 3xl:text-[1vw] lg:text-[22px] text-[16px] flex items-center gap-1.5'>
-								Toronto Great
+								Great Toronto Area
 								<svg
 									width='19'
 									height='19'
@@ -72,7 +72,7 @@ const Introduction = () => {
 										strokeOpacity='0.1'
 									/>
 								</svg>
-								Toronto Area
+								Toronto
 							</span>
 						</div>
 						<div className='flex lg:hidden flex-col items-center gap-3.5'>
@@ -126,8 +126,8 @@ const Introduction = () => {
 							</span>
 						</div>
 						<span className='text-[32px] lg:text-5xl 3xl:text-[3vw] font-bold text-center w-full md:w-[60%]'>
-							We Deliver Excavation, Grading & Remediation
-							Services for All Scales of Development
+							Delivering Excavation, Grading & Remediation
+							Services for Every Scale of Development
 						</span>
 					</div>
 				</div>
@@ -148,7 +148,7 @@ const Introduction = () => {
 						autoPlay
 						loop
 						playsInline
-						className='w-full h-full object-cover z-0'
+						className='hidden md:flex w-full h-full object-cover z-0'
 						preload="metadata"
 					/>
 					}

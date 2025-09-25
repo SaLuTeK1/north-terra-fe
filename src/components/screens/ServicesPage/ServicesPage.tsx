@@ -10,6 +10,7 @@ import { projectsService } from '@/services/projects.service'
 import videoImage from '@/assets/images/Video.png'
 import OurServices from '@/components/screens/MainPage/OurServices/OurServices'
 import { DigDipper } from '@/components/screens/ServicesPage/DigDipper'
+import { BlurCircle } from '@/components/shared/BlurCircle'
 
 const ServicesPage = async () => {
 	const projectRes = await projectsService.getFeatured()
@@ -23,9 +24,11 @@ const ServicesPage = async () => {
 			/>
 
 			<OurServices noTitle/>
+			<BlurCircle isRight/>
 			<DigDipper />
 			<MoreAboutUs background={videoImage} />
 			<ProjectHighlight projects={projectRes.data} />
+			<BlurCircle/>
 			<FaQs />
 		</>
 	)

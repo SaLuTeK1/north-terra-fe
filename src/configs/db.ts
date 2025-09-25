@@ -89,9 +89,9 @@ export const ourValues = [
 export const cardData = [
 	{
 		id: '1',
-		title: '1001+',
+		title: '100+',
 		description:
-			'Successfully completed excavation and grading projects across the GTA',
+			'Excavation and Grading Projects Successfully Completed Across the GTA',
 		bg: 'videos/ShowUp/1001+Client.webm'
 	},
 	{
@@ -103,7 +103,7 @@ export const cardData = [
 	{
 		id: '3',
 		title: '70+',
-		description: 'Heavy-duty machines in our fleet for any site size',
+		description: 'Heavy-Duty Machines in Our Fleet to Meet Any Site Demand',
 		bg: 'videos/ShowUp/70+Machines.webm'
 	},
 	{
@@ -114,9 +114,9 @@ export const cardData = [
 	},
 	{
 		id: '5',
-		title: '51+',
+		title: '50+',
 		description:
-			'Skilled professionals committed to safe, accurate results',
+			'Skilled Professionals Committed to Safety and Precision',
 		bg: 'videos/ShowUp/51+Workers.webm'
 	}
 ]
@@ -125,6 +125,7 @@ export const ourServices = [
 	{
 		id: '1',
 		title: 'Project Planning',
+		image: '/images/OurServices/ProjectPlaning.png',
 		description:
 			'Site analysis, planning and coordination prepare the site in advance',
 		bg: 'videos/OurServices/Step-1.webm'
@@ -132,13 +133,15 @@ export const ourServices = [
 	{
 		id: '2',
 		title: 'Earthworks Execution',
+		image: '/images/OurServices/Execution.png',
 		description:
-			'Excavation, backfilling, and grading progress with precision and safety',
+			'Excavation, backfilling, and grading executed with precision and safety',
 		bg: 'videos/OurServices/Step-2.webm'
 	},
 	{
 		id: '3',
 		title: 'Final Site Shaping',
+		image: '/images/OurServices/Shaping.png',
 		description:
 			'Final grading and drainage control prepare the site for follow-up work',
 		bg: 'videos/OurServices/Step-3.webm'
@@ -150,7 +153,7 @@ export const digDipper = [
 		id: 1,
 		name: 'Site Analysis',
 		description:
-			'We specializes in excavation, site grading, and environmental remediation. Also, we serve both residential high-rise and industrial commercial sectors across the Greater Toronto Area.'
+			'We specialize in excavation, site grading, and environmental remediation. We serve both residential high-rise and industrial sectors across the Greater Toronto Area.'
 	},
 	{
 		id: 2,
@@ -168,7 +171,7 @@ export const digDipper = [
 		id: 4,
 		name: 'Excavation Prep',
 		description:
-			'We execute precise foundation and footing excavation, prepare slab subgrades, and backfill with engineered materials compacted to spec — ensuring structural readiness.'
+			'We execute precise foundation and footing excavation, prepare slab subgrades, and backfill with engineered materials compacted to specification — ensuring structural readiness.'
 	},
 	{
 		id: 5,
@@ -180,7 +183,7 @@ export const digDipper = [
 		id: 6,
 		name: 'Final Coordination',
 		description:
-			'We support site access for remaining trades, maintain safety and drainage, and deliver a clean, stable surface that sets the stage for successful construction continuation.'
+			'We support site access for remaining trades, maintain safety and drainage, and deliver a clean, stable surface that sets the stage for the next phase of construction.'
 	}
 ]
 
@@ -245,24 +248,24 @@ export const footerSections = [
 export const faqsSection = [
 	{
 		id: 1,
+		name: 'Why choose North Terra for your project?',
+		description: 'Choosing North Terra means partnering with a team that combines decades of experience, advanced technology, and a commitment to precision. From early planning to final execution, we focus on safety, efficiency, and proactive problem-solving. Our clients value not only the results we deliver but also the trust, clarity, and long-term relationships we build along the way.'
+	},
+	{
+		id: 2,
+		name: 'What technology do you use in your projects?',
+		description: 'We rely on GPS-driven machine control, advanced takeoff software, and in-house surveying. These tools allow us to deliver accurate results, reduce rework, and maximize efficiency across every stage of the project.'
+	},
+	{
+		id: 3,
 		name: 'How do you help optimize a project’s budget?',
 		description:
 			'We get involved at the early planning stages to identify the most efficient solutions and minimize unnecessary costs. Leveraging our experience and modern technology, we offer options that maintain quality while keeping expenses optimal.'
 	},
 	{
-		id: 2,
-		name: 'How quickly can you start the work?',
-		description: 'Start times depend on the scope and specifics of the project, but we always aim to mobilize as quickly as possible. You can fill out the form on our website, and we will propose optimal start dates based on your project’s requirements.'
-	},
-	{
-		id: 3,
+		id: 4,
 		name: 'How can I get a quote for my project?',
 		description: 'You can submit a request through our website form or contact us directly. The more complete the initial information, the faster we can prepare an accurate and detailed proposal.'
-	},
-	{
-		id: 4,
-		name: 'Which regions do you work in?',
-		description: 'We operate across Toronto and the GTA, but we are always open to new areas and locations. As we continue to grow, we are happy to consider any collaboration opportunities.'
 	},
 	{
 		id: 5,

@@ -5,11 +5,13 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import React, { useEffect, useRef } from 'react'
 
 import { CustomAccordion } from '@/components/shared/Accordion/CustomAccordion'
+import { Button } from '@/components/ui/button'
 import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
-import { VideoButton } from '@/components/ui/video-button'
 
 import { useIsMobile } from '@/hooks/useIsMobile'
 import { useSingleToggle } from '@/hooks/useToggleCard'
+
+import PenIcon from '@/assets/icons/PenIcon'
 
 import { digDipper } from '@/configs/db'
 
@@ -54,17 +56,18 @@ const DigDipper = () => {
 						className='flex flex-col h-max gap-5 w-full  z-10'
 					>
 						<HaasGroteskText className='text-[40px] lg:text-[55px] font-medium'>
-							Let&#39;s Dig dipper
+							Let&#39;s Dig Deeper
 						</HaasGroteskText>
 						<p className='text-[14px] md:text-[16px] lg:text-[20px] mb-4 lg:mb-0 font-inter font-medium text-maingrey'>
 							Every project is unique — but our process is always
 							precise. Explore each stage of our work in detail.
 						</p>
-						<VideoButton
-							link={'/'}
-							className={'hidden md:flex w-full h-[55px]'}
-							video={'videos/Buttons/ButtonBecameClient.webm'}
-						/>
+						<Button
+							className={'hidden md:flex w-full md:mt-[50px]'}
+						>
+							Become a client
+							<PenIcon size={24} color={'#ffffff'} />
+						</Button>
 					</div>
 				</div>
 
@@ -79,11 +82,10 @@ const DigDipper = () => {
 					))}
 				</div>
 
-				<VideoButton
-					link={'/lets-talk'}
-					className={'flex mt-6 md:hidden w-full h-[55px]'}
-					video={'videos/Buttons/ButtonBecameClient.webm'}
-				/>
+				<Button className={'flex md:hidden w-full mt-6'}>
+					Become a client
+					<PenIcon size={24} color={'#ffffff'} />
+				</Button>
 			</div>
 		</div>
 	)

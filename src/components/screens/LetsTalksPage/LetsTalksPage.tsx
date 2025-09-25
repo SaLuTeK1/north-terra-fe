@@ -4,6 +4,7 @@ import { LetsTalkForm } from '@/components/screens/LetsTalksPage/LetsTalkForm'
 import { FaQs } from '@/components/shared/FAQs/FAQs'
 import { HeaderImage } from '@/components/shared/HeaderImage/HeaderImage'
 import StyledMap from '@/components/shared/StyledMap/StyledMap'
+import { BlurCircle } from '@/components/shared/BlurCircle'
 
 const LetsTalksPage = () => {
 	return (
@@ -17,6 +18,7 @@ const LetsTalksPage = () => {
 						'flex md:flex-row flex-col justify-between gap-10 '
 					}
 				>
+					<BlurCircle/>
 					<LetsTalkForm />
 					<div className="flex-1  aspect-square ">
 						<StyledMap />
@@ -25,6 +27,7 @@ const LetsTalksPage = () => {
 				</div>
 			</div>
 			<FaQs />
+			<BlurCircle isRight/>
 		</>
 	)
 }

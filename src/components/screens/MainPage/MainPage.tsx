@@ -10,6 +10,7 @@ import { MoreAboutUs } from '@/components/shared/MoreAboutUs/MoreAboutUs'
 import { projectsService } from '@/services/projects.service'
 
 import videoImage from '@/assets/images/Hook.png'
+import { BlurCircle } from '@/components/shared/BlurCircle'
 
 // Lazy load components that contain heavy content
 const LazyOurEquip = dynamic(() => import('@/components/screens/AboutUs/OurEquip/OurEquip').then(mod => ({ default: mod.OurEquip })), {
@@ -31,15 +32,19 @@ const MainPage = async () => {
 		<main className={'h-full'}>
 			<Introduction />
 			<OurCalculation />
+			<BlurCircle isRight/>
 			{projectRes.data && projectRes.data.length > 0 && (
 				<LazyProjectHighlight projects={projectRes.data} />
 			)}
+			<BlurCircle/>
 			<OurServices />
 			<LazyOurEquip />
 			<MoreAboutUs background={videoImage} />
+			<BlurCircle isRight/>
 			{/*<OurRecommendations />*/}
 			<LazyOurValues />
 			<FaQs />
+			<BlurCircle/>
 		</main>
 	)
 }

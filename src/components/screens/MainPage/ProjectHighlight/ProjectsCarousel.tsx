@@ -5,10 +5,11 @@ import React from 'react'
 import { CaseCard } from '@/components/shared/CaseCard/CaseCard'
 import EmblaCarousel from '@/components/shared/EmblaCarousel/ThumbCarousel/EmblaCarousel'
 import { ProjectInfo } from '@/components/shared/ProjectInfo/ProjectInfo'
-import { VideoButton } from '@/components/ui/video-button'
 
 import { cn } from '@/lib/utils'
 import { IProject } from '@/shared/interfaces/project.interface'
+import { ArrowIcon } from '@/assets/icons/ArrowIcon'
+import { Button } from '@/components/ui/button'
 
 const ProjectsCarousel = ({projects}:{projects:IProject[]}) => {
 	return (
@@ -41,11 +42,10 @@ const ProjectsCarousel = ({projects}:{projects:IProject[]}) => {
 							className='w-full mb-6 aspect-[340/304] lg:w-[500px] lg:h-full'
 						/>
 						<ProjectInfo item={item}>
-							<VideoButton
-								link=''
-								video='videos/Buttons/ButtonOurProject.webm'
-								className='w-full flex justify-center items-center'
-							/>
+							<Button className={'w-full'}>
+								Experience Our Projects
+								<ArrowIcon className={`fill-white`} width={20} height={20} />
+							</Button>
 						</ProjectInfo>
 					</>
 				)}

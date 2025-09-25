@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react'
 import { getVideoPreloadStrategy, isLowEndDevice } from '@/utils/performance'
+import Image from 'next/image'
 
 interface LazyVideoProps {
 	src: string
@@ -112,7 +113,8 @@ export const LazyVideo: React.FC<LazyVideoProps> = ({
 	if (hasError && fallbackImage) {
 		return (
 			<div ref={containerRef} className={className}>
-				<img
+				<Image
+					fill
 					src={fallbackImage}
 					alt="Video fallback"
 					className="w-full h-full object-cover"
@@ -124,7 +126,8 @@ export const LazyVideo: React.FC<LazyVideoProps> = ({
 	return (
 		<div ref={containerRef} className={className}>
 			{!isLoaded && poster && (
-				<img
+				<Image
+					fill
 					src={poster}
 					alt="Video poster"
 					className="w-full h-full object-cover"

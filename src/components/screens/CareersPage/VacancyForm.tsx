@@ -1,14 +1,14 @@
 'use client'
 
-import { FC } from 'react'
+import React, { FC } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 
 import { FormFileDropzone } from '@/components/shared/DragForm/DragForm'
 import { Input } from '@/components/ui/input'
-import { VideoButton } from '@/components/ui/video-button'
 import { vacanciesService } from '@/services/vacancies.service'
+import { Button } from '@/components/ui/button'
 
 interface IProps {
 	className?: string
@@ -140,10 +140,9 @@ const VacancyForm: FC<IProps> = ({vacancyId}) => {
 			/>
 
 			{isValid ? (
-				<VideoButton
-					video='videos/Buttons/ButtonApplyNow.webm'
-					className='w-full h-[55px] shadow-main'
-				/>
+				<Button className={'w-full'}>
+					Apply
+				</Button>
 			) : (
 				<div className='w-full bg-gray-500 py-3 rounded text-white text-center'>
 					<span className={'font-inter font-light'}>Apply Now</span>
