@@ -18,7 +18,6 @@ const LetsTalksPage = () => {
 						'flex md:flex-row flex-col justify-between gap-10 '
 					}
 				>
-					<BlurCircle/>
 					<LetsTalkForm />
 					<div className="flex-1  aspect-square ">
 						<StyledMap />

@@ -37,16 +37,12 @@ const LetsTalkForm: FC = () => {
 			if (!response.ok) {
 				throw new Error(`HTTP error! status: ${response.status}`)
 			}
-
-			const result = await response.json()
-			console.log('Success:', result)
 			setIsSuccess(true)
 			reset()
 			
 			// Reset success message after 3 seconds
 			setTimeout(() => setIsSuccess(false), 3000)
 		} catch (err) {
-			console.error('Error submitting form:', err)
 			setError(err instanceof Error ? err.message : 'Failed to submit form')
 		}
 	}
