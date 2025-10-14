@@ -13,7 +13,7 @@ const Vacancies = ({vacancies}: { vacancies: IVacancy[] }) => {
 
 	return (
 		<div className={'flex flex-col gap-5'}>
-			{vacancies.map(vacancy => (
+			{vacancies?.map(vacancy => (
 				<VacancyCard
 					className={''}
 					key={vacancy.id}

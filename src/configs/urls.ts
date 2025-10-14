@@ -1,5 +1,5 @@
-const BASE_URL = 'https://api.northterra.ca';
-// const BASE_URL = 'http://localhost:3001';
+// const BASE_URL = 'https://api.northterra.ca';
+const BASE_URL = 'http://localhost:3001';
 
 
 const urls = {
