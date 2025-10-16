@@ -1,0 +1,18 @@
+---
+deployment:
+  tasks:
+    - export APPDIR="/home/<CPANEL_USER>/nextapp"
+    - export REPO="$PWD"
+
+    # 1) Синхронізація коду в папку додатку (без .git і node_modules)
+    - /bin/mkdir -p "$APPDIR"
+    - /usr/bin/rsync -a --delete --exclude='.git' --exclude='node_modules' --exclude='.cpanel.yml' "$REPO/" "$APPDIR/"
+
+    # 2) Встановлення залежностей (production) і білд
+    - cd "$APPDIR"
+    - $(command -v npm) ci --omit=dev --no-audit --no-fund
+    - $(command -v npm) run build
+
+    # 3) Рестарт Passenger (перечитати білд)
+    - /bin/mkdir -p "$APPDIR/tmp"
+    - /usr/bin/touch "$APPDIR/tmp/restart.txt"
