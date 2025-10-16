@@ -5,6 +5,7 @@ import { Footer } from '@/components/Footer/Footer'
 import Header from '@/components/Header/Header'
 
 import './globals.css'
+import { ReactQueryProvider } from '@/components/providers/ReactQueryProvider'
 
 export const metadata: Metadata = {
 	metadataBase: new URL('https://northterra.ca'),
@@ -117,13 +118,15 @@ export default function RootLayout({
 }: {
 	children: React.ReactNode
 }) {
-	return (
-		<html lang='en'>
-			<body className='antialiased'>
-				<Header />
-				<div style={{ paddingTop: '100px' }}>{children}</div>
-				<Footer />
-			</body>
-		</html>
-	)
+        return (
+                <html lang='en'>
+                        <body className='antialiased'>
+                                <ReactQueryProvider>
+                                        <Header />
+                                        <div style={{ paddingTop: '100px' }}>{children}</div>
+                                        <Footer />
+                                </ReactQueryProvider>
+                        </body>
+                </html>
+        )
 }

@@ -2,14 +2,16 @@
 
 import React, { FC, useState } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
+import { useMutation } from '@tanstack/react-query'
+import { AxiosError } from 'axios'
 
 import { Input } from '@/components/ui/input'
 import { TextArea } from '@/components/ui/text-area'
 
 import { ITalk } from '@/shared/interfaces/lets-talk.interface'
-import { BASE_URL } from '@/configs/urls'
 import { Button } from '@/components/ui/button'
 import { EmailIcon } from '@/assets/icons/EmailIcon'
+import { contactsService } from '@/services/contacts.service'
 
 const LetsTalkForm: FC = () => {
 	const [isSuccess, setIsSuccess] = useState(false)
@@ -22,30 +24,32 @@ const LetsTalkForm: FC = () => {
 		formState: { isSubmitting }
 	} = useForm<ITalk>()
 
-	const submit: SubmitHandler<ITalk> = async (data) => {
-		try {
-			setError(null)
-			
-			const response = await fetch(`${BASE_URL}/contacts`, {
-				method: 'POST',
-				headers: {
-					'Content-Type': 'application/json',
-				},
-				body: JSON.stringify(data),
-			})
+        const { mutateAsync, isPending } = useMutation({
+                mutationFn: async (payload: ITalk) => {
+                        await contactsService.create(payload)
+                },
+                onSuccess: () => {
+                        setIsSuccess(true)
+                        setError(null)
+                        reset()
 
-			if (!response.ok) {
-				throw new Error(`HTTP error! status: ${response.status}`)
-			}
-			setIsSuccess(true)
-			reset()
-			
-			// Reset success message after 3 seconds
-			setTimeout(() => setIsSuccess(false), 3000)
-		} catch (err) {
-			setError(err instanceof Error ? err.message : 'Failed to submit form')
-		}
-	}
+                        setTimeout(() => setIsSuccess(false), 3000)
+                },
+                onError: mutationError => {
+                        const message =
+                                mutationError instanceof AxiosError
+                                        ? mutationError.response?.data?.message ?? mutationError.message
+                                        : 'Failed to submit form'
+
+                        setError(message)
+                        setIsSuccess(false)
+                }
+        })
+
+        const submit: SubmitHandler<ITalk> = async data => {
+                setError(null)
+                await mutateAsync(data)
+        }
 
 	return (
 		<div className={'flex-1 aspect-square'}>
@@ -115,13 +119,13 @@ const LetsTalkForm: FC = () => {
 				{/*/>*/}
 				<Button
 					type="submit"
-					disabled={isSubmitting}
-					className="w-full flex items-center justify-center gap-2"
-				>
-					{isSubmitting ? (
-						<>
-							<svg
-								className="animate-spin h-5 w-5 text-white"
+                                        disabled={isSubmitting || isPending}
+                                        className="w-full flex items-center justify-center gap-2"
+                                >
+                                        {isSubmitting || isPending ? (
+                                                <>
+                                                        <svg
+                                                                className="animate-spin h-5 w-5 text-white"
 								xmlns="http://www.w3.org/2000/svg"
 								fill="none"
 								viewBox="0 0 24 24"

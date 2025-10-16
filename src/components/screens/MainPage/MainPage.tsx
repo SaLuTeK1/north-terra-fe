@@ -1,3 +1,5 @@
+'use client'
+
 import dynamic from 'next/dynamic'
 import React from 'react'
 
@@ -8,69 +10,61 @@ import { BlurCircle } from '@/components/shared/BlurCircle'
 import { FaQs } from '@/components/shared/FAQs/FAQs'
 import { MoreAboutUs } from '@/components/shared/MoreAboutUs/MoreAboutUs'
 
-import { projectsService } from '@/services/projects.service'
+import { useFeaturedProjectsQuery } from '@/hooks/api/useProjectsQueries'
 
 import videoImage from '@/assets/images/Hook.png'
 
-// Lazy load components that contain heavy content
 const LazyOurEquip = dynamic(
-	() =>
-		import('@/components/screens/AboutUs/OurEquip/OurEquip').then(mod => ({
-			default: mod.OurEquip
-		})),
-	{
-		loading: () => (
-			<div className='h-[400px] bg-gray-100 animate-pulse rounded-lg' />
-		)
-	}
+        () =>
+                import('@/components/screens/AboutUs/OurEquip/OurEquip').then(mod => ({
+                        default: mod.OurEquip
+                })),
+        {
+                loading: () => <div className='h-[400px] animate-pulse rounded-lg bg-gray-100' />
+        }
 )
 
 const LazyOurValues = dynamic(
-	() =>
-		import('@/components/screens/MainPage/OurValues/OurValues').then(
-			mod => ({ default: mod.OurValues })
-		),
-	{
-		loading: () => (
-			<div className='h-[600px] bg-gray-100 animate-pulse rounded-lg' />
-		)
-	}
+        () =>
+                import('@/components/screens/MainPage/OurValues/OurValues').then(mod => ({ default: mod.OurValues })),
+        {
+                loading: () => <div className='h-[600px] animate-pulse rounded-lg bg-gray-100' />
+        }
 )
 
 const LazyProjectHighlight = dynamic(
-	() =>
-		import(
-			'@/components/screens/MainPage/ProjectHighlight/ProjectHighlight'
-		),
-	{
-		loading: () => (
-			<div className='h-[500px] bg-gray-100 animate-pulse rounded-lg' />
-		)
-	}
+        () => import('@/components/screens/MainPage/ProjectHighlight/ProjectHighlight'),
+        {
+                loading: () => <div className='h-[500px] animate-pulse rounded-lg bg-gray-100' />
+        }
 )
 
-const MainPage = async () => {
-	const projectRes = await projectsService.getFeatured()
+const MainPage = () => {
+        const { data: featuredProjects, isPending, isError } = useFeaturedProjectsQuery()
 
-	return (
-		<main className={'h-full'}>
-			<Introduction />
-			<OurCalculation />
-			<BlurCircle isRight />
-			{projectRes.data && projectRes.data.length > 0 && (
-				<LazyProjectHighlight projects={projectRes.data} />
-			)}
-			<BlurCircle />
-			<OurServices />
-			<LazyOurEquip />
-			<MoreAboutUs background={videoImage} />
-			<BlurCircle isRight />
-			{/*<OurRecommendations />*/}
-			<LazyOurValues />
-			<FaQs />
-			<BlurCircle />
-		</main>
-	)
+        return (
+                <main className={'h-full'}>
+                        <Introduction />
+                        <OurCalculation />
+                        <BlurCircle isRight />
+                        {!isError && featuredProjects && featuredProjects.length > 0 && (
+                                <LazyProjectHighlight projects={featuredProjects} />
+                        )}
+                        {isPending && (!featuredProjects) && (
+                                <div className='mx-4 mt-12 md:mx-auto md:max-w-max-wrap'>
+                                        <div className='h-[500px] animate-pulse rounded-lg bg-gray-100' />
+                                </div>
+                        )}
+                        <BlurCircle />
+                        <OurServices />
+                        <LazyOurEquip />
+                        <MoreAboutUs background={videoImage} />
+                        <BlurCircle isRight />
+                        <LazyOurValues />
+                        <FaQs />
+                        <BlurCircle />
+                </main>
+        )
 }
 
 export default MainPage
