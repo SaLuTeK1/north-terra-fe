@@ -30,7 +30,7 @@ const ServicesPage = () => {
                         {!isError && featuredProjects && featuredProjects.length > 0 && (
                                 <ProjectHighlight projects={featuredProjects} />
                         )}
-                        {isPending && (!featuredProjects || featuredProjects.length === 0) && (
+                        {isPending && (!featuredProjects) && (
                                 <div className='mx-4 mt-12 md:mx-auto md:max-w-max-wrap'>
                                         <div className='h-[400px] animate-pulse rounded-lg bg-gray-100' />
                                 </div>
