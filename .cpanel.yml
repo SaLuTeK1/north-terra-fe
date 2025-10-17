@@ -4,12 +4,22 @@ deployment:
     - export APPDIR="$HOME/nextapp"
     - export REPO="$PWD"
 
+    # Синхронізуємо код у директорію застосунку
     - /bin/mkdir -p "$APPDIR"
     - /usr/bin/rsync -a --delete --exclude='.git' --exclude='node_modules' --exclude='.cpanel.yml' "$REPO/" "$APPDIR/"
 
-    - cd "$APPDIR"
-    - $(command -v npm) ci --omit=dev --no-audit --no-fund
-    - $(command -v npm) run build
+    # Активуємо nodevenv саме цього app (замініть 20 на вибрану у Node.js App версію)
+    - . "$HOME/nodevenv/nextapp/20/bin/activate"
 
+    # Інсталюємо з dev-залежностями і будуємо Next
+    - cd "$APPDIR"
+    - unset NODE_ENV
+    - npm ci --no-audit --no-fund
+    - npm run build
+
+    # Вимикаємо venv (не обов'язково, але охайно)
+    - deactivate || true
+
+    # Перезапускаємо Passenger
     - /bin/mkdir -p "$APPDIR/tmp"
     - /usr/bin/touch "$APPDIR/tmp/restart.txt"
