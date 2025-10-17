@@ -1,7 +1,7 @@
 ---
 deployment:
   tasks:
-    - export APPDIR="/home/<CPANEL_USER>/nextapp"
+    - export APPDIR="$HOME/nextapp"
     - export REPO="$PWD"
 
     - /bin/mkdir -p "$APPDIR"
