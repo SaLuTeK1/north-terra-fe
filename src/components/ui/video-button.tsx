@@ -26,7 +26,6 @@ const VideoButton = ({
 	disabled,
 	...rest
 }: IProps) => {
-
 	const commonClasses = cn(
 		'w-[155px] h-[44px] cursor-pointer relative flex items-center justify-center overflow-hidden rounded-lg transition-opacity',
 		disabled && 'opacity-50 pointer-events-none',
@@ -40,7 +39,7 @@ const VideoButton = ({
 				muted
 				playsInline
 				className='absolute inset-0 w-full h-full object-cover z-0'
-				preload="metadata"
+				preload='metadata'
 			/>
 			<span className='relative z-10 flex items-center gap-2'>
 				{isLoading ? 'Loading...' : children}
@@ -61,11 +60,7 @@ const VideoButton = ({
 	}
 
 	return (
-		<button
-			className={commonClasses}
-			disabled={disabled}
-			{...rest}
-		>
+		<button className={commonClasses} disabled={disabled} {...rest}>
 			{content}
 		</button>
 	)

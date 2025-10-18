@@ -5,17 +5,18 @@ import React from 'react'
 import { CaseCard } from '@/components/shared/CaseCard/CaseCard'
 import EmblaCarousel from '@/components/shared/EmblaCarousel/ThumbCarousel/EmblaCarousel'
 import { ProjectInfo } from '@/components/shared/ProjectInfo/ProjectInfo'
+import { Button } from '@/components/ui/button'
+
+import { ArrowIcon } from '@/assets/icons/ArrowIcon'
 
 import { cn } from '@/lib/utils'
 import { IProject } from '@/shared/interfaces/project.interface'
-import { ArrowIcon } from '@/assets/icons/ArrowIcon'
-import { Button } from '@/components/ui/button'
 
-const ProjectsCarousel = ({projects}:{projects:IProject[]}) => {
+const ProjectsCarousel = ({ projects }: { projects: IProject[] }) => {
 	return (
 		<div className={''}>
 			<EmblaCarousel
-				renderThumb={(item, active,index, onClick) => (
+				renderThumb={(item, active, index, onClick) => (
 					<div
 						className={cn(
 							'grid place-content-center transition rounded-10 w-full py-3.5',
@@ -30,21 +31,25 @@ const ProjectsCarousel = ({projects}:{projects:IProject[]}) => {
 								active && 'text-white'
 							)}
 						>
-							Case #{index+1}
+							Case #{index + 1}
 						</span>
 					</div>
 				)}
 				renderSlide={(item, index) => (
 					<>
 						<CaseCard
-							id={index+1}
+							id={index + 1}
 							item={item.area}
 							className='w-full mb-6 aspect-[340/304] lg:w-[500px] lg:h-full'
 						/>
 						<ProjectInfo item={item}>
 							<Button className={'w-full'}>
 								Experience Our Projects
-								<ArrowIcon className={`fill-white`} width={20} height={20} />
+								<ArrowIcon
+									className={`fill-white`}
+									width={20}
+									height={20}
+								/>
 							</Button>
 						</ProjectInfo>
 					</>

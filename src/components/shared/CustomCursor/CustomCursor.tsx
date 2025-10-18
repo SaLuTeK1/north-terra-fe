@@ -57,7 +57,6 @@ export const CursorFollowerInsideSection: React.FC<CursorFollowerProps> = ({
 		}
 	}, [active, containerRef])
 
-
 	return (
 		<div
 			ref={cursorRef}

@@ -7,13 +7,13 @@ import { Card } from '@/components/ui/card'
 import { CtaButton } from '@/components/ui/cta-button'
 import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
 
+import { useIsMobile } from '@/hooks/useIsMobile'
 import { useToggleCard } from '@/hooks/useToggleCard'
 
 import { ArrowIcon } from '@/assets/icons/ArrowIcon'
 
-import { IVacancy } from '@/shared/interfaces/vacancies.interface'
 import { cn } from '@/lib/utils'
-import { useIsMobile } from '@/hooks/useIsMobile'
+import { IVacancy } from '@/shared/interfaces/vacancies.interface'
 
 interface IProps {
 	className: string
@@ -35,7 +35,6 @@ const VacancyCard: FC<IProps> = ({ vacancy, isActive, onToggle }) => {
 	const { contentRef, arrowRef } = useToggleCard(isActive)
 	const isMobile = useIsMobile()
 
-
 	return (
 		<Card className={'rounded-10 cursor-pointer'}>
 			<div
@@ -43,16 +42,23 @@ const VacancyCard: FC<IProps> = ({ vacancy, isActive, onToggle }) => {
 				className={'py-5 px-4 md:px-[30px] flex flex-col gap-5 md:mb-5'}
 			>
 				<div className={'flex flex-row items-center justify-between'}>
-					<HaasGroteskText className={'font-medium text-[32px] md:text-[35px]'}>
+					<HaasGroteskText
+						className={'font-medium text-[32px] md:text-[35px]'}
+					>
 						{title}
 					</HaasGroteskText>
-					<ArrowIcon width={isMobile?24:19} className={`fill-[#1E458A]`} ref={arrowRef} />
+					<ArrowIcon
+						width={isMobile ? 24 : 19}
+						className={`fill-[#1E458A]`}
+						ref={arrowRef}
+					/>
 				</div>
-				<span className={cn('font-inter text-[16px] md:text-[22px] font-medium',
-					isActive
-						? 'line-clamp-none '
-						: 'line-clamp-2 '
-				)}>
+				<span
+					className={cn(
+						'font-inter text-[16px] md:text-[22px] font-medium',
+						isActive ? 'line-clamp-none ' : 'line-clamp-2 '
+					)}
+				>
 					{smallDescription}
 				</span>
 				<div className={'flex flex-wrap gap-5'}>
@@ -71,7 +77,12 @@ const VacancyCard: FC<IProps> = ({ vacancy, isActive, onToggle }) => {
 				style={
 					isActive
 						? { overflow: 'hidden' }
-						: { overflow: 'hidden', height: 0, opacity: 0, display: 'none' }
+						: {
+								overflow: 'hidden',
+								height: 0,
+								opacity: 0,
+								display: 'none'
+							}
 				}
 			>
 				<div className={'py-5 px-4 md:px-[30px]'}>
@@ -94,11 +105,13 @@ const VacancyCard: FC<IProps> = ({ vacancy, isActive, onToggle }) => {
 						</h3>
 						<div
 							className='prose prose-invert max-w-none text-[16px] md:text-[17px] leading-relaxed'
-							dangerouslySetInnerHTML={{ __html: fullDescription }}
+							dangerouslySetInnerHTML={{
+								__html: fullDescription
+							}}
 						/>
 					</div>
 				</div>
-				<VacancyForm vacancyId={vacancy.id}/>
+				<VacancyForm vacancyId={vacancy.id} />
 			</div>
 		</Card>
 	)

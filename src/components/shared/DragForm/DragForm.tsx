@@ -1,8 +1,8 @@
 'use client'
 
+import { CloudUpload } from 'lucide-react'
 import { FC, useCallback } from 'react'
 import { useDropzone } from 'react-dropzone'
-import { CloudUpload } from 'lucide-react'
 
 interface IProps {
 	value: File[]
@@ -17,7 +17,8 @@ export const FormFileDropzone: FC<IProps> = ({ value, onChange }) => {
 				...acceptedFiles.filter(
 					newFile =>
 						!value.some(
-							existing => existing.name === newFile.name &&
+							existing =>
+								existing.name === newFile.name &&
 								existing.size === newFile.size
 						)
 				)
@@ -32,7 +33,8 @@ export const FormFileDropzone: FC<IProps> = ({ value, onChange }) => {
 		accept: {
 			'image/*': ['.jpg', '.jpeg', '.png', '.svg'],
 			'application/pdf': ['.pdf'],
-			'application/vnd.openxmlformats-officedocument.wordprocessingml.document': ['.docx'],
+			'application/vnd.openxmlformats-officedocument.wordprocessingml.document':
+				['.docx'],
 			'application/msword': ['.doc'],
 			'application/zip': ['.zip']
 		},
@@ -56,7 +58,8 @@ export const FormFileDropzone: FC<IProps> = ({ value, onChange }) => {
 						<span className='underline text-[#1849d6]'>browse</span>
 					</p>
 					<p className='text-sm text-maingrey font-medium'>
-						Max 10 MB per file. Supported: .pdf, .docx, .jpg, .zip etc.
+						Max 10 MB per file. Supported: .pdf, .docx, .jpg, .zip
+						etc.
 					</p>
 				</div>
 			)}

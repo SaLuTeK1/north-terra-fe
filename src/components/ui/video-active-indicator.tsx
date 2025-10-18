@@ -19,16 +19,13 @@ const ActiveIndicatorWithVideo: FC<IProps> = ({
 	...rest
 }) => {
 	return (
-		<div
-			className={cn('relative', className)}
-			{...rest}
-		>
+		<div className={cn('relative', className)} {...rest}>
 			<LazyVideo
 				src={isActive ? activeVideo : inactiveVideo}
 				className='absolute inset-0 w-full h-full object-cover rounded-full pointer-events-none'
 				muted
 				playsInline
-				preload="metadata"
+				preload='metadata'
 			/>
 		</div>
 	)

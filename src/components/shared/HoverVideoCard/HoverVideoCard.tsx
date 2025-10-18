@@ -1,14 +1,14 @@
 'use client'
 
-import { FC } from 'react'
 import Image from 'next/image'
+import { FC } from 'react'
 
+import { LazyVideo } from '@/components/ui/LazyVideo'
 import { Card } from '@/components/ui/card'
 import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
-import { LazyVideo } from '@/components/ui/LazyVideo'
 
-import { useIsMobile } from '@/hooks/useIsMobile'
 import { useHoverVideo } from '@/hooks/useHoverVideo'
+import { useIsMobile } from '@/hooks/useIsMobile'
 
 import { cn } from '@/lib/utils'
 
@@ -22,7 +22,8 @@ const HoverVideoCard: FC<{
 	currentTime?: number
 }> = ({ id, video, image, name, description, className, currentTime }) => {
 	const isMobile = useIsMobile()
-	const { videoRef, handleMouseEnter, handleMouseLeave } = useHoverVideo(currentTime)
+	const { videoRef, handleMouseEnter, handleMouseLeave } =
+		useHoverVideo(currentTime)
 
 	return (
 		<Card
@@ -51,7 +52,7 @@ const HoverVideoCard: FC<{
 								src={video || ''}
 								muted
 								className='w-full h-full object-cover rounded-lg'
-								preload="metadata"
+								preload='metadata'
 							/>
 						)
 					) : (
@@ -61,7 +62,7 @@ const HoverVideoCard: FC<{
 							muted
 							playsInline
 							className='w-full h-full object-cover rounded-lg'
-							preload="metadata"
+							preload='metadata'
 						/>
 					)}
 				</span>
