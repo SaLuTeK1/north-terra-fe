@@ -15,7 +15,7 @@ type EmblaCarouselProps = {
 		index: number,
 		onClick: () => void
 	) => ReactNode
-	renderSlide: (item: IProject, index:number) => ReactNode
+	renderSlide: (item: IProject, index: number) => ReactNode
 }
 
 const EmblaCarousel: React.FC<EmblaCarouselProps> = ({

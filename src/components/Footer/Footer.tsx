@@ -37,7 +37,9 @@ const Footer: FC = () => {
 							/>
 						</span>
 						<AvalorText
-							className={'text-[14px] md:text-[16px] w-max lg:text-[20px] text-white'}
+							className={
+								'text-[14px] md:text-[16px] w-max lg:text-[20px] text-white'
+							}
 						>
 							North Terra
 						</AvalorText>
@@ -48,7 +50,7 @@ const Footer: FC = () => {
 						}
 					>
 						{footerSections.map((i, index) => (
-							<FooterSectionItem  key={index} item={i} />
+							<FooterSectionItem key={index} item={i} />
 						))}
 					</div>
 				</section>

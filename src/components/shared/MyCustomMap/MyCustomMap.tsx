@@ -45,14 +45,14 @@ const mapStyles = [
 
 const MyCustomMap = () => {
 	return (
-		<LoadScript googleMapsApiKey="YOUR_API_KEY">
+		<LoadScript googleMapsApiKey='YOUR_API_KEY'>
 			<GoogleMap
 				mapContainerStyle={containerStyle}
 				center={center}
 				zoom={10}
 				options={{
 					styles: mapStyles,
-					disableDefaultUI: true,
+					disableDefaultUI: true
 				}}
 			/>
 		</LoadScript>

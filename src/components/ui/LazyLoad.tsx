@@ -1,6 +1,7 @@
 'use client'
 
 import React, { ReactNode } from 'react'
+
 import { useLazyLoad } from '@/hooks/useLazyLoad'
 
 interface LazyLoadProps {
@@ -38,4 +39,3 @@ export const LazyLoad: React.FC<LazyLoadProps> = ({
 		</div>
 	)
 }
-

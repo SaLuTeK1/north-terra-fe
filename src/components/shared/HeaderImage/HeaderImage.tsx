@@ -43,9 +43,10 @@ const HeaderImage: FC<IProps> = ({ url, objectPosition, text }: IProps) => {
 			<div
 				className={'absolute w-full bottom-[-10px]'}
 				style={{
-					background: 'linear-gradient(0deg, rgba(253, 252, 246, 100%) 45.42%, rgba(253, 252, 246, 0) 65.61%)',
+					background:
+						'linear-gradient(0deg, rgba(253, 252, 246, 100%) 45.42%, rgba(253, 252, 246, 0) 65.61%)',
 					zIndex: 22,
-					height: '50px',
+					height: '50px'
 				}}
 			/>
 		</div>

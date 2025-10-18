@@ -1,16 +1,17 @@
 'use client'
 
+import { zodResolver } from '@hookform/resolvers/zod'
+import { useMutation } from '@tanstack/react-query'
+import { AxiosError } from 'axios'
 import React, { FC, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { z } from 'zod'
-import { zodResolver } from '@hookform/resolvers/zod'
 
 import { FormFileDropzone } from '@/components/shared/DragForm/DragForm'
-import { Input } from '@/components/ui/input'
-import { vacanciesService } from '@/services/vacancies.service'
 import { Button } from '@/components/ui/button'
-import { useMutation } from '@tanstack/react-query'
-import { AxiosError } from 'axios'
+import { Input } from '@/components/ui/input'
+
+import { vacanciesService } from '@/services/vacancies.service'
 
 interface IProps {
 	className?: string
@@ -27,81 +28,80 @@ const VacancyFormSchema = z.object({
 
 type IVacancyForm = z.infer<typeof VacancyFormSchema>
 
-const VacancyForm: FC<IProps> = ({vacancyId}) => {
-        const {
-                handleSubmit,
-                register,
-                control,
-                reset,
-                formState: { isValid, errors }
-        } = useForm<IVacancyForm>({
-                resolver: zodResolver(VacancyFormSchema),
-                mode: 'onChange'
-        })
+const VacancyForm: FC<IProps> = ({ vacancyId }) => {
+	const {
+		handleSubmit,
+		register,
+		control,
+		reset,
+		formState: { isValid, errors }
+	} = useForm<IVacancyForm>({
+		resolver: zodResolver(VacancyFormSchema),
+		mode: 'onChange'
+	})
 
-        const [isSuccess, setIsSuccess] = useState(false)
-        const [serverError, setServerError] = useState<string | null>(null)
+	const [isSuccess, setIsSuccess] = useState(false)
+	const [serverError, setServerError] = useState<string | null>(null)
 
-        const { mutateAsync, isPending } = useMutation({
-                mutationFn: async (data: FormData) => {
-                        await vacanciesService.apply(vacancyId, data)
-                },
-                onSuccess: () => {
-                        setIsSuccess(true)
-                        setServerError(null)
-                        reset()
+	const { mutateAsync, isPending } = useMutation({
+		mutationFn: async (data: FormData) => {
+			await vacanciesService.apply(vacancyId, data)
+		},
+		onSuccess: () => {
+			setIsSuccess(true)
+			setServerError(null)
+			reset()
 
-                        setTimeout(() => setIsSuccess(false), 3000)
-                },
-                onError: error => {
-                        const message =
-                                error instanceof AxiosError
-                                        ? error.response?.data?.message ?? error.message
-                                        : 'Unable to submit application right now.'
+			setTimeout(() => setIsSuccess(false), 3000)
+		},
+		onError: error => {
+			const message =
+				error instanceof AxiosError
+					? (error.response?.data?.message ?? error.message)
+					: 'Unable to submit application right now.'
 
-                        setServerError(message)
-                        setIsSuccess(false)
-                }
-        })
+			setServerError(message)
+			setIsSuccess(false)
+		}
+	})
 
-        const handleApply = async (data: IVacancyForm) => {
-                const formData = new FormData()
+	const handleApply = async (data: IVacancyForm) => {
+		const formData = new FormData()
 
-                formData.append('firstName', data.firstName)
-                formData.append('secondName', data.secondName)
-                formData.append('email', data.email)
-                formData.append('phoneNumber', data.phoneNumber)
+		formData.append('firstName', data.firstName)
+		formData.append('secondName', data.secondName)
+		formData.append('email', data.email)
+		formData.append('phoneNumber', data.phoneNumber)
 
-                data.files.forEach((file: File) => {
-                        formData.append('files', file)
-                })
+		data.files.forEach((file: File) => {
+			formData.append('files', file)
+		})
 
-                setServerError(null)
+		setServerError(null)
 
-                await mutateAsync(formData)
+		await mutateAsync(formData)
+	}
 
-        }
+	return (
+		<form
+			className='bg-main-blue flex flex-col gap-5 z-20 py-5 px-4 md:px-[30px]'
+			onSubmit={handleSubmit(handleApply)}
+		>
+			<span className='font-inter font-semibold text-[16px] md:text-[22px] text-white uppercase mb-1'>
+				Apply / additional content
+			</span>
 
-        return (
-                <form
-                        className='bg-main-blue flex flex-col gap-5 z-20 py-5 px-4 md:px-[30px]'
-                        onSubmit={handleSubmit(handleApply)}
-                >
-                        <span className='font-inter font-semibold text-[16px] md:text-[22px] text-white uppercase mb-1'>
-                                Apply / additional content
-                        </span>
+			{isSuccess && (
+				<div className='rounded border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700'>
+					Application sent successfully. Our team will reach out soon.
+				</div>
+			)}
 
-                        {isSuccess && (
-                                <div className='rounded border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700'>
-                                        Application sent successfully. Our team will reach out soon.
-                                </div>
-                        )}
-
-                        {serverError && (
-                                <div className='rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-600'>
-                                        {serverError}
-                                </div>
-                        )}
+			{serverError && (
+				<div className='rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-600'>
+					{serverError}
+				</div>
+			)}
 
 			<div className='flex flex-col md:flex-row items-end w-full justify-between gap-5'>
 				<div className='w-full'>
@@ -161,7 +161,11 @@ const VacancyForm: FC<IProps> = ({vacancyId}) => {
 			</div>
 
 			{/* Dropzone */}
-			<span className={'font-inter text-[14px] md:text-[20px] text-white'}>Resume / Cover letter / Additional content</span>
+			<span
+				className={'font-inter text-[14px] md:text-[20px] text-white'}
+			>
+				Resume / Cover letter / Additional content
+			</span>
 			<Controller
 				control={control}
 				name='files'
@@ -181,17 +185,17 @@ const VacancyForm: FC<IProps> = ({vacancyId}) => {
 				)}
 			/>
 
-                        {isValid ? (
-                                <Button className={'w-full'} disabled={isPending}>
-                                        {isPending ? 'Submitting…' : 'Apply'}
-                                </Button>
-                        ) : (
-                                <div className='w-full rounded bg-gray-500 py-3 text-center text-white'>
-                                        <span className={'font-inter font-light'}>Apply Now</span>
-                                </div>
-                        )}
-                </form>
-        )
+			{isValid ? (
+				<Button className={'w-full'} disabled={isPending}>
+					{isPending ? 'Submitting…' : 'Apply'}
+				</Button>
+			) : (
+				<div className='w-full rounded bg-gray-500 py-3 text-center text-white'>
+					<span className={'font-inter font-light'}>Apply Now</span>
+				</div>
+			)}
+		</form>
+	)
 }
 
 export { VacancyForm }

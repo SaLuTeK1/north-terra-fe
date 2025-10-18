@@ -18,7 +18,10 @@ export const usePerformanceMonitor = (videoId?: string) => {
 	useEffect(() => {
 		// Log performance metrics (in development)
 		if (process.env.NODE_ENV === 'development') {
-			console.log(`Video Performance Metrics${videoId ? ` for ${videoId}` : ''}:`, metricsRef.current)
+			console.log(
+				`Video Performance Metrics${videoId ? ` for ${videoId}` : ''}:`,
+				metricsRef.current
+			)
 		}
 
 		return () => {

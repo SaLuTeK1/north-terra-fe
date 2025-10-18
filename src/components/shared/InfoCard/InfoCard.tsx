@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { FC } from 'react'
 
 import { Card } from '@/components/ui/card'
@@ -7,7 +8,6 @@ import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
 
 import { cn } from '@/lib/utils'
 import { ICard } from '@/shared/interfaces/info.card.interface'
-import Image from 'next/image'
 
 interface IProps {
 	className?: string
@@ -35,9 +35,14 @@ const InfoCard: FC<IProps> = ({ className, cardInfo, isBig }) => {
 						playsInline
 						className='hidden md:flex w-full h-full object-contain rounded-lg'
 					/>
-					{image &&
-						<Image className={'flex md:hidden'} src={image} alt={title} fill/>
-					}
+					{image && (
+						<Image
+							className={'flex md:hidden'}
+							src={image}
+							alt={title}
+							fill
+						/>
+					)}
 				</span>
 			)}
 

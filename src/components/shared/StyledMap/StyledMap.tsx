@@ -1,78 +1,79 @@
 'use client'
+
 import { GoogleMap, Marker, useJsApiLoader } from '@react-google-maps/api'
 import { useMemo } from 'react'
 
 // 👇 JSON стилю (з Snazzy Maps)
 const mapStyle = [
 	{
-		"featureType": "poi.attraction",
-		"elementType": "labels",
-		"stylers": [
+		featureType: 'poi.attraction',
+		elementType: 'labels',
+		stylers: [
 			{
-				"visibility": "off"
+				visibility: 'off'
 			}
 		]
 	},
 	{
-		"featureType": "poi.business",
-		"elementType": "labels",
-		"stylers": [
+		featureType: 'poi.business',
+		elementType: 'labels',
+		stylers: [
 			{
-				"visibility": "off"
+				visibility: 'off'
 			}
 		]
 	},
 	{
-		"featureType": "poi.government",
-		"elementType": "labels",
-		"stylers": [
+		featureType: 'poi.government',
+		elementType: 'labels',
+		stylers: [
 			{
-				"visibility": "off"
+				visibility: 'off'
 			}
 		]
 	},
 	{
-		"featureType": "poi.medical",
-		"elementType": "labels",
-		"stylers": [
+		featureType: 'poi.medical',
+		elementType: 'labels',
+		stylers: [
 			{
-				"visibility": "off"
+				visibility: 'off'
 			}
 		]
 	},
 	{
-		"featureType": "poi.park",
-		"elementType": "labels",
-		"stylers": [
+		featureType: 'poi.park',
+		elementType: 'labels',
+		stylers: [
 			{
-				"visibility": "off"
+				visibility: 'off'
 			}
 		]
 	},
 	{
-		"featureType": "poi.place_of_worship",
-		"elementType": "labels",
-		"stylers": [
+		featureType: 'poi.place_of_worship',
+		elementType: 'labels',
+		stylers: [
 			{
-				"visibility": "off"
+				visibility: 'off'
 			}
 		]
 	},
 	{
-		"featureType": "poi.school",
-		"elementType": "labels",
-		"stylers": [
+		featureType: 'poi.school',
+		elementType: 'labels',
+		stylers: [
 			{
-				"visibility": "off"
+				visibility: 'off'
 			}
 		]
 	},
 	{
-		"featureType": "poi.sports_complex",
-		"elementType": "labels",
-		"stylers": [
+		featureType: 'poi.sports_complex',
+		elementType: 'labels',
+		stylers: [
 			{
-				"visibility": "off"
+				visibility: 'off'
 			}
 		]
 	}
@@ -81,16 +82,18 @@ const mapStyle = [
 export default function StyledMap() {
 	const { isLoaded } = useJsApiLoader({
 		id: 'google-map-script',
-		googleMapsApiKey: 'AIzaSyCdTeXcviSfheVJ-fsH_oOFUI-rxvw6p-Y',
+		googleMapsApiKey: 'AIzaSyCdTeXcviSfheVJ-fsH_oOFUI-rxvw6p-Y'
 	})
 
-	const center = useMemo(() => ({ lat: 43.8135744, lng: -79.49491829999999 }
-	), [])
+	const center = useMemo(
+		() => ({ lat: 43.8135744, lng: -79.49491829999999 }),
+		[]
+	)
 	const options = useMemo(
 		() => ({
 			styles: mapStyle,
 			disableDefaultUI: true,
-			zoomControl: true,
+			zoomControl: true
 		}),
 		[]
 	)

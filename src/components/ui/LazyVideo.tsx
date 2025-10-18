@@ -1,8 +1,9 @@
 'use client'
 
-import React, { useEffect, useRef, useState } from 'react'
-import { getVideoPreloadStrategy, isLowEndDevice } from '@/utils/performance'
 import Image from 'next/image'
+import React, { useEffect, useRef, useState } from 'react'
+
+import { getVideoPreloadStrategy, isLowEndDevice } from '@/utils/performance'
 
 interface LazyVideoProps {
 	src: string
@@ -57,10 +58,10 @@ export const LazyVideo: React.FC<LazyVideoProps> = ({
 					observer.unobserve(container)
 				}
 			},
-					{
-			rootMargin: isLowEndDevice() ? '100px' : '50px', // More margin for low-end devices
-			threshold: 0.1
-		}
+			{
+				rootMargin: isLowEndDevice() ? '100px' : '50px', // More margin for low-end devices
+				threshold: 0.1
+			}
 		)
 
 		observer.observe(container)
@@ -74,10 +75,9 @@ export const LazyVideo: React.FC<LazyVideoProps> = ({
 		if (!isInView || !videoRef.current) return
 
 		const video = videoRef.current
-		const optimizedSrc = getOptimizedSrc(src)
 
 		// Set video source only when in view
-		video.src = optimizedSrc
+		video.src = getOptimizedSrc(src)
 
 		const handleLoadedData = () => {
 			setIsLoaded(true)
@@ -90,12 +90,12 @@ export const LazyVideo: React.FC<LazyVideoProps> = ({
 		}
 
 		const handleCanPlay = () => {
-					// Only autoplay if explicitly requested and device can handle it
-		if (autoPlay && !isLowEndDevice()) {
-			video.play().catch(() => {
-				// Autoplay failed, but that's okay
-			})
-		}
+			// Only autoplay if explicitly requested and device can handle it
+			if (autoPlay && !isLowEndDevice()) {
+				video.play().catch(() => {
+					// Autoplay failed, but that's okay
+				})
+			}
 		}
 
 		video.addEventListener('loadeddata', handleLoadedData)
@@ -116,8 +116,8 @@ export const LazyVideo: React.FC<LazyVideoProps> = ({
 				<Image
 					fill
 					src={fallbackImage}
-					alt="Video fallback"
-					className="w-full h-full object-cover"
+					alt='Video fallback'
+					className='w-full h-full object-cover'
 				/>
 			</div>
 		)
@@ -129,8 +129,8 @@ export const LazyVideo: React.FC<LazyVideoProps> = ({
 				<Image
 					fill
 					src={poster}
-					alt="Video poster"
-					className="w-full h-full object-cover"
+					alt='Video poster'
+					className='w-full h-full object-cover'
 				/>
 			)}
 			{isInView && (

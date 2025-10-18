@@ -1,5 +1,5 @@
-import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
+import { useLayoutEffect, useRef } from 'react'
 
 export const useGsapWaveText = (
 	options: {
@@ -38,7 +38,13 @@ export const useGsapWaveText = (
 		}, textRef)
 
 		return () => ctx.revert()
-	}, [options.delay, options.duration, options.ease, options.stagger, options.y])
+	}, [
+		options.delay,
+		options.duration,
+		options.ease,
+		options.stagger,
+		options.y
+	])
 
 	return textRef
 }

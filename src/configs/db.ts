@@ -44,42 +44,42 @@ export const ourValues = [
 	{
 		id: 1,
 		video: 'videos/OurValues/Integrity.webm',
-		image:'/images/OurValues/Integrity.png',
+		image: '/images/OurValues/Integrity.png',
 		name: 'Integrity',
 		description: 'Honest work, clear communication, no shortcuts'
 	},
 	{
 		id: 2,
 		video: 'videos/OurValues/Precision.webm',
-		image:'/images/OurValues/Precision.png',
+		image: '/images/OurValues/Precision.png',
 		name: 'Precision',
 		description: 'Attention to detail at every stage'
 	},
 	{
 		id: 3,
 		video: 'videos/OurValues/Teamwork.webm',
-		image:'/images/OurValues/Teamwork.png',
+		image: '/images/OurValues/Teamwork.png',
 		name: 'Teamwork',
 		description: 'Collaboration drives every project’s success'
 	},
 	{
 		id: 4,
 		video: 'videos/OurValues/Excellence.webm',
-		image:'/images/OurValues/Excellence.png',
+		image: '/images/OurValues/Excellence.png',
 		name: 'Excellence',
 		description: 'Smart planning, smooth execution, zero waste'
 	},
 	{
 		id: 5,
 		video: 'videos/OurValues/Discipline.webm',
-		image:'/images/OurValues/Discipline.png',
+		image: '/images/OurValues/Discipline.png',
 		name: 'Discipline',
 		description: 'Precision, clarity, and high standards—always'
 	},
 	{
 		id: 6,
 		video: 'videos/OurValues/Efficiency.webm',
-		image:'/images/OurValues/Efficiency.png',
+		image: '/images/OurValues/Efficiency.png',
 		name: 'Efficiency',
 		description:
 			'Order, responsibility, and steady execution define our daily work'
@@ -115,8 +115,7 @@ export const cardData = [
 	{
 		id: '5',
 		title: '50+',
-		description:
-			'Skilled Professionals Committed to Safety and Precision',
+		description: 'Skilled Professionals Committed to Safety and Precision',
 		bg: 'videos/ShowUp/51+Workers.webm'
 	}
 ]
@@ -242,19 +241,21 @@ export const footerSections = [
 	{
 		title: 'Contact us',
 		link: '/lets-talk'
-	},
+	}
 ]
 
 export const faqsSection = [
 	{
 		id: 1,
 		name: 'Why choose North Terra for your project?',
-		description: 'Choosing North Terra means partnering with a team that combines decades of experience, advanced technology, and a commitment to precision. From early planning to final execution, we focus on safety, efficiency, and proactive problem-solving. Our clients value not only the results we deliver but also the trust, clarity, and long-term relationships we build along the way.'
+		description:
+			'Choosing North Terra means partnering with a team that combines decades of experience, advanced technology, and a commitment to precision. From early planning to final execution, we focus on safety, efficiency, and proactive problem-solving. Our clients value not only the results we deliver but also the trust, clarity, and long-term relationships we build along the way.'
 	},
 	{
 		id: 2,
 		name: 'What technology do you use in your projects?',
-		description: 'We rely on GPS-driven machine control, advanced takeoff software, and in-house surveying. These tools allow us to deliver accurate results, reduce rework, and maximize efficiency across every stage of the project.'
+		description:
+			'We rely on GPS-driven machine control, advanced takeoff software, and in-house surveying. These tools allow us to deliver accurate results, reduce rework, and maximize efficiency across every stage of the project.'
 	},
 	{
 		id: 3,
@@ -265,11 +266,13 @@ export const faqsSection = [
 	{
 		id: 4,
 		name: 'How can I get a quote for my project?',
-		description: 'You can submit a request through our website form or contact us directly. The more complete the initial information, the faster we can prepare an accurate and detailed proposal.'
+		description:
+			'You can submit a request through our website form or contact us directly. The more complete the initial information, the faster we can prepare an accurate and detailed proposal.'
 	},
 	{
 		id: 5,
 		name: 'What scale of projects do you take on?',
-		description: 'We handle projects of any scale — from local developments to large industrial complexes. For us, the priority is not just the size of the project, but the opportunity to deliver it with maximum performance and attention to detail.'
+		description:
+			'We handle projects of any scale — from local developments to large industrial complexes. For us, the priority is not just the size of the project, but the opportunity to deliver it with maximum performance and attention to detail.'
 	}
 ]

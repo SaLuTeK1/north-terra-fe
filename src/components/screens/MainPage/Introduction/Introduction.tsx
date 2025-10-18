@@ -1,12 +1,13 @@
 'use client'
 
-import React from 'react'
-import { LazyVideo } from '@/components/ui/LazyVideo'
-import { useIsMobile } from '@/hooks/useIsMobile'
 import Image from 'next/image'
+import React from 'react'
+
+import { LazyVideo } from '@/components/ui/LazyVideo'
+
+import { useIsMobile } from '@/hooks/useIsMobile'
 
 const Introduction = () => {
-
 	const isMobile = useIsMobile()
 
 	return (
@@ -37,7 +38,7 @@ const Introduction = () => {
 									loop
 									playsInline
 									className='w-full h-full object-cover z-0'
-									preload="metadata"
+									preload='metadata'
 								/>
 							</span>
 							<span className='text-[#d9d9d9] 3xl:text-[1vw] lg:text-[22px] text-[16px] flex items-center gap-1.5'>
@@ -84,7 +85,7 @@ const Introduction = () => {
 									loop
 									playsInline
 									className='w-full h-full object-cover z-0'
-									preload="metadata"
+									preload='metadata'
 								/>
 							</span>
 							<span className='text-[#d9d9d9] 3xl:text-[1vw] lg:text-[22px] text-[16px] '>
@@ -133,25 +134,26 @@ const Introduction = () => {
 				</div>
 				{/* Відео */}
 				<div className='relative h-[80vh] w-full'>
-					{isMobile?
-
+					{isMobile ? (
 						<Image
 							src={'/images/home.png'}
-							alt={ `intro `}
+							alt={`intro `}
 							fill
 							className='w-full h-full object-cover rounded-lg'
 						/>
-						:
-					<LazyVideo
-						src={'https://northterra-bucket.s3.ca-central-1.amazonaws.com/Home+Page+Video+Final.MP4'}
-						muted
-						autoPlay
-						loop
-						playsInline
-						className='hidden md:flex w-full h-full object-cover z-0'
-						preload="metadata"
-					/>
-					}
+					) : (
+						<LazyVideo
+							src={
+								'https://northterra-bucket.s3.ca-central-1.amazonaws.com/Home+Page+Video+Final.MP4'
+							}
+							muted
+							autoPlay
+							loop
+							playsInline
+							className='hidden md:flex w-full h-full object-cover z-0'
+							preload='metadata'
+						/>
+					)}
 				</div>
 			</div>
 			<div

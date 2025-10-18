@@ -16,19 +16,19 @@ interface IProps {
 const ProjectsList = ({ projects }: IProps) => {
 	const { toggle, isActive } = useSingleToggle<string>('1')
 	return (
-                <div className={'mt-10'}>
-                        {projects.map((project, index) => (
-                                <Fragment key={project.id}>
-                                        <ProjectCard
-                                                data={project}
-                                                isActive={isActive(project.id)}
-                                                onToggle={() => toggle(project.id)}
-                                        />
-                                        <BlurCircle isRight={index % 2 === 0} />
-                                </Fragment>
-                        ))}
-                </div>
-        )
+		<div className={'mt-10'}>
+			{projects.map((project, index) => (
+				<Fragment key={project.id}>
+					<ProjectCard
+						data={project}
+						isActive={isActive(project.id)}
+						onToggle={() => toggle(project.id)}
+					/>
+					<BlurCircle isRight={index % 2 === 0} />
+				</Fragment>
+			))}
+		</div>
+	)
 }
 
 export default ProjectsList
