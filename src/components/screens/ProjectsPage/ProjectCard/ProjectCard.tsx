@@ -1,6 +1,5 @@
-import Image from 'next/image'
-
 import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
+import { ImageCarousel } from '@/components/shared/ImageCarousel/ImageCarousel'
 
 import { useToggleCard } from '@/hooks/useToggleCard'
 
@@ -65,21 +64,23 @@ const ProjectCard = ({
 					dangerouslySetInnerHTML={{ __html: fullDescription + '<br/>' +  showOfDescription }}
 				/>
 
-			<div
-				className={
-					'relative w-full mt-5 aspect-[350/305] md:aspect-auto md:h-[400px] rounded-10 shadow-[0_0_20px_rgba(0,0,0,0.25)]'
-				}
-			>
-				<Image
-					className={'rounded-10'}
-					src={area.images[0]}
-					alt={area.location}
-					fill
-					objectFit={'cover'}
-				/>
-			</div>
-		</div>
-	)
+                        <div
+                                className={
+                                        'relative w-full mt-5 aspect-[350/305] md:aspect-auto md:h-[400px] rounded-10 shadow-[0_0_20px_rgba(0,0,0,0.25)]'
+                                }
+                        >
+                                <ImageCarousel
+                                        className='h-full w-full'
+                                        images={area.images}
+                                        alt={area.location}
+                                        imageClassName='rounded-10'
+                                        previousClassName='left-5 top-1/2 -translate-y-1/2'
+                                        nextClassName='right-5 top-1/2 -translate-y-1/2'
+                                        sizes='(min-width: 768px) 400px, 100vw'
+                                />
+                        </div>
+                </div>
+        )
 }
 
 export { ProjectCard }
