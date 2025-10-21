@@ -13,6 +13,7 @@ import { ArrowIcon } from '@/assets/icons/ArrowIcon'
 
 import { cn } from '@/lib/utils'
 import { IProject } from '@/shared/interfaces/project.interface'
+import { useRouter } from 'next/navigation'
 
 interface IProps {
 	projects: IProject[]
@@ -23,6 +24,8 @@ const ProjectHighlight = ({ projects }: IProps) => {
 		id: projects[0].id,
 		index: 1
 	})
+
+	const router = useRouter()
 
 	const activeItem = useMemo(() => {
 		return projects.find(p => p.id === activeId.id)!
@@ -78,7 +81,7 @@ const ProjectHighlight = ({ projects }: IProps) => {
 					))}
 				</div>
 				<ProjectInfo item={activeItem}>
-					<Button className={'w-full'}>
+					<Button onClick={()=>router.push('projects')} className={'w-full'}>
 						Experience Our Projects
 						<ArrowIcon
 							className={`fill-white`}

@@ -18,7 +18,8 @@ const ProjectCard = ({
 	isActive: boolean
 	onToggle: () => void
 }) => {
-	const { name, area, smallDescription, fullDescription } = data
+	const { name, area, smallDescription, fullDescription, showOfDescription } =
+		data
 	const { contentRef, arrowRef } = useToggleCard(isActive)
 	return (
 		<div
@@ -57,11 +58,13 @@ const ProjectCard = ({
 				{smallDescription}
 			</p>
 
-			<div
-				ref={contentRef}
-				className='mt-5 font-inter text-[16px] md:text-[22px] text-maingrey prose prose-invert max-w-none'
-				dangerouslySetInnerHTML={{ __html: fullDescription }}
-			/>
+
+				<div
+					ref={contentRef}
+					className='mt-5 font-inter text-[16px] md:text-[22px] text-maingrey prose prose-invert max-w-none'
+					dangerouslySetInnerHTML={{ __html: fullDescription + '<br/>' +  showOfDescription }}
+				/>
+
 			<div
 				className={
 					'relative w-full mt-5 aspect-[350/305] md:aspect-auto md:h-[400px] rounded-10 shadow-[0_0_20px_rgba(0,0,0,0.25)]'
