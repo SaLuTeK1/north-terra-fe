@@ -82,13 +82,9 @@ export const metadata: Metadata = {
 	},
 	icons: {
 		icon: [
+			{ url: '/icons/favicon.svg', type: 'image/svg+xml', sizes: 'any' },
 			{
-				url: '/icons/favicon.svg',
-				sizes: '16x16',
-				type: 'image/x-icon'
-			},
-			{
-				url: '/icons/favicon.svg',
+				url: '/icons/favicon-32x32.ico',
 				sizes: '32x32',
 				type: 'image/x-icon'
 			}

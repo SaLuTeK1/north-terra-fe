@@ -7,6 +7,7 @@ import { HeaderImage } from '@/components/shared/HeaderImage/HeaderImage'
 import StyledMap from '@/components/shared/StyledMap/StyledMap'
 
 const LetsTalksPage = () => {
+
 	return (
 		<>
 			<HeaderImage

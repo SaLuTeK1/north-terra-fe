@@ -144,11 +144,12 @@ const Introduction = () => {
 					) : (
 						<LazyVideo
 							src={
-								'https://northterra-bucket.s3.ca-central-1.amazonaws.com/Home+Page+Video+Final.MP4'
+								'/videos/Home-page.mp4'
 							}
 							muted
 							autoPlay
 							loop
+							poster={'/images/home-preview.png'}
 							playsInline
 							className='hidden md:flex w-full h-full object-cover z-0'
 							preload='metadata'
