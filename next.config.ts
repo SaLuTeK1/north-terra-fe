@@ -18,6 +18,11 @@ const nextConfig: NextConfig = {
 				protocol: 'https',
 				hostname: 'northterra-bucket.s3.ca-central-1.amazonaws.com',
 				pathname: '/**'
+			},
+			{
+				protocol: 'https',
+				hostname: 'northterra-bucket-prod.s3.ca-central-1.amazonaws.com',
+				pathname: '/**'
 			}
 		]
 	},
