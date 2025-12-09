@@ -6,6 +6,9 @@ import Header from '@/components/Header/Header'
 import { ReactQueryProvider } from '@/components/providers/ReactQueryProvider'
 
 import './globals.css'
+import Script from 'next/script'
+
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID
 
 export const metadata: Metadata = {
 	metadataBase: new URL('https://northterra.ca'),
@@ -82,13 +85,9 @@ export const metadata: Metadata = {
 	},
 	icons: {
 		icon: [
+			{ url: '/icons/favicon.svg', type: 'image/svg+xml', sizes: 'any' },
 			{
-				url: '/icons/favicon.svg',
-				sizes: '16x16',
-				type: 'image/x-icon'
-			},
-			{
-				url: '/icons/favicon.svg',
+				url: '/icons/favicon-32x32.ico',
 				sizes: '32x32',
 				type: 'image/x-icon'
 			}
@@ -121,6 +120,26 @@ export default function RootLayout({
 	return (
 		<html lang='en'>
 			<body className='antialiased'>
+
+			{GA_ID && (
+				<>
+					<Script
+						id="ga-loader"
+						strategy="afterInteractive"
+						src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+					/>
+					<Script
+						id="ga-config"
+						strategy="afterInteractive"
+					>{`
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              window.gtag = gtag;
+              gtag('js', new Date());
+              gtag('config', '${GA_ID}', { send_page_view: false });
+            `}</Script>
+				</>
+			)}
 				<ReactQueryProvider>
 					<Header />
 					<div style={{ paddingTop: '100px' }}>{children}</div>

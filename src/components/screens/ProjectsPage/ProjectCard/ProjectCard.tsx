@@ -1,5 +1,4 @@
-import Image from 'next/image'
-
+import { ImageCarousel } from '@/components/shared/ImageCarousel/ImageCarousel'
 import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
 
 import { useToggleCard } from '@/hooks/useToggleCard'
@@ -22,63 +21,68 @@ const ProjectCard = ({
 		data
 	const { contentRef, arrowRef } = useToggleCard(isActive)
 	return (
-		<div
-			onClick={onToggle}
-			className={cn(
-				'py-5 transition',
-				isActive
-					? 'border-t-[3px] border-black'
-					: 'border-t-[2px] border-maingrey'
-			)}
-		>
-			<div className={'flex items-center justify-between'}>
-				<HaasGroteskText
-					className={'font-medium text-[40px] md:text-[55px]'}
-				>
-					{name}
-				</HaasGroteskText>
-				<ArrowIcon
-					width={50}
-					height={25}
-					className={cn(
-						'fill-black', // default
-						isActive && 'fill-[#1E458A]' // active color
-					)}
-					ref={arrowRef}
-				/>
-			</div>
-			<p
+		<>
+			<div
+				onClick={onToggle}
 				className={cn(
-					'font-inter mt-5 font-medium text-[16px] md:text-[22px] text-maingrey transition-all duration-300 ease-in-out overflow-hidden',
+					'py-5 transition',
 					isActive
-						? 'line-clamp-none max-h-[1000px]'
-						: 'line-clamp-2 max-h-[60px]'
+						? 'border-t-[3px] border-black'
+						: 'border-t-[2px] border-maingrey'
 				)}
 			>
-				{smallDescription}
-			</p>
-
+				<div className={'flex items-center justify-between'}>
+					<HaasGroteskText
+						className={'font-medium text-[40px] md:text-[55px]'}
+					>
+						{name}
+					</HaasGroteskText>
+					<ArrowIcon
+						width={50}
+						height={25}
+						className={cn(
+							'fill-black', // default
+							isActive && 'fill-[#1E458A]' // active color
+						)}
+						ref={arrowRef}
+					/>
+				</div>
+				<p
+					className={cn(
+						'font-inter mt-5 font-medium text-[16px] md:text-[22px] text-maingrey transition-all duration-300 ease-in-out overflow-hidden',
+						isActive
+							? 'line-clamp-none max-h-[1000px]'
+							: 'line-clamp-2 max-h-[60px]'
+					)}
+				>
+					{smallDescription}
+				</p>
 
 				<div
 					ref={contentRef}
 					className='mt-5 font-inter text-[16px] md:text-[22px] text-maingrey prose prose-invert max-w-none'
-					dangerouslySetInnerHTML={{ __html: fullDescription + '<br/>' +  showOfDescription }}
+					dangerouslySetInnerHTML={{
+						__html: fullDescription + '<br/>' + showOfDescription
+					}}
 				/>
+			</div>
 
 			<div
 				className={
-					'relative w-full mt-5 aspect-[350/305] md:aspect-auto md:h-[400px] rounded-10 shadow-[0_0_20px_rgba(0,0,0,0.25)]'
+					'relative w-full aspect-[350/305] md:aspect-auto md:h-[400px] rounded-10 shadow-[0_0_20px_rgba(0,0,0,0.25)]'
 				}
 			>
-				<Image
-					className={'rounded-10'}
-					src={area.images[0]}
+				<ImageCarousel
+					className='h-full w-full'
+					images={area.images}
 					alt={area.location}
-					fill
-					objectFit={'cover'}
+					imageClassName='rounded-10'
+					previousClassName='left-5 top-1/2 -translate-y-1/2'
+					nextClassName='right-5 top-1/2 -translate-y-1/2'
+					// sizes='(min-width: 768px) 400px, 100vw'
 				/>
 			</div>
-		</div>
+		</>
 	)
 }
 

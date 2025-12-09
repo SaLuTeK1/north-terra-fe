@@ -13,6 +13,8 @@ import { MoreAboutUs } from '@/components/shared/MoreAboutUs/MoreAboutUs'
 import { useFeaturedProjectsQuery } from '@/hooks/api/useProjectsQueries'
 
 import videoImage from '@/assets/images/Hook.png'
+import { LetsTalkForm } from '@/components/screens/LetsTalksPage/LetsTalkForm'
+import StyledMap from '@/components/shared/StyledMap/StyledMap'
 
 const LazyOurEquip = dynamic(
 	() =>
@@ -76,6 +78,22 @@ const MainPage = () => {
 			<MoreAboutUs background={videoImage} />
 			<BlurCircle isRight />
 			<LazyOurValues />
+			<div
+				className={
+					'mx-4 lg:w-wrap max-w-max-wrap lg:mx-auto my-[50px] lg:my-[100px]'
+				}
+			>
+				<div
+					className={
+						'flex md:flex-row flex-col justify-between gap-10 '
+					}
+				>
+					<LetsTalkForm />
+					<div className='flex-1  aspect-square rounded-[10px] overflow-hidden'>
+						<StyledMap />
+					</div>
+				</div>
+			</div>
 			<FaQs />
 			<BlurCircle />
 		</main>
