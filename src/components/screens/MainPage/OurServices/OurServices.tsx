@@ -2,66 +2,66 @@
 
 import React from 'react'
 
-import HCarousel from '@/components/shared/EmblaCarousel/HCarousel/HCarousel'
-import { InfoCard } from '@/components/shared/InfoCard/InfoCard'
+import {
+	Accordion,
+	AccordionContent,
+	AccordionItem,
+	AccordionTrigger
+} from '@/components/ui/accordion'
 import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
-
-import { useGsapFadeInStagger } from '@/hooks/animations/useGsapFadeInStagger'
 
 import { ourServices } from '@/configs/db'
 
 const OurServices = ({ noTitle }: { noTitle?: boolean }) => {
-	const containerRef = useGsapFadeInStagger('.info-card', {
-		y: 100,
-		duration: 1,
-		stagger: 0.25,
-		start: `top ${noTitle ? '85%' : '45%'}`,
-		end: 'bottom 30%'
-	})
-
 	return (
 		<div
-			ref={containerRef}
-			className={
-				'mx-4 max-w-max-wrap flex flex-col items-center my-[50px] md:my-[100px] md:w-wrap md:mx-auto'
-			}
+			// ref={containerRef}
+			className={'mx-4 md:mx-8 flex flex-col  my-[50px] md:my-[100px] '}
 		>
 			{!noTitle && (
 				<HaasGroteskText
 					className={
-						'lg:text-[75px] text-[40px] text-center font-medium mb-6 md:mb-[50px]'
+						'lg:text-[55px] text-[40px] uppercase mb-6 md:mb-[50px] pl-[200px]'
 					}
 				>
 					Our Services
 				</HaasGroteskText>
 			)}
 			<section className=' w-full'>
-				{/* Mobile слайдер */}
-				<div className='md:hidden py-3.5 flex gap-5'>
-					<HCarousel
-						slides={ourServices}
-						options={{
-							align: 'center'
-						}}
-						renderSlide={service => (
-							<InfoCard
-								className='aspect-[224/307] h-[310px] shadow-main-tf'
-								cardInfo={service}
-							/>
-						)}
-					/>
-				</div>
-
 				{/* Desktop grid */}
-				<div className='hidden md:grid md:grid-cols-3 gap-5'>
+				<Accordion type='multiple' className='w-full'>
 					{ourServices.map(service => (
-						<InfoCard
+						<AccordionItem
 							key={service.id}
-							className='w-full aspect-[380/489] info-card opacity-0 invisible'
-							cardInfo={service}
-						/>
+							value={String(service.id)}
+						>
+							<AccordionTrigger className='flex flex-row items-center '>
+								<div className='flex flex-row items-center '>
+									<HaasGroteskText
+										style={{ fontWeight: 400 }}
+										className='gradient-text font-inter  w-[200px] text-[16px] lg:text-[40px]'
+									>
+										0{service.id}
+									</HaasGroteskText>
+									<HaasGroteskText
+										style={{ fontWeight: 400 }}
+										className='font-medium text-[16px] lg:text-[40px]'
+									>
+										{service.title}
+									</HaasGroteskText>
+								</div>
+							</AccordionTrigger>
+							<AccordionContent className='pl-[200px]'>
+								<HaasGroteskText
+									style={{ fontWeight: 400 }}
+									className='flex w-[65%] text-[16px] text-maingrey lg:text-[22px]'
+								>
+									{service.description}
+								</HaasGroteskText>
+							</AccordionContent>
+						</AccordionItem>
 					))}
-				</div>
+				</Accordion>
 			</section>
 		</div>
 	)

@@ -3,7 +3,6 @@
 import React, { Fragment } from 'react'
 
 import { ProjectCard } from '@/components/screens/ProjectsPage/ProjectCard/ProjectCard'
-import { BlurCircle } from '@/components/shared/BlurCircle'
 
 import { useSingleToggle } from '@/hooks/useToggleCard'
 
@@ -16,7 +15,7 @@ interface IProps {
 const ProjectsList = ({ projects }: IProps) => {
 	const { toggle, isActive } = useSingleToggle<string>('1')
 	return (
-		<div className={'mt-10'}>
+		<div className={'mt-10 grid gap-5 md:grid-cols-2'}>
 			{projects.map((project, index) => (
 				<Fragment key={project.id}>
 					<ProjectCard
@@ -24,7 +23,6 @@ const ProjectsList = ({ projects }: IProps) => {
 						isActive={isActive(project.id)}
 						onToggle={() => toggle(project.id)}
 					/>
-					<BlurCircle isRight={index % 2 === 0} />
 				</Fragment>
 			))}
 		</div>

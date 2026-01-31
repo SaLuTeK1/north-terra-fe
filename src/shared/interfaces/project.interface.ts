@@ -14,4 +14,5 @@ export interface IProject {
 	showOfDescription: string
 	area: ILocation
 	fullDescription: string
+	type?: string
 }

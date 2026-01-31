@@ -89,61 +89,61 @@ export const ourValues = [
 export const cardData = [
 	{
 		id: '1',
-		title: '100+',
-		description:
-			'Excavation and Grading Projects Successfully Completed Across the GTA',
-		bg: 'videos/ShowUp/1001+Client.webm'
+		title: '1000+',
+		description:'Completed Projects',
 	},
 	{
 		id: '2',
-		title: '1996',
-		description: 'Founded — over two decades of earthworks experience',
-		bg: 'videos/ShowUp/1996.webm'
+		title: '35',
+		description: 'Years Of Experience',
 	},
 	{
 		id: '3',
-		title: '70+',
-		description: 'Heavy-Duty Machines in Our Fleet to Meet Any Site Demand',
-		bg: 'videos/ShowUp/70+Machines.webm'
+		title: '75+',
+		description: 'Heavy Equipment',
 	},
 	{
 		id: '4',
-		title: '2+',
-		description: 'Union members: LiUNA 506 & Operating Engineers 793',
-		bg: 'videos/ShowUp/2+Unions.webm'
-	},
-	{
-		id: '5',
-		title: '50+',
-		description: 'Skilled Professionals Committed to Safety and Precision',
-		bg: 'videos/ShowUp/51+Workers.webm'
+		title: '52',
+		description: 'Field Experts',
 	}
 ]
 
 export const ourServices = [
 	{
 		id: '1',
-		title: 'Project Planning',
+		title: 'Pre-Construction Planning',
 		image: '/images/OurServices/ProjectPlaning.png',
 		description:
-			'Site analysis, planning and coordination prepare the site in advance',
-		bg: 'videos/OurServices/Step-1.webm'
+			'Every successful project begins with thorough site analysis, early-stage planning, and disciplined coordination. We review site conditions, drawings, and sequencing requirements to ensure earthworks are executed efficiently, safely, and in alignment with the overall construction schedule'
 	},
 	{
 		id: '2',
-		title: 'Earthworks Execution',
-		image: '/images/OurServices/Execution.png',
+		title: 'Bulk Excavation & Cut',
+		image: '/images/OurServices/ProjectPlaning.png',
 		description:
-			'Excavation, backfilling, and grading executed with precision and safety',
-		bg: 'videos/OurServices/Step-2.webm'
+			'We perform high-volume excavation, cut and fill balancing, and mass material movement to establish design elevations across the site. Our approach focuses on controlled sequencing, production efficiency, and maintaining stable working conditions throughout all phases of excavation.'
 	},
 	{
 		id: '3',
-		title: 'Final Site Shaping',
+		title: 'Foundation & Detailed Excavation',
+		image: '/images/OurServices/Execution.png',
+		description:
+			'Precise excavation is critical to long-term structural performance. We deliver detailed footing excavation, raft slab preparation, and excavation around live utilities, maintaining strict tolerances and continuous coordination with engineering and construction teams.'
+	},
+	{
+		id: '4',
+		title: 'Backfilling & Site Preparation',
 		image: '/images/OurServices/Shaping.png',
 		description:
-			'Final grading and drainage control prepare the site for follow-up work',
-		bg: 'videos/OurServices/Step-3.webm'
+			'Following structural works, we complete engineered backfilling and site preparation to restore design elevations and working surfaces. This stage focuses on proper compaction, surface stability, and preparing the site for slab-on-grade construction and subsequent trades.'
+	},
+	{
+		id: '5',
+		title: 'Final Grading & Drainage Control',
+		image: '/images/OurServices/Shaping.png',
+		description:
+			'Final grading brings the site to its finished form through accurate surface shaping and elevation control. This stage focuses on fine grading, drainage control, and managing surface water to support long-term site performance and prepare the area for paving, landscaping, or vertical construction.'
 	}
 ]
 

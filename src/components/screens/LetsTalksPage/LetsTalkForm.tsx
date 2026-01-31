@@ -6,8 +6,8 @@ import React, { FC, useState } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 
 import { Button } from '@/components/ui/button'
+import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
 import { Input } from '@/components/ui/input'
-import { TextArea } from '@/components/ui/text-area'
 
 import { contactsService } from '@/services/contacts.service'
 
@@ -55,12 +55,30 @@ const LetsTalkForm: FC = () => {
 	}
 
 	return (
-		<div className={'flex-1 md:flex-1 md:aspect-square'}>
+		<div className={'flex bg-white rounded-[9px] overflow-hidden '}>
+			<section className='flex  flex-col bg-light-main-blue p-8 w-max'>
+				<div className='flex flex-col gap-2'>
+					<HaasGroteskText
+						className='text-[44px]'
+						style={{ fontWeight: 500 }}
+					>
+						Contact Information
+					</HaasGroteskText>
+					<HaasGroteskText className='text-[22px] text-text-light-grey'>
+						We’re happy to answer your questions and help you get
+						started!
+					</HaasGroteskText>
+				</div>
+			</section>
 			<form
 				onSubmit={handleSubmit(submit)}
-				className={'flex flex-col h-full'}
+				className={'flex flex-col w-[57.63%] py-[64px] px-10'}
 			>
-				<div className={'flex flex-col gap-5 pb-5 grow overflow-auto'}>
+				<div
+					className={
+						'grid grid-cols-2 gap-x-[100px] gap-y-[50px] pb-5 overflow-auto'
+					}
+				>
 					{/* Success Message */}
 					{isSuccess && (
 						<div className='bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded'>
@@ -75,28 +93,13 @@ const LetsTalkForm: FC = () => {
 						</div>
 					)}
 
-					<div className={'flex flex-col gap-4'}>
-						<span className={'lg:flex font-inter text-[20px]'}>
-							Full name
-						</span>
+					<Input
+						label={'Full Name'}
+						className={'w-full'}
+						placeholder={'John Doe'}
+						{...register('fullName')}
+					/>
 
-						<div
-							className={
-								'flex lg:flex-row flex-col lg:items-end w-full lg:justify-between gap-4'
-							}
-						>
-							<Input
-								className={'w-full'}
-								placeholder={'First Name'}
-								{...register('firstName')}
-							/>
-							<Input
-								className={'w-full'}
-								placeholder={'Last Name'}
-								{...register('lastName')}
-							/>
-						</div>
-					</div>
 					<Input
 						label={'Email'}
 						placeholder={'info@northterra.ca'}
@@ -107,10 +110,10 @@ const LetsTalkForm: FC = () => {
 						placeholder={'info@northterra.ca'}
 						{...register('phoneNumber')}
 					/>
-					<TextArea
-						label={'Message'}
-						placeholder={'Leave your message here...'}
-						{...register('message')}
+					<Input
+						label={'Address'}
+						placeholder={'431-A Browes Rd, Concord'}
+						{...register('address')}
 					/>
 				</div>
 				<Button

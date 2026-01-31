@@ -142,7 +142,7 @@ export default function RootLayout({
 			)}
 				<ReactQueryProvider>
 					<Header />
-					<div style={{ paddingTop: '100px' }}>{children}</div>
+					<div>{children}</div>
 					<Footer />
 				</ReactQueryProvider>
 			</body>
