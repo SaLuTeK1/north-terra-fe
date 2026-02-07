@@ -244,35 +244,55 @@ export const footerSections = [
 	}
 ]
 
-export const faqsSection = [
+export const projects = [
 	{
-		id: 1,
-		name: 'Why choose North Terra for your project?',
-		description:
-			'Choosing North Terra means partnering with a team that combines decades of experience, advanced technology, and a commitment to precision. From early planning to final execution, we focus on safety, efficiency, and proactive problem-solving. Our clients value not only the results we deliver but also the trust, clarity, and long-term relationships we build along the way.'
+		id: '1234',
+		name:'Prologis Halton Hills',
+		showOfDescription: 'High-volume earthworks completed for a 1.3M sq ft industrial footprint, including deep footing excavation and stormwater systems',
+		area: {
+			location: 'Prologis Halton Hills',
+			images: ['/images/ProjectsImages/Prologic.jpg'],
+
+		}
 	},
 	{
-		id: 2,
-		name: 'What technology do you use in your projects?',
-		description:
-			'We rely on GPS-driven machine control, advanced takeoff software, and in-house surveying. These tools allow us to deliver accurate results, reduce rework, and maximize efficiency across every stage of the project.'
+		id: '123',
+		name:'Amazon Fulfilment Centre',
+		showOfDescription: 'High-volume earthworks completed for a 650,000 sq ft logistics footprint, including cut and fill, footing excavation, and stormwater works.',
+		area: {
+			location: 'Caledon, Ontario',
+			images: ['/images/ProjectsImages/Amazon.jpg'],
+
+		}
 	},
 	{
-		id: 3,
-		name: 'How do you help optimize a project’s budget?',
-		description:
-			'We get involved at the early planning stages to identify the most efficient solutions and minimize unnecessary costs. Leveraging our experience and modern technology, we offer options that maintain quality while keeping expenses optimal.'
+		id: '3',
+		name:'QuadReal Steelcase',
+		showOfDescription: 'High-volume earthworks completed for a 1.3M sq ft footprint, including cut and fill, footing excavation, pad preparation, and CMC pile excavation.',
+		area: {
+			location: 'Markham, Ontario',
+			images: ['/images/ProjectsImages/Qual.jpg'],
+
+		}
 	},
 	{
-		id: 4,
-		name: 'How can I get a quote for my project?',
-		description:
-			'You can submit a request through our website form or contact us directly. The more complete the initial information, the faster we can prepare an accurate and detailed proposal.'
+		id: '4',
+		name:'Sonic Condos',
+		showOfDescription: 'High-volume excavation of 60,000 m³ completed for a residential footprint, including underground parking and foundation works.',
+		area: {
+			location: 'Markham, Ontario',
+			images: ['/images/ProjectsImages/Sonic.jpg'],
+
+		}
 	},
 	{
-		id: 5,
-		name: 'What scale of projects do you take on?',
-		description:
-			'We handle projects of any scale — from local developments to large industrial complexes. For us, the priority is not just the size of the project, but the opportunity to deliver it with maximum performance and attention to detail.'
+		id: '5',
+		name:'Connectt Condos',
+		showOfDescription: 'High-volume excavation of 70,000 m³ completed for a residential footprint, including underground parking and foundation works.',
+		area: {
+			location: 'Milton, Ontario',
+			images: ['/images/ProjectsImages/Connectt.jpg'],
+
+		}
 	}
 ]

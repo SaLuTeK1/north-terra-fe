@@ -8,18 +8,12 @@ import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
 import { cardData } from '@/configs/db'
 
 const OurCalculation = () => {
-	// const containerRef = useGsapFadeInStagger('.info-card', {
-	// 	y: 100,
-	// 	duration: 1,
-	// 	stagger: 0.25,
-	// 	start: 'top 45%',
-	// 	end: 'bottom 30%'
-	// })
 
 	return (
 		<div
+			id={'about'}
 			// ref={containerRef}
-			className=' mt-[100px] w-full md:w-wrap px-4 md:px-0 max-w-max-wrap md:mx-auto flex flex-col gap-[75px]'
+			className=' mt-[100px] container flex flex-col gap-[75px]'
 		>
 			<div className='grid grid-cols-2 gap-5'>
 				<div></div>

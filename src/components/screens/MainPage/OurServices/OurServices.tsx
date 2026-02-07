@@ -8,7 +8,6 @@ import {
 	AccordionItem,
 	AccordionTrigger
 } from '@/components/ui/accordion'
-import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
 
 import { ourServices } from '@/configs/db'
 
@@ -16,16 +15,18 @@ const OurServices = ({ noTitle }: { noTitle?: boolean }) => {
 	return (
 		<div
 			// ref={containerRef}
-			className={'mx-4 md:mx-8 flex flex-col  my-[50px] md:my-[100px] '}
+			className={
+				'mx-4 md:mx-auto flex flex-col  my-[50px] md:my-[100px] max-w-[1380px] '
+			}
 		>
 			{!noTitle && (
-				<HaasGroteskText
+				<span
 					className={
-						'lg:text-[55px] text-[40px] uppercase mb-6 md:mb-[50px] pl-[200px]'
+						'lg:text-[55px] font-grotesk text-[40px] uppercase mb-6 md:mb-[50px] pl-[232px]'
 					}
 				>
 					Our Services
-				</HaasGroteskText>
+				</span>
 			)}
 			<section className=' w-full'>
 				{/* Desktop grid */}
@@ -37,27 +38,18 @@ const OurServices = ({ noTitle }: { noTitle?: boolean }) => {
 						>
 							<AccordionTrigger className='flex flex-row items-center '>
 								<div className='flex flex-row items-center '>
-									<HaasGroteskText
-										style={{ fontWeight: 400 }}
-										className='gradient-text font-inter  w-[200px] text-[16px] lg:text-[40px]'
-									>
+									<span className='text-main-blue font-grotesk w-[200px] text-[16px] lg:text-[40px]'>
 										0{service.id}
-									</HaasGroteskText>
-									<HaasGroteskText
-										style={{ fontWeight: 400 }}
-										className='font-medium text-[16px] lg:text-[40px]'
-									>
+									</span>
+									<span className='font-grotesk text-[16px] lg:text-[40px]'>
 										{service.title}
-									</HaasGroteskText>
+									</span>
 								</div>
 							</AccordionTrigger>
-							<AccordionContent className='pl-[200px]'>
-								<HaasGroteskText
-									style={{ fontWeight: 400 }}
-									className='flex w-[65%] text-[16px] text-maingrey lg:text-[22px]'
-								>
+							<AccordionContent className=''>
+								<span className='flex font-grotesk w-[65%] text-[16px] text-maingrey lg:text-[22px]'>
 									{service.description}
-								</HaasGroteskText>
+								</span>
 							</AccordionContent>
 						</AccordionItem>
 					))}

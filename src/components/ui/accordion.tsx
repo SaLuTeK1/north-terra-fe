@@ -37,7 +37,7 @@ function AccordionTrigger({
 			<AccordionPrimitive.Trigger
 				data-slot='accordion-trigger'
 				className={cn(
-					'group focus-visible:border-ring focus-visible:ring-ring/50 flex flex-1 items-center justify-between gap-4 text-left text-sm font-medium outline-none disabled:pointer-events-none disabled:opacity-50',
+					'group cursor-pointer px-8 focus-visible:border-ring focus-visible:ring-ring/50 flex flex-1 items-center justify-between gap-4 text-left text-sm outline-none disabled:pointer-events-none disabled:opacity-50',
 					className
 				)}
 				{...props}
@@ -45,7 +45,7 @@ function AccordionTrigger({
 				{children}
 				<span
 					className={
-						'transition-transform duration-200 ease-out rotate-0 group-data-[state=open]:-rotate-45 will-change-transform text-black group-data-[state=open]:text-[#4582EE]'
+						'transition-transform duration-300 ease-out rotate-0 group-data-[state=open]:-rotate-45 will-change-transform text-black group-data-[state=open]:text-[#4582EE]'
 					}
 				>
 					{/* <ArrowIcon className='fill-[#1E458A] ' /> */}
@@ -75,10 +75,10 @@ function AccordionContent({
 	return (
 		<AccordionPrimitive.Content
 			data-slot='accordion-content'
-			className='data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down overflow-hidden text-sm'
+			className='data-[state=closed]:animate-accordion-up pl-[232px] data-[state=open]:animate-accordion-down overflow-hidden text-sm'
 			{...props}
 		>
-			<div className={cn('pt-0 pb-4', className)}>{children}</div>
+			<div className={cn('pt-5 pb-4', className)}>{children}</div>
 		</AccordionPrimitive.Content>
 	)
 }

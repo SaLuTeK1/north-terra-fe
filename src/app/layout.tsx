@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import localFont from 'next/font/local'
+import Script from 'next/script'
 import React from 'react'
 
 import { Footer } from '@/components/Footer/Footer'
@@ -6,7 +8,6 @@ import Header from '@/components/Header/Header'
 import { ReactQueryProvider } from '@/components/providers/ReactQueryProvider'
 
 import './globals.css'
-import Script from 'next/script'
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID
 
@@ -112,6 +113,24 @@ export const metadata: Metadata = {
 	robots: { index: true, follow: true, nocache: false }
 }
 
+const grotesk = localFont({
+	src: [
+		{
+			path: '../assets/fonts/Haas_Grotes_55.otf',
+			weight: '400', // normal
+			style: 'normal'
+		},
+		{
+			path: '../assets/fonts/fonnts.com-Neue_Haas_Grotesk_Display_Pro_65_Medium.otf',
+			weight: '500', // bold
+			style: 'medium'
+		}
+	],
+	variable: '--font-haas-grotesk',
+	weight: '400',
+	display: 'swap'
+})
+
 export default function RootLayout({
 	children
 }: {
@@ -119,27 +138,26 @@ export default function RootLayout({
 }) {
 	return (
 		<html lang='en'>
-			<body className='antialiased'>
-
-			{GA_ID && (
-				<>
-					<Script
-						id="ga-loader"
-						strategy="afterInteractive"
-						src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-					/>
-					<Script
-						id="ga-config"
-						strategy="afterInteractive"
-					>{`
+			<body
+				id='app-scroll'
+				className={` ${grotesk.variable} antialiased`}
+			>
+				{GA_ID && (
+					<>
+						<Script
+							id='ga-loader'
+							strategy='afterInteractive'
+							src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+						/>
+						<Script id='ga-config' strategy='afterInteractive'>{`
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               window.gtag = gtag;
               gtag('js', new Date());
               gtag('config', '${GA_ID}', { send_page_view: false });
             `}</Script>
-				</>
-			)}
+					</>
+				)}
 				<ReactQueryProvider>
 					<Header />
 					<div>{children}</div>

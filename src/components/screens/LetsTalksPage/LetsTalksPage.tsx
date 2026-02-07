@@ -14,7 +14,7 @@ const LetsTalksPage = () => {
 					fill
 					alt='Lets Talk'
 				/>
-				<div className='max-w-max-wrap  py-[50px] lg:py-[100px] mx-4 lg:mx-auto'>
+				<div className='container  py-[50px] lg:py-[100px]'>
 					<LetsTalkForm />
 				</div>
 			</div>
