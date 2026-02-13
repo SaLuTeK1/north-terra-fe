@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
 import Script from 'next/script'
+import 'quill/dist/quill.snow.css'
 import React from 'react'
 
 import { Footer } from '@/components/Footer/Footer'

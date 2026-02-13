@@ -78,7 +78,7 @@ const CareersPage = () => {
 				objectPosition={'center 75%'}
 				text={'Our Roles'}
 			/>
-			<div className='px-4 md:w-wrap w-full md:max-w-max-wrap md:mx-auto my-[50px] md:my-[100px] flex flex-col gap-8'>
+			<div className='px-4 container my-[50px] md:my-[100px] flex flex-col gap-8'>
 				{isError && (
 					<div className='rounded-10 border border-red-200 bg-red-50 px-4 py-3 text-red-600'>
 						{error instanceof Error

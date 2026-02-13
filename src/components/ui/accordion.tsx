@@ -1,9 +1,15 @@
-'use client'
+'use client';
 
-import * as AccordionPrimitive from '@radix-ui/react-accordion'
-import * as React from 'react'
+import * as AccordionPrimitive from '@radix-ui/react-accordion';
+import * as React from 'react';
 
-import { cn } from '@/lib/utils'
+
+
+import { cn } from '@/lib/utils';
+
+
+
+
 
 function Accordion({
 	...props
@@ -11,15 +17,17 @@ function Accordion({
 	return <AccordionPrimitive.Root data-slot='accordion' {...props} />
 }
 
-function AccordionItem({
-	className,
-	...props
-}: React.ComponentProps<typeof AccordionPrimitive.Item>) {
+interface Item extends React.ComponentProps<typeof AccordionPrimitive.Item>{
+	isBg?: boolean
+}
+
+function AccordionItem({ className, isBg = true, ...props }: Item) {
 	return (
 		<AccordionPrimitive.Item
 			data-slot='accordion-item'
 			className={cn(
-				'border-b-[3px] border-black transition-all duration-300 py-7 data-[state=open]:bg-[rgba(118,158,236,0.25)]',
+				'border-b-[3px] border-black transition-all duration-300 py-7 ',
+				isBg && 'data-[state=open]:bg-[rgba(118,158,236,0.25)]',
 				className
 			)}
 			{...props}
@@ -37,7 +45,7 @@ function AccordionTrigger({
 			<AccordionPrimitive.Trigger
 				data-slot='accordion-trigger'
 				className={cn(
-					'group cursor-pointer px-8 focus-visible:border-ring focus-visible:ring-ring/50 flex flex-1 items-center justify-between gap-4 text-left text-sm outline-none disabled:pointer-events-none disabled:opacity-50',
+					'group cursor-pointer md:px-8 focus-visible:border-ring focus-visible:ring-ring/50 flex flex-1 items-center justify-between gap-4 text-left text-sm outline-none disabled:pointer-events-none disabled:opacity-50',
 					className
 				)}
 				{...props}
@@ -50,6 +58,7 @@ function AccordionTrigger({
 				>
 					{/* <ArrowIcon className='fill-[#1E458A] ' /> */}
 					<svg
+						className={'md:w-[46px] md:h-[23px] w-[30px] h-[20px]  '}
 						width='46'
 						height='23'
 						viewBox='0 0 46 23'
@@ -75,10 +84,10 @@ function AccordionContent({
 	return (
 		<AccordionPrimitive.Content
 			data-slot='accordion-content'
-			className='data-[state=closed]:animate-accordion-up pl-[232px] data-[state=open]:animate-accordion-down overflow-hidden text-sm'
+			className='data-[state=closed]:animate-accordion-up  data-[state=open]:animate-accordion-down overflow-hidden text-sm'
 			{...props}
 		>
-			<div className={cn('pt-5 pb-4', className)}>{children}</div>
+			<div className={cn('pt-5 pb-4 pl-[232px]', className)}>{children}</div>
 		</AccordionPrimitive.Content>
 	)
 }

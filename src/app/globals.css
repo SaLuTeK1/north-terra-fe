@@ -191,7 +191,7 @@ html{
 }
 
 body {
-	background-color: var(--main-bg);
+	background-color: #ffffff;
 }
 
 @layer base {
