@@ -162,13 +162,13 @@ const Header = () => {
 			el.style.overflowY = ''
 			el.style.scrollbarGutter = ''
 
-			el.removeEventListener('wheel', preventWheel as any)
-			el.removeEventListener('touchmove', preventTouch as any)
+			el.removeEventListener('wheel', preventWheel )
+			el.removeEventListener('touchmove', preventTouch )
 		}
 
 		return () => {
-			el.removeEventListener('wheel', preventWheel as any)
-			el.removeEventListener('touchmove', preventTouch as any)
+			el.removeEventListener('wheel', preventWheel )
+			el.removeEventListener('touchmove', preventTouch )
 		}
 	}, [isOpen])
 

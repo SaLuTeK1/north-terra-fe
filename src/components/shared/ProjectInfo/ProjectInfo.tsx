@@ -10,7 +10,7 @@ interface IProps extends PropsWithChildren {
 }
 
 const ProjectInfo: FC<IProps> = ({ item, children }) => {
-	const { name, showOfDescription } = item
+	const { name } = item
 	return (
 		<div className={cn('flex flex-col gap-5 px-3')}>
 			<HaasGroteskText
@@ -20,10 +20,6 @@ const ProjectInfo: FC<IProps> = ({ item, children }) => {
 			>
 				{name}
 			</HaasGroteskText>
-			<div
-				className='mt-5 font-inter text-[22px] text-maingrey prose prose-invert max-w-none [&_ul]:list-disc [&_ul]:pl-5'
-				dangerouslySetInnerHTML={{ __html: showOfDescription }}
-			/>
 			<span>{children}</span>
 		</div>
 	)

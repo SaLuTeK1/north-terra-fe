@@ -1,15 +1,13 @@
 'use client'
 
+import Link from 'next/link'
 import { FC } from 'react'
 
 import { useIsMobile } from '@/hooks/useIsMobile'
 
-import { EmailIcon } from '@/assets/icons/EmailIcon'
-import { GeoIcon } from '@/assets/icons/GeoIcon'
 import { InstagramIcon } from '@/assets/icons/InstagramIcon'
 import { LinkedInIcon } from '@/assets/icons/LinkedInIcon'
 import { PhoneIcon } from '@/assets/icons/PhoneIcon'
-import Link from 'next/link'
 
 const FooterSocials: FC = () => {
 	const isPhone = useIsMobile()
@@ -38,17 +36,22 @@ const FooterSocials: FC = () => {
 				'flex flex-col lg:flex-row mt-3.5 lg:items-center lg:justify-between'
 			}
 		>
-			<span className={'font-grotesk text-[12px] order-1 lg:-order-1'}>© 2026 All rights Reserved</span>
+			<span className={'font-grotesk text-[12px] order-1 lg:-order-1'}>
+				© 2026 All rights Reserved
+			</span>
 			<div className={'flex items-center gap-6'}>
-				{socials.map((social, i)=>
+				{socials.map((social, i) => (
 					<Link
 						key={`${i}-footer-social`}
 						target={'_blank'}
-						className={'bg-white rounded-full p-1.5 text-light-main-blue'}
-						href={social.href}>
+						className={
+							'bg-white rounded-full p-1.5 text-light-main-blue'
+						}
+						href={social.href}
+					>
 						{social.icon}
 					</Link>
-				)}
+				))}
 			</div>
 		</section>
 	)

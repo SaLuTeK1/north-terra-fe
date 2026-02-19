@@ -6,8 +6,6 @@ import { IProject } from '@/shared/interfaces/project.interface'
 
 const ProjectCard = ({
 	data,
-	isActive,
-	onToggle
 }: {
 	data: IProject
 	isActive: boolean

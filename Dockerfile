@@ -1,19 +1,25 @@
-# 1. Use official Node image
-FROM node:18-alpine
+FROM node:20-alpine
 
-# 2. Set working directory
 WORKDIR /app
 
-# 3. Install dependencies
+# щоб краще кешувалось
 COPY package*.json ./
-RUN npm install
 
-# 4. Copy source code
+# Встановлюємо ВСІ залежності (включаючи dev), бо вони потрібні для build
+RUN npm ci || npm install
+
+# копіюємо код
 COPY . .
 
-# 5. Build app
+# 🔹 Приймаємо build-args з docker build
+ARG NEXT_PUBLIC_GA_ID
+
+# 🔹 Прописуємо їх в ENV, щоб Next бачив їх під час build
+ENV NEXT_PUBLIC_GA_ID=${NEXT_PUBLIC_GA_ID}
+
+# білд
 RUN npm run build
 
-# 6. Expose port & start
 EXPOSE 3000
+
 CMD ["npm", "start"]
