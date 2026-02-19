@@ -5,9 +5,6 @@ import React from 'react'
 import { VacancyCard } from '@/components/screens/CareersPage/VacancyCard'
 import { Accordion, AccordionItem } from '@/components/ui/accordion'
 
-
-import { useSingleToggle } from '@/hooks/useToggleCard'
-
 import { IVacancy } from '@/shared/interfaces/vacancies.interface'
 
 interface VacanciesProps {
@@ -17,7 +14,6 @@ interface VacanciesProps {
 }
 
 const Vacancies = ({ vacancies, isLoading, isUpdating }: VacanciesProps) => {
-	const { toggle, isActive } = useSingleToggle<string>('1')
 
 	if (isLoading) {
 		return (
