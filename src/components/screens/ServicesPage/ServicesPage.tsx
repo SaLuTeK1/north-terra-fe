@@ -1,16 +1,23 @@
-'use client'
+'use client';
 
-import OurServices from '@/components/screens/MainPage/OurServices/OurServices'
-import ProjectHighlight from '@/components/screens/MainPage/ProjectHighlight/ProjectHighlight'
-import { DigDipper } from '@/components/screens/ServicesPage/DigDipper'
-import { BlurCircle } from '@/components/shared/BlurCircle'
-import { FaQs } from '@/components/shared/FAQs/FAQs'
-import { HeaderImage } from '@/components/shared/HeaderImage/HeaderImage'
-import { MoreAboutUs } from '@/components/shared/MoreAboutUs/MoreAboutUs'
+import OurServices from '@/components/screens/MainPage/OurServices/OurServices';
+import { DigDipper } from '@/components/screens/ServicesPage/DigDipper';
+import { BlurCircle } from '@/components/shared/BlurCircle';
+import { FaQs } from '@/components/shared/FAQs/FAQs';
+import { HeaderImage } from '@/components/shared/HeaderImage/HeaderImage';
+import { MoreAboutUs } from '@/components/shared/MoreAboutUs/MoreAboutUs';
 
-import { useFeaturedProjectsQuery } from '@/hooks/api/useProjectsQueries'
 
-import videoImage from '@/assets/images/Video.png'
+
+import { useFeaturedProjectsQuery } from '@/hooks/api/useProjectsQueries';
+
+
+
+import videoImage from '@/assets/images/Video.png';
+
+
+
+
 
 const ServicesPage = () => {
 	const {
@@ -31,9 +38,7 @@ const ServicesPage = () => {
 			<BlurCircle isRight />
 			<DigDipper />
 			<MoreAboutUs background={videoImage} />
-			{!isError && featuredProjects && featuredProjects.length > 0 && (
-				<ProjectHighlight projects={featuredProjects} />
-			)}
+
 			{isPending && !featuredProjects && (
 				<div className='mx-4 mt-12 md:mx-auto md:max-w-max-wrap'>
 					<div className='h-[400px] animate-pulse rounded-lg bg-gray-100' />

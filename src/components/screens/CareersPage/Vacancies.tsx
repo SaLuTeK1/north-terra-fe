@@ -3,6 +3,8 @@
 import React from 'react'
 
 import { VacancyCard } from '@/components/screens/CareersPage/VacancyCard'
+import { Accordion, AccordionItem } from '@/components/ui/accordion'
+
 
 import { useSingleToggle } from '@/hooks/useToggleCard'
 
@@ -51,7 +53,7 @@ const Vacancies = ({ vacancies, isLoading, isUpdating }: VacanciesProps) => {
 	}
 
 	return (
-		<div className={'flex flex-col gap-5'}>
+		<div className={'flex flex-col gap-5 '}>
 			{isUpdating && (
 				<div className='mx-auto flex items-center gap-2 text-sm text-main-blue md:text-base'>
 					<svg
@@ -77,15 +79,17 @@ const Vacancies = ({ vacancies, isLoading, isUpdating }: VacanciesProps) => {
 					Updating roles…
 				</div>
 			)}
-			{vacancies?.map(vacancy => (
-				<VacancyCard
-					className={''}
-					key={vacancy.id}
-					vacancy={vacancy}
-					isActive={isActive(vacancy.id)}
-					onToggle={() => toggle(vacancy.id)}
-				/>
-			))}
+			<Accordion type='multiple'>
+				{vacancies?.map(vacancy => (
+					<AccordionItem isBg={false} key={vacancy.id} value={String(vacancy.id)}>
+						<VacancyCard
+							className={''}
+							key={vacancy.id}
+							vacancy={vacancy}
+						/>
+					</AccordionItem>
+				))}
+			</Accordion>
 		</div>
 	)
 }

@@ -1,5 +1,5 @@
-const BASE_URL = 'https://api.northterra.ca'
-// const BASE_URL = 'http://localhost:3001'
+// const BASE_URL = 'https://api.northterra.ca'
+const BASE_URL = 'http://localhost:3001'
 
 const urls = {
 	vacancies: {
@@ -7,6 +7,7 @@ const urls = {
 	},
 	projects: {
 		base: '/projects',
+		byId: (id: string) => `/projects/${id}`,
 		featured: '/projects/is-featured'
 	},
 	candidates: {

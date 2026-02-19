@@ -1,101 +1,37 @@
 'use client'
 
-import dynamic from 'next/dynamic'
 import React from 'react'
 
+import { LetsTalkForm } from '@/components/screens/LetsTalksPage/LetsTalkForm'
 import Introduction from '@/components/screens/MainPage/Introduction/Introduction'
 import OurCalculation from '@/components/screens/MainPage/OurCalculation/OurCalculation'
 import OurServices from '@/components/screens/MainPage/OurServices/OurServices'
-import { BlurCircle } from '@/components/shared/BlurCircle'
 import { FaQs } from '@/components/shared/FAQs/FAQs'
-import { MoreAboutUs } from '@/components/shared/MoreAboutUs/MoreAboutUs'
 
-import { useFeaturedProjectsQuery } from '@/hooks/api/useProjectsQueries'
-
-import videoImage from '@/assets/images/Hook.png'
-import { LetsTalkForm } from '@/components/screens/LetsTalksPage/LetsTalkForm'
-import StyledMap from '@/components/shared/StyledMap/StyledMap'
-
-const LazyOurEquip = dynamic(
-	() =>
-		import('@/components/screens/AboutUs/OurEquip/OurEquip').then(mod => ({
-			default: mod.OurEquip
-		})),
-	{
-		loading: () => (
-			<div className='h-[400px] animate-pulse rounded-lg bg-gray-100' />
-		)
-	}
-)
-
-const LazyOurValues = dynamic(
-	() =>
-		import('@/components/screens/MainPage/OurValues/OurValues').then(
-			mod => ({ default: mod.OurValues })
-		),
-	{
-		loading: () => (
-			<div className='h-[600px] animate-pulse rounded-lg bg-gray-100' />
-		)
-	}
-)
-
-const LazyProjectHighlight = dynamic(
-	() =>
-		import(
-			'@/components/screens/MainPage/ProjectHighlight/ProjectHighlight'
-		),
-	{
-		loading: () => (
-			<div className='h-[500px] animate-pulse rounded-lg bg-gray-100' />
-		)
-	}
-)
+import { useProjectsQuery } from '@/hooks/api/useProjectsQueries'
+import { ProjectAccordion } from '@/components/screens/MainPage/ProjectHighlight/ProjectHighlight'
 
 const MainPage = () => {
-	const {
-		data: featuredProjects,
-		isPending,
-		isError
-	} = useFeaturedProjectsQuery()
+	const { data, isPending, isError, error } = useProjectsQuery({
+		page: 1,
+		limit: 20
+	})
 
 	return (
 		<main className={'h-full'}>
 			<Introduction />
 			<OurCalculation />
-			<BlurCircle isRight />
-			{!isError && featuredProjects && featuredProjects.length > 0 && (
-				<LazyProjectHighlight projects={featuredProjects} />
-			)}
-			{isPending && !featuredProjects && (
-				<div className='mx-4 mt-12 md:mx-auto md:max-w-max-wrap'>
-					<div className='h-[500px] animate-pulse rounded-lg bg-gray-100' />
-				</div>
-			)}
-			<BlurCircle />
+
 			<OurServices />
-			<LazyOurEquip />
-			<MoreAboutUs background={videoImage} />
-			<BlurCircle isRight />
-			<LazyOurValues />
-			<div
-				className={
-					'mx-4 lg:w-wrap max-w-max-wrap lg:mx-auto my-[50px] lg:my-[100px]'
-				}
-			>
-				<div
-					className={
-						'flex md:flex-row flex-col justify-between gap-10 '
-					}
-				>
-					<LetsTalkForm />
-					<div className='flex-1  aspect-square rounded-[10px] overflow-hidden'>
-						<StyledMap />
-					</div>
-				</div>
+			{/*{data&&*/}
+			{/*<div className={'container mb-20'}>*/}
+			{/* <ProjectAccordion />*/}
+			{/*</div>*/}
+			{/*}*/}
+			<div className={'container'}>
+				<LetsTalkForm />
 			</div>
 			<FaQs />
-			<BlurCircle />
 		</main>
 	)
 }

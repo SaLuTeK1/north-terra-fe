@@ -1,30 +1,117 @@
 'use client'
 
+import React, { FC, useMemo, useState } from 'react'
+import Link from 'next/link'
+import { useForm, Controller, SubmitHandler } from 'react-hook-form'
+import { z } from 'zod'
+import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation } from '@tanstack/react-query'
 import { AxiosError } from 'axios'
-import React, { FC, useState } from 'react'
-import { SubmitHandler, useForm } from 'react-hook-form'
 
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { TextArea } from '@/components/ui/text-area'
 
 import { contactsService } from '@/services/contacts.service'
+import { ITalk } from '@/shared/interfaces/lets-talk.interface'
 
 import { EmailIcon } from '@/assets/icons/EmailIcon'
+import { InstagramIcon } from '@/assets/icons/InstagramIcon'
+import { PhoneIcon } from '@/assets/icons/PhoneIcon'
+import { useIsMobile } from '@/hooks/useIsMobile'
 
-import { ITalk } from '@/shared/interfaces/lets-talk.interface'
+// ✅ helper: optional string, but if not empty -> validate min length
+const optionalText = (min = 2, message = 'Too short') =>
+	z
+		.string()
+		.transform(v => v.trim())
+		.refine(v => v.length === 0 || v.length >= min, message)
+
+const LetsTalkSchema = z.object({
+	fullName: z.string().trim().min(1, 'Full Name is required'),
+	phoneNumber: z
+		.string()
+		.trim()
+		.min(1, 'Phone number is required')
+		// легка перевірка, без “супер строгих” масок
+		.refine(v => /[0-9]/.test(v), 'Invalid phone number'),
+	email: z.string().trim().min(1, 'Email is required').email('Invalid email'),
+	address: z.string().trim().min(1, 'Address is required'),
+	companyName: optionalText(2, 'Company is too short'),
+	message: optionalText(5, 'Message is too short')
+})
+
+type LetsTalkValues = z.infer<typeof LetsTalkSchema>
+
+const FIELDS: Array<{
+	name: keyof LetsTalkValues
+	label: string
+	placeholder: string
+	required?: boolean
+	className?: string
+}> = [
+	{
+		name: 'fullName',
+		label: 'Full Name',
+		placeholder: 'John Doe',
+		required: true
+	},
+	{
+		name: 'phoneNumber',
+		label: 'Phone number',
+		placeholder: '(905) 760-9895',
+		required: true
+	},
+	{
+		name: 'email',
+		label: 'Email',
+		placeholder: 'info@northterra.ca',
+		required: true
+	},
+	{
+		name: 'address',
+		label: 'Address',
+		placeholder: '431-A Browes Rd, Concord',
+		required: true
+	},
+	{
+		name: 'companyName',
+		label: 'Company:',
+		placeholder: 'North Terra Construction'
+	},
+	{
+		name: 'message',
+		label: 'Message:',
+		placeholder: 'Leave your message here'
+	}
+]
 
 const LetsTalkForm: FC = () => {
 	const [isSuccess, setIsSuccess] = useState(false)
+	const isMobile = useIsMobile()
 	const [error, setError] = useState<string | null>(null)
 
+	const defaultValues = useMemo<LetsTalkValues>(
+		() => ({
+			fullName: '',
+			phoneNumber: '',
+			email: '',
+			address: '',
+			companyName: '',
+			message: ''
+		}),
+		[]
+	)
+
 	const {
-		register,
+		control,
 		handleSubmit,
 		reset,
-		formState: { isSubmitting }
-	} = useForm<ITalk>()
+		formState: { errors, isSubmitting }
+	} = useForm<LetsTalkValues>({
+		resolver: zodResolver(LetsTalkSchema),
+		defaultValues,
+		mode: 'onSubmit'
+	})
 
 	const { mutateAsync, isPending } = useMutation({
 		mutationFn: async (payload: ITalk) => {
@@ -33,15 +120,14 @@ const LetsTalkForm: FC = () => {
 		onSuccess: () => {
 			setIsSuccess(true)
 			setError(null)
-			reset()
+			reset(defaultValues)
 
 			setTimeout(() => setIsSuccess(false), 3000)
 		},
 		onError: mutationError => {
 			const message =
 				mutationError instanceof AxiosError
-					? (mutationError.response?.data?.message ??
-						mutationError.message)
+					? (mutationError.response?.data?.message ?? mutationError.message)
 					: 'Failed to submit form'
 
 			setError(message)
@@ -49,79 +135,133 @@ const LetsTalkForm: FC = () => {
 		}
 	})
 
-	const submit: SubmitHandler<ITalk> = async data => {
+	const submit: SubmitHandler<LetsTalkValues> = async data => {
 		setError(null)
-		await mutateAsync(data)
+		// schema вже trim/transform робить
+		await mutateAsync(data as ITalk)
 	}
 
 	return (
-		<div className={'flex-1 md:flex-1 md:aspect-square'}>
-			<form
-				onSubmit={handleSubmit(submit)}
-				className={'flex flex-col h-full'}
-			>
-				<div className={'flex flex-col gap-5 pb-5 grow overflow-auto'}>
-					{/* Success Message */}
+		<div className='flex flex-col lg:flex-row bg-white rounded-[9px] p-[5px] lg:p-0 overflow-hidden border border-grey'>
+			<section className='flex flex-col bg-secondary-blue/25 rounded-[5px] lg:rounded-none py-[5px] px-8 lg:p-9 lg:w-max'>
+				<div className='flex flex-col gap-10'>
+					<div className='flex flex-col gap-1 lg:gap-2'>
+						<span
+							className='text-[32px] text-center lg:text-start lg:text-[44px] lg:font-medium font-grotesk leading-[37px] lg:leading-[52px]'
+						>
+							Contact Information
+						</span>
+						<span className='font-grotesk text-[12px] text-center lg:text-start lg:text-[22px] text-text-light-grey leading-[14px] lg:leading-[25px]'>
+							We’re happy to answer your questions and help you get started!
+						</span>
+					</div>
+
+					<div className='flex flex-col gap-2.5 lg:gap-6'>
+						<Link
+							className='flex flex-col lg:flex-row items-center gap-[5px] lg:gap-4'
+							target='_blank'
+							href='mailto:info@northterra.ca'
+						>
+							<span className='bg-white rounded-full p-[9px] lg:p-3 text-light-main-blue'>
+								<EmailIcon size={isMobile? 18 :30} />
+							</span>
+							<span className='font-grotesk text-[18px] leading-[21px] lg:leading-none lg:text-[22px]'>info@northterra.ca</span>
+						</Link>
+
+						<Link
+							className='flex flex-col lg:flex-row items-center gap-[5px] lg:gap-4'
+							target='_blank'
+							href='tel:+19057609895'
+						>
+							<span className='bg-white rounded-full p-3 lg:p-3 text-light-main-blue'>
+								<PhoneIcon size={isMobile? 14 :30} />
+							</span>
+							<span className='font-grotesk text-[18px] leading-[34px] lg:leading-none lg:text-[22px]'>Office: (905) 760-9895</span>
+						</Link>
+
+						<Link
+							className='flex flex-col lg:flex-row items-center gap-[5px] lg:gap-4'
+							target='_blank'
+							href='https://www.instagram.com/northterraconstruction/profilecard/?igsh=ZWVqbmp5dmd5YnMw'
+						>
+							<span className='bg-white rounded-full p-[9px] lg:p-3 text-light-main-blue'>
+								<InstagramIcon size={isMobile? 18 :30} />
+							</span>
+							<span className='font-grotesk text-[18px] leading-[34px] lg:leading-none lg:text-[22px]'>Instagram</span>
+						</Link>
+					</div>
+				</div>
+			</section>
+
+			<form onSubmit={handleSubmit(submit)} className='flex flex-col lg:w-[76.564%] pt-2.5 pb-5 lg:py-[54px] px-[15px] lg:px-6'>
+				<div className='grid grid-cols-1 lg:grid-cols-2 gap-x-[100px] gap-y-2.5 lg:gap-y-9 pb-2.5 lg:pb-9 overflow-auto'>
+					{/* Success */}
 					{isSuccess && (
-						<div className='bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded'>
+						<div className='col-span-2 bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded'>
 							Message sent successfully!
 						</div>
 					)}
 
-					{/* Error Message */}
+					{/* Error */}
 					{error && (
-						<div className='bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded'>
+						<div className='col-span-2 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded'>
 							{error}
 						</div>
 					)}
 
-					<div className={'flex flex-col gap-4'}>
-						<span className={'lg:flex font-inter text-[20px]'}>
-							Full name
-						</span>
-
-						<div
-							className={
-								'flex lg:flex-row flex-col lg:items-end w-full lg:justify-between gap-4'
-							}
-						>
-							<Input
-								className={'w-full'}
-								placeholder={'First Name'}
-								{...register('firstName')}
+					{FIELDS.slice(0, 4).map(f => (
+						<div key={String(f.name)} className='w-full'>
+							<Controller
+								control={control}
+								name={f.name}
+								render={({ field }) => (
+									<Input
+										{...field}
+										label={f.label}
+										isRequired={!!f.required}
+										className='w-full'
+										placeholder={f.placeholder}
+									/>
+								)}
 							/>
-							<Input
-								className={'w-full'}
-								placeholder={'Last Name'}
-								{...register('lastName')}
-							/>
+							{errors[f.name]?.message && (
+								<p className='text-red-400 text-sm'>{String(errors[f.name]?.message)}</p>
+							)}
 						</div>
-					</div>
-					<Input
-						label={'Email'}
-						placeholder={'info@northterra.ca'}
-						{...register('email')}
-					/>
-					<Input
-						label={'Phone number'}
-						placeholder={'info@northterra.ca'}
-						{...register('phoneNumber')}
-					/>
-					<TextArea
-						label={'Message'}
-						placeholder={'Leave your message here...'}
-						{...register('message')}
-					/>
+					))}
 				</div>
+
+				<div className='flex flex-col gap-2.5 lg:gap-9 pb-8'>
+					{FIELDS.slice(4).map(f => (
+						<div key={String(f.name)} className='w-full'>
+							<Controller
+								control={control}
+								name={f.name}
+								render={({ field }) => (
+									<Input
+										{...field}
+										label={f.label}
+										className='w-full'
+										placeholder={f.placeholder}
+									/>
+								)}
+							/>
+							{errors[f.name]?.message && (
+								<p className='text-red-400 text-sm'>{String(errors[f.name]?.message)}</p>
+							)}
+						</div>
+					))}
+				</div>
+
 				<Button
 					type='submit'
 					disabled={isSubmitting || isPending}
-					className='w-full flex items-center justify-center gap-2'
+					className='w-full flex items-center justify-center gap-2 capitalize text-[30px] leading-[34px]'
 				>
 					{isSubmitting || isPending ? (
 						<>
 							<svg
-								className='animate-spin h-5 w-5 text-white'
+								className='animate-spin h-5 w-5 text-black'
 								xmlns='http://www.w3.org/2000/svg'
 								fill='none'
 								viewBox='0 0 24 24'
@@ -143,9 +283,8 @@ const LetsTalkForm: FC = () => {
 							Loading...
 						</>
 					) : (
-						'Send a message'
+						'Send message'
 					)}
-					<EmailIcon size={24} />
 				</Button>
 			</form>
 		</div>

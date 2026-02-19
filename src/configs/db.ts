@@ -1,4 +1,8 @@
-import Location from '@/assets/images/project1.png'
+import Location from '@/assets/images/project1.png';
+
+
+
+
 
 //our equip
 export const ourEquip = [
@@ -89,61 +93,65 @@ export const ourValues = [
 export const cardData = [
 	{
 		id: '1',
-		title: '100+',
-		description:
-			'Excavation and Grading Projects Successfully Completed Across the GTA',
-		bg: 'videos/ShowUp/1001+Client.webm'
+		title: '1000+',
+		description: 'Completed Projects',
+		image: '/images/OurCalculation/1000+.png'
 	},
 	{
 		id: '2',
-		title: '1996',
-		description: 'Founded — over two decades of earthworks experience',
-		bg: 'videos/ShowUp/1996.webm'
+		title: '35',
+		description: 'Years Of Experience',
+		image: '/images/OurCalculation/35.png'
 	},
 	{
 		id: '3',
-		title: '70+',
-		description: 'Heavy-Duty Machines in Our Fleet to Meet Any Site Demand',
-		bg: 'videos/ShowUp/70+Machines.webm'
+		title: '75+',
+		description: 'Heavy Equipment',
+		image: '/images/OurCalculation/75.png'
 	},
 	{
 		id: '4',
-		title: '2+',
-		description: 'Union members: LiUNA 506 & Operating Engineers 793',
-		bg: 'videos/ShowUp/2+Unions.webm'
-	},
-	{
-		id: '5',
-		title: '50+',
-		description: 'Skilled Professionals Committed to Safety and Precision',
-		bg: 'videos/ShowUp/51+Workers.webm'
+		title: '52',
+		description: 'Field Experts',
+		image: '/images/OurCalculation/52.png'
 	}
 ]
 
 export const ourServices = [
 	{
 		id: '1',
-		title: 'Project Planning',
+		title: 'Pre-Construction Planning',
 		image: '/images/OurServices/ProjectPlaning.png',
 		description:
-			'Site analysis, planning and coordination prepare the site in advance',
-		bg: 'videos/OurServices/Step-1.webm'
+			'Every successful project begins with thorough site analysis, early-stage planning, and disciplined coordination. We review site conditions, drawings, and sequencing requirements to ensure earthworks are executed efficiently, safely, and in alignment with the overall construction schedule'
 	},
 	{
 		id: '2',
-		title: 'Earthworks Execution',
-		image: '/images/OurServices/Execution.png',
+		title: 'Bulk Excavation & Cut',
+		image: '/images/OurServices/ProjectPlaning.png',
 		description:
-			'Excavation, backfilling, and grading executed with precision and safety',
-		bg: 'videos/OurServices/Step-2.webm'
+			'We perform high-volume excavation, cut and fill balancing, and mass material movement to establish design elevations across the site. Our approach focuses on controlled sequencing, production efficiency, and maintaining stable working conditions throughout all phases of excavation.'
 	},
 	{
 		id: '3',
-		title: 'Final Site Shaping',
+		title: 'Foundation & Detailed Excavation',
+		image: '/images/OurServices/Execution.png',
+		description:
+			'Precise excavation is critical to long-term structural performance. We deliver detailed footing excavation, raft slab preparation, and excavation around live utilities, maintaining strict tolerances and continuous coordination with engineering and construction teams.'
+	},
+	{
+		id: '4',
+		title: 'Backfilling & Site Preparation',
 		image: '/images/OurServices/Shaping.png',
 		description:
-			'Final grading and drainage control prepare the site for follow-up work',
-		bg: 'videos/OurServices/Step-3.webm'
+			'Following structural works, we complete engineered backfilling and site preparation to restore design elevations and working surfaces. This stage focuses on proper compaction, surface stability, and preparing the site for slab-on-grade construction and subsequent trades.'
+	},
+	{
+		id: '5',
+		title: 'Final Grading & Drainage Control',
+		image: '/images/OurServices/Shaping.png',
+		description:
+			'Final grading brings the site to its finished form through accurate surface shaping and elevation control. This stage focuses on fine grading, drainage control, and managing surface water to support long-term site performance and prepare the area for paving, landscaping, or vertical construction.'
 	}
 ]
 
@@ -244,35 +252,55 @@ export const footerSections = [
 	}
 ]
 
-export const faqsSection = [
+export const projects = [
 	{
-		id: 1,
-		name: 'Why choose North Terra for your project?',
-		description:
-			'Choosing North Terra means partnering with a team that combines decades of experience, advanced technology, and a commitment to precision. From early planning to final execution, we focus on safety, efficiency, and proactive problem-solving. Our clients value not only the results we deliver but also the trust, clarity, and long-term relationships we build along the way.'
+		id: '1234',
+		name:'Prologis Halton Hills',
+		showOfDescription: 'High-volume earthworks completed for a 1.3M sq ft industrial footprint, including deep footing excavation and stormwater systems',
+		area: {
+			location: 'Prologis Halton Hills',
+			images: ['/images/ProjectsImages/Prologic.jpg'],
+
+		}
 	},
 	{
-		id: 2,
-		name: 'What technology do you use in your projects?',
-		description:
-			'We rely on GPS-driven machine control, advanced takeoff software, and in-house surveying. These tools allow us to deliver accurate results, reduce rework, and maximize efficiency across every stage of the project.'
+		id: '123',
+		name:'Amazon Fulfilment Centre',
+		showOfDescription: 'High-volume earthworks completed for a 650,000 sq ft logistics footprint, including cut and fill, footing excavation, and stormwater works.',
+		area: {
+			location: 'Caledon, Ontario',
+			images: ['/images/ProjectsImages/Amazon.jpg'],
+
+		}
 	},
 	{
-		id: 3,
-		name: 'How do you help optimize a project’s budget?',
-		description:
-			'We get involved at the early planning stages to identify the most efficient solutions and minimize unnecessary costs. Leveraging our experience and modern technology, we offer options that maintain quality while keeping expenses optimal.'
+		id: '3',
+		name:'QuadReal Steelcase',
+		showOfDescription: 'High-volume earthworks completed for a 1.3M sq ft footprint, including cut and fill, footing excavation, pad preparation, and CMC pile excavation.',
+		area: {
+			location: 'Markham, Ontario',
+			images: ['/images/ProjectsImages/Qual.jpg'],
+
+		}
 	},
 	{
-		id: 4,
-		name: 'How can I get a quote for my project?',
-		description:
-			'You can submit a request through our website form or contact us directly. The more complete the initial information, the faster we can prepare an accurate and detailed proposal.'
+		id: '4',
+		name:'Sonic Condos',
+		showOfDescription: 'High-volume excavation of 60,000 m³ completed for a residential footprint, including underground parking and foundation works.',
+		area: {
+			location: 'Markham, Ontario',
+			images: ['/images/ProjectsImages/Sonic.jpg'],
+
+		}
 	},
 	{
-		id: 5,
-		name: 'What scale of projects do you take on?',
-		description:
-			'We handle projects of any scale — from local developments to large industrial complexes. For us, the priority is not just the size of the project, but the opportunity to deliver it with maximum performance and attention to detail.'
+		id: '5',
+		name:'Connectt Condos',
+		showOfDescription: 'High-volume excavation of 70,000 m³ completed for a residential footprint, including underground parking and foundation works.',
+		area: {
+			location: 'Milton, Ontario',
+			images: ['/images/ProjectsImages/Connectt.jpg'],
+
+		}
 	}
 ]

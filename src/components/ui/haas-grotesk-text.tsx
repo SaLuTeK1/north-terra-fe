@@ -18,7 +18,7 @@ const grotesk = localFont({
 		{
 			path: '../../assets/fonts/fonnts.com-Neue_Haas_Grotesk_Display_Pro_65_Medium.otf',
 			weight: '500', // bold
-			style: 'normal'
+			style: 'medium'
 		}
 	]
 })

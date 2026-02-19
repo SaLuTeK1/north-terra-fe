@@ -1,17 +1,25 @@
-'use client'
+'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod'
-import { useMutation } from '@tanstack/react-query'
-import { AxiosError } from 'axios'
-import React, { FC, useState } from 'react'
-import { Controller, useForm } from 'react-hook-form'
-import { z } from 'zod'
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useMutation } from '@tanstack/react-query';
+import { AxiosError } from 'axios';
+import React, { FC, useState } from 'react';
+import { Controller, useForm } from 'react-hook-form';
+import { z } from 'zod';
 
-import { FormFileDropzone } from '@/components/shared/DragForm/DragForm'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
 
-import { vacanciesService } from '@/services/vacancies.service'
+
+import { FormFileDropzone } from '@/components/shared/DragForm/DragForm';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+
+
+
+import { vacanciesService } from '@/services/vacancies.service';
+
+
+
+
 
 interface IProps {
 	className?: string
@@ -84,12 +92,9 @@ const VacancyForm: FC<IProps> = ({ vacancyId }) => {
 
 	return (
 		<form
-			className='bg-main-blue flex flex-col gap-5 z-20 py-5 px-4 md:px-[30px]'
+			className='flex flex-col gap-5 z-20 py-5 px-4 md:px-15 rounded-10 border border-[#D8D8D8]'
 			onSubmit={handleSubmit(handleApply)}
 		>
-			<span className='font-inter font-semibold text-[16px] md:text-[22px] text-white uppercase mb-1'>
-				Apply / additional content
-			</span>
 
 			{isSuccess && (
 				<div className='rounded border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700'>
@@ -106,8 +111,7 @@ const VacancyForm: FC<IProps> = ({ vacancyId }) => {
 			<div className='flex flex-col md:flex-row items-end w-full justify-between gap-5'>
 				<div className='w-full'>
 					<Input
-						isWhite
-						label='Full name'
+						label='First name:'
 						placeholder='First Name'
 						{...register('firstName')}
 					/>
@@ -119,7 +123,7 @@ const VacancyForm: FC<IProps> = ({ vacancyId }) => {
 				</div>
 				<div className='w-full'>
 					<Input
-						isWhite
+						label='Last Name:'
 						placeholder='Last Name'
 						{...register('secondName')}
 					/>
@@ -134,8 +138,7 @@ const VacancyForm: FC<IProps> = ({ vacancyId }) => {
 			<div className='flex flex-col md:flex-row justify-between gap-5'>
 				<div className='w-full'>
 					<Input
-						isWhite
-						label='Email'
+						label='Email:'
 						placeholder='info@northterra.ca'
 						{...register('email')}
 					/>
@@ -147,8 +150,7 @@ const VacancyForm: FC<IProps> = ({ vacancyId }) => {
 				</div>
 				<div className='w-full'>
 					<Input
-						isWhite
-						label='Phone Number'
+						label='Phone Number:'
 						placeholder='(905) 760-9895'
 						{...register('phoneNumber')}
 					/>

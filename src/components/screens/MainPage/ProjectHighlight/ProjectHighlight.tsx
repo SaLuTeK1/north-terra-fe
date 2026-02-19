@@ -1,128 +1,272 @@
 'use client'
 
-import React, { useMemo, useState } from 'react'
+import gsap from 'gsap'
+import Image, { StaticImageData } from 'next/image'
+import * as React from 'react'
 
-import ProjectsCarousel from '@/components/screens/MainPage/ProjectHighlight/ProjectsCarousel'
-import { ActiveButton } from '@/components/shared/ActiveButton/ActiveButton'
-import { CaseCard } from '@/components/shared/CaseCard/CaseCard'
-import { ProjectInfo } from '@/components/shared/ProjectInfo/ProjectInfo'
-import { Button } from '@/components/ui/button'
-import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
-
-import { ArrowIcon } from '@/assets/icons/ArrowIcon'
-
+import { projects } from '@/configs/db'
 import { cn } from '@/lib/utils'
-import { IProject } from '@/shared/interfaces/project.interface'
-import { useRouter } from 'next/navigation'
 
-interface IProps {
-	projects: IProject[]
+export interface ILocation {
+	location: string
+	images: string[] | StaticImageData[]
+	url: string
 }
 
-const ProjectHighlight = ({ projects }: IProps) => {
-	const [activeId, setActiveId] = useState<{ id: string; index: number }>({
-		id: projects[0].id,
-		index: 1
-	})
+type Props = {
+	className?: string
+	defaultActiveId?: string
+}
 
-	const router = useRouter()
+const TAB_W = 100
+const OPEN_W = 780
 
-	const activeItem = useMemo(() => {
-		return projects.find(p => p.id === activeId.id)!
-	}, [activeId, projects])
+const ACTIVE_BG = 'rgba(118,158,236,0.2)'
+const INACTIVE_BG = 'rgba(0,0,0,0)'
 
-	const items = useMemo(() => {
-		return projects.map(p => ({
-			id: p.id,
-			name: p.area.location,
-			image: p.area.images[0]
-		}))
-	}, [projects])
+function getFirstImage(images: ILocation['images']) {
+	if (!Array.isArray(images) || !images[0]) return null
+	return images[0]
+}
+
+export const ProjectAccordion: React.FC<Props> = ({
+	className,
+	defaultActiveId
+}) => {
+	const firstId = projects?.[0]?.id
+	const [activeId, setActiveId] = React.useState<string>(
+		defaultActiveId ?? firstId
+	)
+
+	const panelsRef = React.useRef<Record<string, HTMLButtonElement | null>>({})
+	const contentRef = React.useRef<Record<string, HTMLDivElement | null>>({})
+	const imgWrapRef = React.useRef<Record<string, HTMLDivElement | null>>({})
+	const isAnimating = React.useRef(false)
+	const leftTabRef = React.useRef<Record<string, HTMLDivElement | null>>({})
+
+	React.useLayoutEffect(() => {
+		// виставляємо стартові ширини один раз
+		projects.forEach(p => {
+			const el = panelsRef.current[p.id]
+			if (!el) return
+			gsap.set(el, { width: p.id === activeId ? OPEN_W : TAB_W })
+		})
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [])
+
+	React.useLayoutEffect(() => {
+		projects.forEach(p => {
+			const tab = leftTabRef.current[p.id]
+			if (!tab) return
+			gsap.set(tab, {
+				backgroundColor:
+					p.id === activeId
+						? 'rgba(118,158,236,0.2)'
+						: 'rgba(0,0,0,0)'
+			})
+		})
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [])
+
+	const animateTo = (nextId: string) => {
+		if (isAnimating.current) return
+		if (nextId === activeId) return
+
+		const prevId = activeId
+		const prevPanel = panelsRef.current[prevId]
+		const nextPanel = panelsRef.current[nextId]
+
+		const prevContent = contentRef.current[prevId]
+		const nextContent = contentRef.current[nextId]
+
+		const prevImgWrap = imgWrapRef.current[prevId]
+		const nextImgWrap = imgWrapRef.current[nextId]
+
+		const prevLeft = leftTabRef.current[prevId]
+		const nextLeft = leftTabRef.current[nextId]
+
+		if (!prevPanel || !nextPanel) {
+			setActiveId(nextId)
+			return
+		}
+
+		isAnimating.current = true
+
+		// важливо: зробити nextContent видимим для анімації,
+		// але pointerEvents вмикати після
+		if (nextContent) {
+			gsap.set(nextContent, { opacity: 0, y: 12, pointerEvents: 'none' })
+		}
+
+		const tl = gsap.timeline({
+			defaults: { ease: 'power3.out' },
+			onComplete: () => {
+				setActiveId(nextId)
+				// фінально підстрахуємось
+				if (nextContent)
+					gsap.set(nextContent, { pointerEvents: 'auto' })
+				if (prevContent)
+					gsap.set(prevContent, { pointerEvents: 'none' })
+				isAnimating.current = false
+			}
+		})
+
+		// 1) сховати попередній контент (швидко)
+		if (prevContent) {
+			tl.to(prevContent, { opacity: 0, y: -8, duration: 0.18 }, 0)
+			tl.set(prevContent, { pointerEvents: 'none' }, 0)
+		}
+
+		// 2) width transition (головне шоу)
+		tl.to(prevPanel, { width: TAB_W, duration: 0.55 }, 0)
+		tl.to(nextPanel, { width: OPEN_W, duration: 0.55 }, 0)
+
+		// 3) картинка: легкий scale + reveal
+		if (nextImgWrap) {
+			tl.fromTo(
+				nextImgWrap,
+				{ scale: 1.04 },
+				{ scale: 1, duration: 0.6 },
+				0.15
+			)
+		}
+		if (prevImgWrap) {
+			tl.to(prevImgWrap, { scale: 1.02, duration: 0.3 }, 0)
+		}
+
+		// 4) показати новий контент трохи після старту ширини
+		if (nextContent) {
+			tl.to(nextContent, { opacity: 1, y: 0, duration: 0.32 }, 0.18)
+			tl.set(nextContent, { pointerEvents: 'auto' }, 0.35)
+		}
+
+		if (prevLeft)
+			tl.to(prevLeft, { backgroundColor: INACTIVE_BG, duration: 0.35 }, 0)
+		if (nextLeft)
+			tl.to(
+				nextLeft,
+				{ backgroundColor: ACTIVE_BG, duration: 0.45 },
+				0.05
+			)
+	}
 
 	return (
 		<div
-			className={
-				'  mt-[50px] lg:mt-[100px] flex flex-col gap-4 lg:gap-[50px] items-center'
-			}
+			className={cn(
+				'max-w-max-wrap w-wrap mx-auto px-4 md:px-0',
+				className
+			)}
 		>
-			<HaasGroteskText
-				className={'font-medium lg:text-[75px] text-[40px] text-center'}
-			>
-				Featured Projects
-			</HaasGroteskText>
-			<div className='hidden max-w-max-wrap w-wrap md:grid grid-cols-2 justify-between items-center mx-auto gap-6'>
-				<div
-					className={
-						'grid grid-cols-3 grid-rows-1 gap-2.5  md:hidden order-[-1]'
-					}
-				>
-					{projects.map((p, index) => (
-						<div
-							className={cn(
-								'grid place-content-center rounded-10  w-full py-3.5',
-								activeItem.id === p.id
-									? 'gradient-bg'
-									: 'bg-white border'
-							)}
-							key={p.id}
-						>
-							<span
-								onClick={() =>
-									setActiveId({ id: p.id, index: index + 1 })
-								}
-								className={cn(
-									'font-inter font-semibold text-[18px]',
-									activeItem.id === p.id && 'text-white'
-								)}
-							>
-								Case #{index}
-							</span>
-						</div>
-					))}
-				</div>
-				<ProjectInfo item={activeItem}>
-					<Button onClick={()=>router.push('projects')} className={'w-full'}>
-						Experience Our Projects
-						<ArrowIcon
-							className={`fill-white`}
-							width={20}
-							height={20}
-						/>
-					</Button>
-				</ProjectInfo>
+			<div className='mt-[50px] hidden md:flex h-[500px] overflow-hidden rounded-[16px] border border-black/10 bg-white'>
+				{projects.map((p, index) => {
+					const isActive = p.id === activeId
+					const img = getFirstImage(p.area.images)
 
-				<div className='relative order-[-1] md:order-1 flex items-center justify-between gap-5 h-full'>
-					<div className='hidden md:flex flex-col items-center justify-between gap-5'>
-						{items.map((item, index) => (
-							<ActiveButton
-								key={item.id}
-								activeId={{ id: activeId.id, index: index + 1 }}
-								item={item}
-								onClick={() =>
-									setActiveId({
-										id: item.id,
-										index: index + 1
-									})
-								}
-							/>
-						))}
-					</div>
-					<CaseCard
-						id={activeId.index}
-						item={activeItem.area}
-						className='w-full aspect-[340/304] md:w-[500px] lg:h-full'
-					/>
-				</div>
+					return (
+						<button
+							key={p.id}
+							ref={el => {
+								panelsRef.current[p.id] = el
+							}}
+							type='button'
+							onClick={() => animateTo(p.id)}
+							aria-expanded={isActive}
+							className={cn(
+								'group relative cursor-pointer h-full shrink-0 text-left outline-none',
+								'border-r border-black/10 last:border-r-0',
+								'hover:bg-black/[0.02] focus-visible:ring-2 focus-visible:ring-black/30'
+							)}
+						>
+							{/* Лівий таб */}
+							<div
+								ref={el => {
+									leftTabRef.current[p.id] = el
+								}}
+								className={cn(
+									'absolute inset-y-0 left-0 flex flex-col items-center justify-between p-4'
+								)}
+								style={{
+									width: TAB_W,
+									backgroundColor: 'transparent'
+								}}
+							>
+								<span className='text-main-blue w-max font-grotesk text-[18px] lg:text-[40px]'>
+									{String(index + 1).padStart(2, '0')}
+								</span>
+
+								<div className='relative flex items-end justify-center'>
+									<span
+										className={cn(
+											'-rotate-90 font-grotesk whitespace-nowrap text-[14px] lg:text-[30px]',
+											'translate-y-[-150px]',
+											isActive
+												? 'text-black'
+												: 'text-black/70 group-hover:text-black'
+										)}
+									>
+										{p.area.location}
+									</span>
+								</div>
+							</div>
+
+							{/* Контент */}
+							<div
+								ref={el => {
+									contentRef.current[p.id] = el
+								}}
+								className={cn(
+									'h-full w-full pl-[110px] lg:mt-1 pt-10 pb-5'
+								)}
+								style={{
+									opacity: isActive ? 1 : 0,
+									pointerEvents: isActive ? 'auto' : 'none'
+								}}
+							>
+								<div className={'flex flex-col gap-6'}>
+									<span className='font-grotesk text-[14px] lg:text-[40px] text-black'>
+										{p.name}
+									</span>
+
+									<span className='font-grotesk text-[14px] lg:text-[22px] text-maingrey'>
+										{p.showOfDescription}
+									</span>
+								</div>
+
+								{img ? (
+									<div
+										ref={el => {
+											imgWrapRef.current[p.id] = el
+										}}
+										className='mt-6 w-full max-w-[400px] overflow-hidden rounded-[5px] will-change-transform'
+									>
+										{typeof img === 'string' ? (
+											<img
+												src={img}
+												alt={p.name}
+												className='h-[302px] w-full object-cover'
+												loading={
+													index === 0
+														? 'eager'
+														: 'lazy'
+												}
+											/>
+										) : (
+											<Image
+												src={img}
+												alt={p.name}
+												className='h-[302px] w-full object-cover'
+												priority={index === 0}
+											/>
+										)}
+									</div>
+								) : null}
+							</div>
+						</button>
+					)
+				})}
 			</div>
-			<div
-				className={
-					'md:hidden px-4 w-full  justify-between items-center'
-				}
-			>
-				<ProjectsCarousel projects={projects} />
-			</div>
+
+			<div className='mt-6 md:hidden'>{/* mobile accordion */}</div>
 		</div>
 	)
 }
-
-export default ProjectHighlight

@@ -6,31 +6,36 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 	label?: string
 	className?: string
 	isWhite?: boolean
+	isRequired?: boolean
 }
 
-const Input: FC<InputProps> = ({ label, className, isWhite, ...props }) => {
+const Input: FC<InputProps> = ({ label, className, isRequired, isWhite, ...props }) => {
 	return (
-		<div className='flex flex-col gap-4 w-full'>
-			{label && (
-				<label
-					htmlFor={props.id}
-					className={cn(
-						'font-inter text-[14px] md:text-[20px]',
-						isWhite && 'text-white'
-					)}
-				>
-					{label}
-				</label>
+	  <div className="flex flex-col gap-4 w-full">
+		<input
+		  id={props.id}
+		  className={cn(
+			"peer border-b-[2px] font-grotesk placeholder:text-[#5E5E5E]/50 placeholder:text-[22px] border-secondary-grey py-2.5 focus:border-b-black focus:outline-none transition-all duration-200",
+			className
+		  )}
+		  {...props}
+		/>
+  
+		{label && (
+		  <label
+			htmlFor={props.id}
+			className={cn(
+			  "order-first font-inter text-[16px] text-black md:text-[20px] peer-focus:text-text-light-grey transition-colors duration-200",
+			  isWhite && "text-white"
 			)}
-			<input
-				className={cn(
-					'border border-secondary-grey rounded-[10px] px-4 py-3.5 bg-[#fdfdfd] focus:shadow-[0_0_10px_0_rgba(0,0,0,0.25)] focus:outline-none transition-shadow duration-200',
-					className
-				)}
-				{...props}
-			/>
-		</div>
+		  >
+			{label}
+			  {isRequired && <span className="text-light-main-blue">*</span>}
+		  </label>
+		)}
+	  </div>
 	)
-}
+  }
+  
 
 export { Input }

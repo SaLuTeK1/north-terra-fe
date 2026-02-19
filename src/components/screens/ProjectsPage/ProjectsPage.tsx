@@ -18,9 +18,9 @@ const ProjectsPage = () => {
 		<div>
 			<HeaderImage
 				url={'/images/HeaderImages/HeaderPhoto1.jpg'}
-				text={'Our Projects'}
+				text={'NOTABLE PROJECTS'}
 			/>
-			<div className={'mx-4 md:w-wrap max-w-max-wrap md:mx-auto py-10'}>
+			<div className={'container pb-10'}>
 				{isError && (
 					<div className='mb-6 rounded-10 border border-red-200 bg-red-50 px-4 py-3 text-red-600'>
 						{error instanceof Error

@@ -10,6 +10,6 @@ export interface IRecommendation {
 
 export interface ILocation {
 	location: string
-	images: string[] | StaticImageData[]
+	images: string[]
 	url: string
 }
