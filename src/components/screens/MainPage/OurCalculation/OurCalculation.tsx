@@ -1,13 +1,21 @@
-'use client'
+'use client';
 
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import Image from 'next/image'
-import React, { useEffect, useRef } from 'react'
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Image from 'next/image';
+import React, { useEffect, useRef } from 'react';
 
-import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
 
-import { cardData } from '@/configs/db'
+
+import { HaasGroteskText } from '@/components/ui/haas-grotesk-text';
+
+
+
+import { cardData } from '@/configs/db';
+
+
+
+
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -67,7 +75,7 @@ const OurCalculation = () => {
 							el.textContent = `${formatNumber(counter.value)}${suffix}`
 						}
 					},
-					0 // всі стартують одночасно; хочеш по черзі — заміни на i * 0.12
+					i * 0.12 // всі стартують одночасно; хочеш по черзі — заміни на i * 0.12
 				)
 			})
 		}, containerRef)
@@ -79,15 +87,15 @@ const OurCalculation = () => {
 		<div
 			id='about'
 			ref={containerRef}
-			className='mt-[100px] container flex flex-col gap-[75px]'
+			className='mt-8 md:mt-[100px] container flex flex-col gap-6 md:gap-[75px]'
 		>
-			<div className='grid grid-cols-2 gap-5'>
-				<div />
+			<div className='grid lg:grid-cols-2 gap-5'>
+				<div className={'hidden md:flex'} />
 				<div className='flex flex-col gap-2'>
-					<HaasGroteskText className='text-[55px]'>
+					<HaasGroteskText className='text-[32px] md:text-[55px]'>
 						ABOUT NORTH TERRA
 					</HaasGroteskText>
-					<HaasGroteskText className='text-[22px]'>
+					<HaasGroteskText className='text-[16px] md:text-[22px]'>
 						Delivering site-ready solutions with 30+ years of
 						experience, supporting commercial, industrial, and
 						residential projects across Toronto and the GTA with
@@ -96,8 +104,8 @@ const OurCalculation = () => {
 				</div>
 			</div>
 
-			<div className='grid grid-cols-2 gap-5'>
-				<div className='relative'>
+			<div className='grid md:grid-cols-2 gap-5'>
+				<div className='relative hidden md:flex'>
 					<Image
 						src='/images/home.png'
 						alt='Our Calculation'
@@ -107,7 +115,7 @@ const OurCalculation = () => {
 					/>
 				</div>
 
-				<div className='grid grid-cols-2'>
+				<div className='hidden md:grid grid-cols-2'>
 					{cardData.map((item, idx) => (
 						<div
 							key={item.id}
@@ -126,6 +134,41 @@ const OurCalculation = () => {
 							</HaasGroteskText>
 						</div>
 					))}
+				</div>
+				<div className='grid md:hidden grid-cols-1 gap-6'>
+					{cardData.map((item, idx) => {
+						const isEvenHuman = (idx + 1) % 2 === 0 // 2,4,6...
+						return (
+							<div
+								key={item.id}
+								className='flex relative min-h-[260px] aspect-[340/260]'
+							>
+								<div
+									className={[
+										'absolute top-2.5 flex flex-col items-center',
+										isEvenHuman
+											? 'left-[18px]'
+											: 'right-[18px]'
+									].join(' ')}
+								>
+									<span className='text-[32px] leading-[38px] text-main-blue'>
+										<span
+											style={{ fontWeight: 500 }}
+											ref={el => {
+												titleRefs.current[idx] = el
+											}}
+										/>
+									</span>
+
+									<span className='text-[16px] leading-[18px]'>
+										{item.description}
+									</span>
+								</div>
+
+								<Image src={item.image} alt={item.image} fill />
+							</div>
+						)
+					})}
 				</div>
 			</div>
 		</div>

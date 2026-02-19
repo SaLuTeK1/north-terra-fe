@@ -19,7 +19,9 @@ const projectsService = {
 				limit
 			}
 		}),
-	getFeatured: (): IRes<IProject[]> => apiService.get(urls.projects.featured)
+	getFeatured: (): IRes<IProject[]> => apiService.get(urls.projects.featured),
+	getById: (id: string): IRes<IProject> =>
+		apiService.get(urls.projects.byId(id))
 }
 
 export { projectsService }

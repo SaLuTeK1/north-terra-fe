@@ -24,9 +24,9 @@ const MainPage = () => {
 
 			<OurServices />
 			{/*{data&&*/}
-			<div className={'container mb-20'}>
-			 <ProjectAccordion />
-			</div>
+			{/*<div className={'container mb-20'}>*/}
+			{/* <ProjectAccordion />*/}
+			{/*</div>*/}
 			{/*}*/}
 			<div className={'container'}>
 				<LetsTalkForm />

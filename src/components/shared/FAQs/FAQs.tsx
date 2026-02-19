@@ -118,22 +118,22 @@ const FaQs: FC = () => {
 			}
 		>
 			<span
-				className={'lg:text-[55px] font-grotesk text-[40px] pl-[232px]'}
+				className={'lg:text-[55px] font-grotesk text-[40px] md:pl-[232px] uppercase'}
 			>
 				Frequently Asked <br/>Questions
 			</span>
-			<Accordion type='multiple' className='mt-[50px] w-full'>
+			<Accordion type='multiple' className='mt-6 md:mt-[50px] w-full'>
 				{faqsSection.map(i => (
 					<AccordionItem key={i.id} value={String(i.id)}>
 						<AccordionTrigger className='flex flex-row items-center'>
-							<div className='flex flex-row items-center '>
+							<div className='flex flex-row items-center gap-4 md:gap-0'>
 								<span
-									className='text-main-blue font-grotesk w-[200px] text-[16px] lg:text-[40px]'
+									className='text-main-blue font-grotesk md:w-[200px] text-[22px] md:text-[40px]'
 								>
 									0{i.id}
 								</span>
 								<span
-									className='font-grotesk text-[16px] lg:text-[40px]'
+									className='font-grotesk text-[18px] leading-[21px] md:text-[40px] md:leading-[46px]'
 								>
 									{i.name}
 								</span>
@@ -141,7 +141,7 @@ const FaQs: FC = () => {
 						</AccordionTrigger>
 						<AccordionContent className=''>
 							<span
-								className='flex font-grotesk w-[85%] text-[16px] text-maingrey lg:text-[22px]'
+								className='flex font-grotesk md:w-[85%] text-[14px] text-maingrey lg:text-[22px]'
 							>
 								{i.description}
 							</span>

@@ -26,7 +26,7 @@ function AccordionItem({ className, isBg = true, ...props }: Item) {
 		<AccordionPrimitive.Item
 			data-slot='accordion-item'
 			className={cn(
-				'border-b-[3px] border-black transition-all duration-300 py-7 ',
+				'border-b md:border-b-[3px] border-black transition-all duration-300 py-2 md:py-7 ',
 				isBg && 'data-[state=open]:bg-[rgba(118,158,236,0.25)]',
 				className
 			)}
@@ -87,7 +87,7 @@ function AccordionContent({
 			className='data-[state=closed]:animate-accordion-up  data-[state=open]:animate-accordion-down overflow-hidden text-sm'
 			{...props}
 		>
-			<div className={cn('pt-5 pb-4 pl-[232px]', className)}>{children}</div>
+			<div className={cn('pt-5 pb-4 pl-1 pr-1 md:pr-0 md:pl-[232px]', className)}>{children}</div>
 		</AccordionPrimitive.Content>
 	)
 }

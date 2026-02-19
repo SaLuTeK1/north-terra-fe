@@ -35,10 +35,10 @@ const FooterSocials: FC = () => {
 	return (
 		<section
 			className={
-				'flex mt-3.5 items-center justify-between'
+				'flex flex-col lg:flex-row mt-3.5 lg:items-center lg:justify-between'
 			}
 		>
-			<span className={'font-grotesk text-[12px]'}>© 2026 All rights Reserved</span>
+			<span className={'font-grotesk text-[12px] order-1 lg:-order-1'}>© 2026 All rights Reserved</span>
 			<div className={'flex items-center gap-6'}>
 				{socials.map((social, i)=>
 					<Link

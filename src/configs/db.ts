@@ -1,4 +1,8 @@
-import Location from '@/assets/images/project1.png'
+import Location from '@/assets/images/project1.png';
+
+
+
+
 
 //our equip
 export const ourEquip = [
@@ -90,22 +94,26 @@ export const cardData = [
 	{
 		id: '1',
 		title: '1000+',
-		description:'Completed Projects',
+		description: 'Completed Projects',
+		image: '/images/OurCalculation/1000+.png'
 	},
 	{
 		id: '2',
 		title: '35',
 		description: 'Years Of Experience',
+		image: '/images/OurCalculation/35.png'
 	},
 	{
 		id: '3',
 		title: '75+',
 		description: 'Heavy Equipment',
+		image: '/images/OurCalculation/75.png'
 	},
 	{
 		id: '4',
 		title: '52',
 		description: 'Field Experts',
+		image: '/images/OurCalculation/52.png'
 	}
 ]
 

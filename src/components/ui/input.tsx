@@ -25,7 +25,7 @@ const Input: FC<InputProps> = ({ label, className, isRequired, isWhite, ...props
 		  <label
 			htmlFor={props.id}
 			className={cn(
-			  "order-first font-inter text-[14px] text-black md:text-[20px] peer-focus:text-text-light-grey transition-colors duration-200",
+			  "order-first font-inter text-[16px] text-black md:text-[20px] peer-focus:text-text-light-grey transition-colors duration-200",
 			  isWhite && "text-white"
 			)}
 		  >

@@ -3,27 +3,37 @@
 import gsap from 'gsap'
 import Image from 'next/image'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import React from 'react'
 
 import { AvalorText } from '@/components/ui/avalor-text'
+import { Button } from '@/components/ui/button'
 
-import logo from '@/assets/images/logo.png'
+import { useIsMobile } from '@/hooks/useIsMobile'
+
+import { EmailIcon } from '@/assets/icons/EmailIcon'
+import { InstagramIcon } from '@/assets/icons/InstagramIcon'
+import { LinkedInIcon } from '@/assets/icons/LinkedInIcon'
+import PenIcon from '@/assets/icons/PenIcon'
+import { PhoneIcon } from '@/assets/icons/PhoneIcon'
+import logo from '@/assets/images/logo-new.png'
 
 export const navItems = [
 	{ title: 'Home', link: '/' },
 	{ title: 'About', link: '#about' },
 	{ title: 'Services', link: '#services' },
-	{ title: 'Projects', link: '#projects' },
+	{ title: 'Projects', link: '#projects' }
 ]
 
-export const navLinks = [
-	{ title: 'Portfolio', link: '/' },
+const navLinks = [
+	{ title: 'Portfolio', link: '/projects' },
 	{ title: 'CONTACT', link: '/lets-talk' },
-	{ title: 'CAREERS', link: '/careers' },
+	{ title: 'CAREERS', link: '/careers' }
 ]
 
 const Header = () => {
 	const [isOpen, setIsOpen] = React.useState(false)
+	const router = useRouter()
 	const isAnimating = React.useRef(false)
 
 	const headerRef = React.useRef<HTMLElement | null>(null)
@@ -33,6 +43,26 @@ const Header = () => {
 	const topLineRef = React.useRef<HTMLDivElement | null>(null)
 	const midLineRef = React.useRef<HTMLDivElement | null>(null)
 	const botLineRef = React.useRef<HTMLDivElement | null>(null)
+
+	const isPhone = useIsMobile()
+
+	const socials = [
+		{
+			name: '+1 (905) 760-9895',
+			icon: <PhoneIcon size={isPhone ? 23 : 24} />,
+			href: 'tel:+19057609895'
+		},
+		{
+			name: 'Instagram',
+			icon: <InstagramIcon size={isPhone ? 23 : 24} />,
+			href: 'https://www.instagram.com/northterraconstruction/profilecard/?igsh=ZWVqbmp5dmd5YnMw'
+		},
+		{
+			name: 'LinkedIn',
+			icon: <LinkedInIcon size={isPhone ? 23 : 24} />,
+			href: 'https://www.linkedin.com/company/north-terra/'
+		}
+	]
 
 	// Початкові значення для gsap (щоб не було стрибків)
 	React.useLayoutEffect(() => {
@@ -156,24 +186,115 @@ const Header = () => {
 				<div className='h-screen relative'>
 					<div
 						ref={navRef}
-						className='container pt-[120px] md:pt-[140px]'
+						className='container h-full pt-[120px] md:pt-[140px] flex flex-col justify-between pb-[50px]'
 					>
-						<nav className='flex flex-col gap-6'>
-							{navItems.map(item => (
+						<div className={'flex justify-between'}>
+							<div className={'flex gap-[56px] h-max'}>
+								<nav className='flex flex-col gap-[50px]'>
+									{navItems.map(item => (
+										<Link
+											key={item.link}
+											href={item.link}
+											onClick={closeMenu}
+											className='text-white uppercase text-[28px] md:text-[70px] md:leading-[80px] tracking-tight hover:opacity-80 transition-opacity'
+										>
+											{item.title}
+										</Link>
+									))}
+								</nav>
+								<nav className='flex flex-col justify-end gap-[50px]'>
+									{navLinks.map(item => (
+										<Link
+											key={item.link}
+											href={item.link}
+											onClick={closeMenu}
+											className='text-white uppercase text-[28px] md:text-[70px] md:leading-[80px] tracking-tight hover:opacity-80 transition-opacity'
+										>
+											{item.title}
+										</Link>
+									))}
+								</nav>
+							</div>
+							<div
+								className={
+									'text-white flex flex-col gap-8 pt-[130px]'
+								}
+							>
+								<span className={'text-[36px]'}>
+									Concord, ON
+								</span>
+								<div className={'flex flex-col gap-1'}>
+									<span
+										className={'text-[22px] leading-[25px]'}
+									>
+										421-A Bowes Rd, <br /> Concord, ON{' '}
+										<br /> L4K 1J5
+									</span>
+									<span
+										className={'text-[22px] leading-[25px]'}
+									>
+										Tel.:
+									</span>
+									<span
+										className={'text-[22px] leading-[25px]'}
+									>
+										Fax.: +1 (905) 760-9895
+									</span>
+								</div>
+							</div>
+						</div>
+						<div className={'flex gap-[132px] items-center'}>
+							<div className={'flex gap-4 py-3'}>
 								<Link
-									key={item.link}
-									href={item.link}
-									onClick={closeMenu}
-									className='text-white text-[28px] md:text-[40px] tracking-tight hover:opacity-80 transition-opacity'
+									key={`email-footer-social`}
+									className={'flex items-center gap-4'}
+									target={'_blank'}
+									href={'mailto:info@northterra.ca'}
 								>
-									{item.title}
+									<span
+										className={
+											'bg-white rounded-full p-2.5 text-light-main-blue'
+										}
+									>
+										<EmailIcon size={24} />
+									</span>
 								</Link>
-							))}
-						</nav>
-
-						{/* маленький бонус — нижній блок */}
-						<div className='mt-10 text-white/70 text-sm'>
-							© {new Date().getFullYear()} North Terra
+								{socials.map(social => (
+									<Link
+										key={`${social.name}-footer-social`}
+										className={'flex items-center gap-4'}
+										target={'_blank'}
+										href={social.href}
+									>
+										<span
+											className={
+												'bg-white rounded-full p-2.5 text-light-main-blue'
+											}
+										>
+											{social.icon}
+										</span>
+									</Link>
+								))}
+							</div>
+							<Button
+								onClick={() => {
+									toggle()
+									router.push('/lets-talk')
+								}}
+								size={'none'}
+								className={'text-white  py-3.5 px-[78px] gap-7'}
+							>
+								<span
+									className={
+										'text-[36px] leading-[41px] h-fit!'
+									}
+								>
+									Let&#39;s Talk
+								</span>
+								<span className={'text-white'}>
+									<PenIcon size={40} />
+								</span>
+							</Button>
 						</div>
 					</div>
 				</div>

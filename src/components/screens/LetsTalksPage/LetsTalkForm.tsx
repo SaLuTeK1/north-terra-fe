@@ -17,6 +17,7 @@ import { ITalk } from '@/shared/interfaces/lets-talk.interface'
 import { EmailIcon } from '@/assets/icons/EmailIcon'
 import { InstagramIcon } from '@/assets/icons/InstagramIcon'
 import { PhoneIcon } from '@/assets/icons/PhoneIcon'
+import { useIsMobile } from '@/hooks/useIsMobile'
 
 // ✅ helper: optional string, but if not empty -> validate min length
 const optionalText = (min = 2, message = 'Too short') =>
@@ -86,6 +87,7 @@ const FIELDS: Array<{
 
 const LetsTalkForm: FC = () => {
 	const [isSuccess, setIsSuccess] = useState(false)
+	const isMobile = useIsMobile()
 	const [error, setError] = useState<string | null>(null)
 
 	const defaultValues = useMemo<LetsTalkValues>(
@@ -140,60 +142,59 @@ const LetsTalkForm: FC = () => {
 	}
 
 	return (
-		<div className='flex bg-white rounded-[9px] overflow-hidden border border-grey'>
-			<section className='flex flex-col bg-secondary-blue/25 p-9 w-max'>
+		<div className='flex flex-col lg:flex-row bg-white rounded-[9px] p-[5px] lg:p-0 overflow-hidden border border-grey'>
+			<section className='flex flex-col bg-secondary-blue/25 rounded-[5px] lg:rounded-none py-[5px] px-8 lg:p-9 lg:w-max'>
 				<div className='flex flex-col gap-10'>
-					<div className='flex flex-col gap-2'>
+					<div className='flex flex-col gap-1 lg:gap-2'>
 						<span
-							className='text-[44px] font-grotesk leading-[52px]'
-							style={{ fontWeight: 500 }}
+							className='text-[32px] text-center lg:text-start lg:text-[44px] lg:font-medium font-grotesk leading-[37px] lg:leading-[52px]'
 						>
 							Contact Information
 						</span>
-						<span className='font-grotesk text-[22px] text-text-light-grey leading-[25px]'>
+						<span className='font-grotesk text-[12px] text-center lg:text-start lg:text-[22px] text-text-light-grey leading-[14px] lg:leading-[25px]'>
 							We’re happy to answer your questions and help you get started!
 						</span>
 					</div>
 
-					<div className='flex flex-col gap-6'>
+					<div className='flex flex-col gap-2.5 lg:gap-6'>
 						<Link
-							className='flex items-center gap-4'
+							className='flex flex-col lg:flex-row items-center gap-[5px] lg:gap-4'
 							target='_blank'
 							href='mailto:info@northterra.ca'
 						>
-							<span className='bg-white rounded-full p-3 text-light-main-blue'>
-								<EmailIcon size={30} />
+							<span className='bg-white rounded-full p-[9px] lg:p-3 text-light-main-blue'>
+								<EmailIcon size={isMobile? 18 :30} />
 							</span>
-							<span className='font-grotesk text-[22px]'>info@northterra.ca</span>
+							<span className='font-grotesk text-[18px] leading-[21px] lg:leading-none lg:text-[22px]'>info@northterra.ca</span>
 						</Link>
 
 						<Link
-							className='flex items-center gap-4'
+							className='flex flex-col lg:flex-row items-center gap-[5px] lg:gap-4'
 							target='_blank'
 							href='tel:+19057609895'
 						>
-							<span className='bg-white rounded-full p-3 text-light-main-blue'>
-								<PhoneIcon size={30} />
+							<span className='bg-white rounded-full p-3 lg:p-3 text-light-main-blue'>
+								<PhoneIcon size={isMobile? 14 :30} />
 							</span>
-							<span className='font-grotesk text-[22px]'>Office: (905) 760-9895</span>
+							<span className='font-grotesk text-[18px] leading-[34px] lg:leading-none lg:text-[22px]'>Office: (905) 760-9895</span>
 						</Link>
 
 						<Link
-							className='flex items-center gap-4'
+							className='flex flex-col lg:flex-row items-center gap-[5px] lg:gap-4'
 							target='_blank'
 							href='https://www.instagram.com/northterraconstruction/profilecard/?igsh=ZWVqbmp5dmd5YnMw'
 						>
-							<span className='bg-white rounded-full p-3 text-light-main-blue'>
-								<InstagramIcon size={30} />
+							<span className='bg-white rounded-full p-[9px] lg:p-3 text-light-main-blue'>
+								<InstagramIcon size={isMobile? 18 :30} />
 							</span>
-							<span className='font-grotesk text-[22px]'>Instagram</span>
+							<span className='font-grotesk text-[18px] leading-[34px] lg:leading-none lg:text-[22px]'>Instagram</span>
 						</Link>
 					</div>
 				</div>
 			</section>
 
-			<form onSubmit={handleSubmit(submit)} className='flex flex-col w-[76.564%] py-[54px] px-6'>
-				<div className='grid grid-cols-2 gap-x-[100px] gap-y-9 pb-9 overflow-auto'>
+			<form onSubmit={handleSubmit(submit)} className='flex flex-col lg:w-[76.564%] pt-2.5 pb-5 lg:py-[54px] px-[15px] lg:px-6'>
+				<div className='grid grid-cols-1 lg:grid-cols-2 gap-x-[100px] gap-y-2.5 lg:gap-y-9 pb-2.5 lg:pb-9 overflow-auto'>
 					{/* Success */}
 					{isSuccess && (
 						<div className='col-span-2 bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded'>
@@ -230,7 +231,7 @@ const LetsTalkForm: FC = () => {
 					))}
 				</div>
 
-				<div className='flex flex-col gap-9 pb-8'>
+				<div className='flex flex-col gap-2.5 lg:gap-9 pb-8'>
 					{FIELDS.slice(4).map(f => (
 						<div key={String(f.name)} className='w-full'>
 							<Controller

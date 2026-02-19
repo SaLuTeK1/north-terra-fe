@@ -7,6 +7,7 @@ const urls = {
 	},
 	projects: {
 		base: '/projects',
+		byId: (id: string) => `/projects/${id}`,
 		featured: '/projects/is-featured'
 	},
 	candidates: {

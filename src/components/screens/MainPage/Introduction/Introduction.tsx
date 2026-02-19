@@ -11,7 +11,7 @@ const Introduction = () => {
 				<div className={'absolute z-10 top-[175px] w-full'}>
 					<div className={'container'}>
 						<div className='text-white h-full flex flex-col items-start justify-center'>
-							<div className={'flex gap-1'}>
+							<div className={'flex gap-1 items-center'}>
 								<span className={'text-[22px]'}>Toronto</span>
 								<svg
 									width='18'
@@ -49,7 +49,7 @@ const Introduction = () => {
 									Great Toronto Area
 								</span>
 							</div>
-							<div className={'flex gap-1 mt-1'}>
+							<div className={'flex gap-1 mt-1 items-center'}>
 								<span className={'text-[22px]'}>
 									Commercial
 								</span>

@@ -16,12 +16,12 @@ const Footer: FC = () => {
 	]
 
 	return (
-		<footer className={'bg-secondary-blue/25'}>
+		<footer className={'bg-secondary-blue/25 rounded-t-[25px] lg:rounded-none'}>
 			<div className={'container py-5'}>
 				<div className={'flex items-center justify-between'}>
 					<Link
 						key={`email-footer-social`}
-						className={'flex items-center gap-4'}
+						className={'hidden lg:flex items-center gap-4'}
 						target={'_blank'}
 						href={'mailto:info@northterra.ca'}
 					>
@@ -33,13 +33,13 @@ const Footer: FC = () => {
 						</span>
 					</Link>
 					<div>
-						<nav className={'flex items-center gap-6'}>
+						<nav className={'flex flex-col lg:flex-row lg:items-center gap-2.5 lg:gap-6'}>
 							{navItems.map(i => (
 								<Link
 									key={`${i}-${i.title}-footer`}
 									href={i.link}
 									className={
-										'font-grotesk text-[18px] leading-[34px]'
+										'text-[16px] lg:text-[18px] leading-[18px] lg:leading-[34px] uppercase lg:normal-case'
 									}
 								>
 									{i.title}
@@ -50,7 +50,7 @@ const Footer: FC = () => {
 				</div>
 
 				<div className={'my-6 bg-light-main-blue/60 h-1 w-full'} />
-				<div className={'grid place-content-center'}>
+				<div className={'hidden lg:grid place-content-center'}>
 					<FooterLogo />
 				</div>
 

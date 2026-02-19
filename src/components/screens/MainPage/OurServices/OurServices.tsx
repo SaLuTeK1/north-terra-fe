@@ -16,13 +16,13 @@ const OurServices = ({ noTitle }: { noTitle?: boolean }) => {
 		<div
 			// ref={containerRef}
 			className={
-				'mx-4 md:mx-auto flex flex-col  my-[50px] md:my-[100px] max-w-[1380px] '
+				'mx-[20px] lg:mx-auto flex flex-col  my-[50px] md:my-[100px] max-w-[1380px] '
 			}
 		>
 			{!noTitle && (
 				<span
 					className={
-						'lg:text-[55px] font-grotesk text-[40px] uppercase mb-6 md:mb-[50px] pl-[232px]'
+						'lg:text-[55px] font-grotesk text-[40px] uppercase mb-6 md:mb-[50px] md:pl-[232px]'
 					}
 				>
 					Our Services
@@ -37,17 +37,17 @@ const OurServices = ({ noTitle }: { noTitle?: boolean }) => {
 							value={String(service.id)}
 						>
 							<AccordionTrigger className='flex flex-row items-center '>
-								<div className='flex flex-row items-center '>
-									<span className='text-main-blue font-grotesk w-[200px] text-[16px] lg:text-[40px]'>
+								<div className='flex flex-row items-center gap-4 md:gap-0 '>
+									<span className='text-main-blue font-grotesk md:w-[200px] text-[22px] md:text-[40px]'>
 										0{service.id}
 									</span>
-									<span className='font-grotesk text-[16px] lg:text-[40px]'>
+									<span className='font-grotesk text-[18px] leading-[21px] md:text-[40px] md:leading-[46px]'>
 										{service.title}
 									</span>
 								</div>
 							</AccordionTrigger>
 							<AccordionContent className=''>
-								<span className='flex font-grotesk w-[65%] text-[16px] text-maingrey lg:text-[22px]'>
+								<span className='flex font-grotesk md:md:w-[65%] text-[14px] text-maingrey md:text-[22px]'>
 									{service.description}
 								</span>
 							</AccordionContent>

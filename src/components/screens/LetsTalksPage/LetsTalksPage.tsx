@@ -6,7 +6,7 @@ import { LetsTalkForm } from '@/components/screens/LetsTalksPage/LetsTalkForm'
 const LetsTalksPage = () => {
 	return (
 		<>
-			<div className={' relative h-screen'}>
+			<div className={' relative lg:h-screen'}>
 				<Image
 					className='absolute inset-0 z-[-1]'
 					src='/images/HeaderImages/HeaderPicture3.jpg'
@@ -14,7 +14,7 @@ const LetsTalksPage = () => {
 					fill
 					alt='Lets Talk'
 				/>
-				<div className='container  py-[50px] lg:py-[100px]'>
+				<div className='container pt-[130px] pb-7 lg:pb-0 lg:pt-[161px]'>
 					<LetsTalkForm />
 				</div>
 			</div>
