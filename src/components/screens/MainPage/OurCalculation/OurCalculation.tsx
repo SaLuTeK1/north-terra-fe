@@ -141,7 +141,7 @@ const OurCalculation = () => {
 						return (
 							<div
 								key={item.id}
-								className='flex relative min-h-[260px] aspect-[340/260]'
+								className='flex relative aspect-[340/260]'
 							>
 								<div
 									className={[
