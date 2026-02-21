@@ -13,7 +13,7 @@ const ProjectCard = ({
 }) => {
 	const { name, area, type } = data
 	return (
-		<div className='relative rounded-[10px] bg-[rgba(118,158,236,0.25)] p-[5px]'>
+		<div className='relative rounded-[10px] h-full bg-[rgba(118,158,236,0.25)] p-[5px]'>
 			{type && (
 				<div className='absolute z-[15] top-2.5 left-2.5 gap-2.5 bg-[rgba(206,212,218,0.4)] p-4 rounded-[3px] border-[2px] border-[#d8d8d8]'>
 					<span className='block text-[12px] uppercase text-white leading-[12px] '>
