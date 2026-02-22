@@ -8,7 +8,7 @@ const Introduction = () => {
 		<div className={'relative'}>
 			<div className='w-full h-screen  relative overflow-hidden'>
 				{/* Текст поверх відео */}
-				<div className={'absolute z-10 top-[175px] w-full'}>
+				<div className={'absolute z-10 top-[200px] w-full'}>
 					<div className={'container'}>
 						<div className='text-white h-full flex flex-col items-start justify-center'>
 							<div className={'flex gap-1 items-center'}>
@@ -80,7 +80,7 @@ const Introduction = () => {
 									Residential Work
 								</span>
 							</div>
-							<span className='mt-4 text-[32px] lg:text-[70px] 3xl:text-[5vw] font-bold w-full '>
+							<span className='mt-4 font-grotesk2! text-[32px] lg:text-[64px] 3xl:text-[5vw] w-full '>
 								Excavation, Grading & Remediation Services for{' '}
 								<br />
 								All Scales of Development
