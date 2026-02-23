@@ -9,25 +9,26 @@ import {
 	AccordionTrigger
 } from '@/components/ui/accordion'
 
+import { useGsapAccordionIntro } from '@/hooks/animations/useGsapAccordionIntro'
+
 import { ourServices } from '@/configs/db'
 
-const OurServices = ({ noTitle }: { noTitle?: boolean }) => {
+const OurServices = () => {
+	const containerRef = useGsapAccordionIntro({
+		titleSelector: '.our-services-title'
+	})
+
 	return (
 		<div
-			// ref={containerRef}
+			ref={containerRef}
 			className={
 				'mx-[20px] lg:mx-auto flex flex-col  my-[50px] md:my-[100px] max-w-[1380px] '
 			}
 		>
-			{!noTitle && (
-				<span
-					className={
-						'lg:text-[55px] font-grotesk text-[40px] uppercase mb-6 md:mb-[50px] md:pl-[232px]'
-					}
-				>
-					Our Services
-				</span>
-			)}
+			<span className='our-services-title lg:text-[55px] font-grotesk text-[40px] uppercase mb-6 md:mb-[50px] md:pl-[232px]'>
+				Our Services
+			</span>
+
 			<section className=' w-full'>
 				{/* Desktop grid */}
 				<Accordion type='multiple' className='w-full'>

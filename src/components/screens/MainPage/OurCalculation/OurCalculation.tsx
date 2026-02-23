@@ -42,6 +42,9 @@ const OurCalculation = () => {
 
 	const topLineRef = useRef<HTMLDivElement | null>(null)
 	const bottomLineRef = useRef<HTMLDivElement | null>(null)
+	const headingRef = useRef<HTMLDivElement | null>(null)
+	const infoRef = useRef<HTMLDivElement | null>(null)
+	const desktopCardsRef = useRef<HTMLDivElement | null>(null)
 	const svgPathRef = useRef<SVGPathElement | null>(null)
 
 	useLayoutEffect(() => {
@@ -79,6 +82,8 @@ const OurCalculation = () => {
 				transformOrigin: 'left'
 			})
 			gsap.set([topLineRef.current, bottomLineRef.current], { opacity: 1 })
+			gsap.set([headingRef.current, infoRef.current], { autoAlpha: 0, y: 20 })
+			gsap.set(desktopCardsRef.current, { autoAlpha: 0, y: 24 })
 
 			// ---------- Timeline ----------
 			const tl = gsap.timeline({
@@ -108,6 +113,9 @@ const OurCalculation = () => {
 				}
 
 				tl.to(bottomLineRef.current, { scaleX: 1, duration: 0.45 }, 1.35)
+				tl.to(headingRef.current, { autoAlpha: 1, y: 0, duration: 0.4 }, 1.55)
+				tl.to(infoRef.current, { autoAlpha: 1, y: 0, duration: 0.4 }, 1.7)
+				tl.to(desktopCardsRef.current, { autoAlpha: 1, y: 0, duration: 0.45 }, 1.9)
 
 			// 3) Ваш count-up — залишаємо, але підключимо в той самий tl (щоб “пачкою”)
 				cardData.forEach((_, i) => {
@@ -130,7 +138,7 @@ const OurCalculation = () => {
 								}
 							}
 					},
-					1.55 + i * 0.12 // старт після початку ліній/свг
+					2.4 + i * 0.12 // старт після появи desktop cards
 				)
 			})
 		}, containerRef)
@@ -173,19 +181,23 @@ const OurCalculation = () => {
 					/>
 				</div>
 				<div className='flex flex-col gap-2'>
-					<HaasGroteskText className='text-[32px] md:text-[55px]'>
-						ABOUT NORTH TERRA
-					</HaasGroteskText>
-					<HaasGroteskText className='text-[16px] md:text-[22px]'>
-						Delivering site-ready solutions with 30+ years of
-						experience, supporting commercial, industrial, and
-						residential projects across Toronto and the GTA with
-						reliable execution.
-					</HaasGroteskText>
+					<div ref={headingRef}>
+						<HaasGroteskText className='text-[32px] md:text-[55px]'>
+							ABOUT NORTH TERRA
+						</HaasGroteskText>
+					</div>
+					<div ref={infoRef}>
+						<HaasGroteskText className='text-[16px] md:text-[22px]'>
+							Delivering site-ready solutions with 30+ years of
+							experience, supporting commercial, industrial, and
+							residential projects across Toronto and the GTA with
+							reliable execution.
+						</HaasGroteskText>
+					</div>
 				</div>
 			</div>
 
-			<div className='grid md:grid-cols-2 gap-5'>
+			<div ref={desktopCardsRef} className='grid md:grid-cols-2 gap-5'>
 				<div className='relative hidden md:flex'>
 					<Image
 						src='/images/home.png'
@@ -196,7 +208,7 @@ const OurCalculation = () => {
 					/>
 				</div>
 
-				<div className='hidden md:grid grid-cols-2'>
+				<div  className='hidden md:grid grid-cols-2'>
 					{cardData.map((item, idx) => (
 						<div
 							key={item.id}

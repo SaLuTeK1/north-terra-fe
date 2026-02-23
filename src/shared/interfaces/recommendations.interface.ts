@@ -10,5 +10,4 @@ export interface IRecommendation {
 export interface ILocation {
 	location: string
 	images: string[]
-	url: string
 }
