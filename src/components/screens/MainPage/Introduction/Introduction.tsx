@@ -1,14 +1,38 @@
 'use client'
 
 import Image from 'next/image'
-import React from 'react'
+import React, { useEffect, useState } from 'react'
+
+const homeImages = [
+	'/images/home-v2.jpg',
+	'/images/intro-2.jpg',
+	'/images/intro-3.jpg'
+]
 
 const Introduction = () => {
+	const [activeIndex, setActiveIndex] = useState(0)
+
+	const showPrev = () => {
+		setActiveIndex(prev => (prev - 1 + homeImages.length) % homeImages.length)
+	}
+
+	const showNext = () => {
+		setActiveIndex(prev => (prev + 1) % homeImages.length)
+	}
+
+	useEffect(() => {
+		const intervalId = window.setInterval(() => {
+			setActiveIndex(prev => (prev + 1) % homeImages.length)
+		}, 10000)
+
+		return () => window.clearInterval(intervalId)
+	}, [])
+
 	return (
 		<div className={'relative'}>
 			<div className='w-full h-screen  relative overflow-hidden'>
 				{/* Текст поверх відео */}
-				<div className={'absolute z-10 top-[175px] w-full'}>
+				<div className={'absolute z-10 top-[200px] w-full'}>
 					<div className={'container'}>
 						<div className='text-white h-full flex flex-col items-start justify-center'>
 							<div className={'flex gap-1 items-center'}>
@@ -80,7 +104,7 @@ const Introduction = () => {
 									Residential Work
 								</span>
 							</div>
-							<span className='mt-4 text-[32px] lg:text-[70px] 3xl:text-[5vw] font-bold w-full '>
+							<span className='mt-4 font-grotesk2! text-[32px] lg:text-[64px] 3xl:text-[5vw] w-full '>
 								Excavation, Grading & Remediation Services for{' '}
 								<br />
 								All Scales of Development
@@ -90,12 +114,68 @@ const Introduction = () => {
 				</div>
 				{/* Відео */}
 				<div className='relative h-screen  w-full'>
-					<Image
-						src={'/images/home-v2.jpg'}
-						alt={`intro `}
-						fill
-						className='w-full h-full object-cover rounded-lg'
-					/>
+					{homeImages.map((imageSrc, index) => (
+						<Image
+							key={imageSrc}
+							src={imageSrc}
+							alt={`intro ${index + 1}`}
+							fill
+							priority={index === 0}
+							className={`w-full h-full object-cover transition-opacity duration-700 ${
+								index === activeIndex
+									? 'opacity-100'
+									: 'opacity-0'
+							}`}
+						/>
+					))}
+				</div>
+
+				<div className='absolute bottom-5 left-4 right-4 z-20 flex items-center justify-between md:bottom-8 md:left-8 md:right-8'>
+					<button
+						type='button'
+						onClick={showPrev}
+						aria-label='Previous slide'
+						className='flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-black/30 text-white backdrop-blur-sm transition hover:bg-black/45'
+					>
+						<svg
+							width='18'
+							height='18'
+							viewBox='0 0 24 24'
+							fill='none'
+							xmlns='http://www.w3.org/2000/svg'
+						>
+							<path
+								d='M15 6L9 12L15 18'
+								stroke='currentColor'
+								strokeWidth='2'
+								strokeLinecap='round'
+								strokeLinejoin='round'
+							/>
+						</svg>
+					</button>
+
+					<button
+						type='button'
+						onClick={showNext}
+						aria-label='Next slide'
+						className='flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-black/30 text-white backdrop-blur-sm transition hover:bg-black/45'
+					>
+						<svg
+							width='18'
+							height='18'
+							viewBox='0 0 24 24'
+							fill='none'
+							xmlns='http://www.w3.org/2000/svg'
+						>
+							<path
+								d='M9 6L15 12L9 18'
+								stroke='currentColor'
+								strokeWidth='2'
+								strokeLinecap='round'
+								strokeLinejoin='round'
+							/>
+						</svg>
+					</button>
 				</div>
 			</div>
 		</div>

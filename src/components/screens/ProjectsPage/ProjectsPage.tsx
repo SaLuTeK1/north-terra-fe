@@ -31,8 +31,7 @@ const ProjectsPage = () => {
 					'/images/ProjectsImages/Amazon.jpg',
 					'/images/projects/project-1-2.jpg',
 					'/images/projects/project-1-3.jpg'
-				],
-				url: 'https://maps.google.com/?q=Toronto'
+				]
 			},
 			sections: [
 				{
@@ -68,8 +67,7 @@ const ProjectsPage = () => {
 				images: [
 					'/images/ProjectsImages/Amazon.jpg',
 					'/images/projects/project-2-2.jpg'
-				],
-				url: 'https://maps.google.com/?q=Mississauga'
+				]
 			},
 			sections: [
 				{
@@ -107,8 +105,7 @@ const ProjectsPage = () => {
 					'/images/projects/project-3-2.jpg',
 					'/images/projects/project-3-3.jpg',
 					'/images/projects/project-3-4.jpg'
-				],
-				url: 'https://maps.google.com/?q=Vaughan'
+				]
 			},
 			sections: [
 				{

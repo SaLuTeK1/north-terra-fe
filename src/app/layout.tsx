@@ -1,14 +1,22 @@
-import type { Metadata } from 'next'
-import localFont from 'next/font/local'
-import Script from 'next/script'
-import 'quill/dist/quill.snow.css'
-import React from 'react'
+import type { Metadata } from 'next';
+import localFont from 'next/font/local';
+import Script from 'next/script';
+import 'quill/dist/quill.snow.css';
+import React from 'react';
 
-import { Footer } from '@/components/Footer/Footer'
-import Header from '@/components/Header/Header'
-import { ReactQueryProvider } from '@/components/providers/ReactQueryProvider'
 
-import './globals.css'
+
+import { Footer } from '@/components/Footer/Footer';
+import Header from '@/components/Header/Header';
+import { ReactQueryProvider } from '@/components/providers/ReactQueryProvider';
+
+
+
+import './globals.css';
+
+
+
+
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID
 
@@ -132,6 +140,19 @@ const grotesk = localFont({
 	display: 'swap'
 })
 
+const grotesk2 = localFont({
+	src: [
+		{
+			path: '../assets/fonts/fonnts.com-Neue_Haas_Grotesk_Display_Pro_65_Medium.otf',
+			weight: '400', // bold
+			style: 'normal'
+		}
+	],
+	variable: '--font-haas-grotesk2',
+	weight: '400',
+	display: 'swap'
+})
+
 export default function RootLayout({
 	children
 }: {
@@ -141,7 +162,7 @@ export default function RootLayout({
 		<html lang='en'>
 			<body
 				id='app-scroll'
-				className={` ${grotesk.variable} antialiased`}
+				className={` ${grotesk.variable}  ${grotesk2.variable} antialiased`}
 			>
 				{GA_ID && (
 					<>

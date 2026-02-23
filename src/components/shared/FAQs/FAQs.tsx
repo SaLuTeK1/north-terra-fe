@@ -9,8 +9,13 @@ import {
 	AccordionTrigger
 } from '@/components/ui/accordion'
 import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
+import { useGsapAccordionIntro } from '@/hooks/animations/useGsapAccordionIntro'
 
 const FaQs: FC = () => {
+	const containerRef = useGsapAccordionIntro({
+		titleSelector: '.faqs-title'
+	})
+
 	const faqsSection = [
 		{
 			id: 1,
@@ -113,12 +118,15 @@ const FaQs: FC = () => {
 
 	return (
 		<div
+			ref={containerRef}
 			className={
 				'mx-4 md:mx-auto my-[50px] md:my-[100px] flex flex-col max-w-[1380px]'
 			}
 		>
 			<span
-				className={'lg:text-[55px] font-grotesk text-[40px] md:pl-[232px] uppercase'}
+				className={
+					'faqs-title lg:text-[55px] font-grotesk text-[40px] md:pl-[232px] uppercase'
+				}
 			>
 				Frequently Asked <br/>Questions
 			</span>
