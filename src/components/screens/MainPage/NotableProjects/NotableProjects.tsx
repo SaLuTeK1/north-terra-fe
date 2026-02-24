@@ -142,7 +142,7 @@ export default function NotableProjects({
 					{projectsToShow.map(project => (
 						<Link
 							key={project.id}
-							href={`/projects/${project.id}`}
+							href={`/projects`}
 							className='group relative block overflow-hidden bg-white/50 p-1'
 						>
 							<div className='relative aspect-[16/10] overflow-hidden rounded-[8px]'>
@@ -168,7 +168,7 @@ export default function NotableProjects({
 						return (
 							<Link
 								key={project.id}
-								href={`/projects/${project.id}`}
+								href={`/projects`}
 								className='notable-projects-card pointer-events-auto absolute left-1/2 top-1/2 block rounded-[10px] shadow-[0_12px_30px_rgba(0,0,0,0.08)]'
 								style={{ width: `${slot.width}px` }}
 							>

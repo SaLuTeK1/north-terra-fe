@@ -1,7 +1,8 @@
 'use client'
 
+import { gsap } from 'gsap'
 import Image from 'next/image'
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 const homeImages = [
 	'/images/home-v2.jpg',
@@ -11,6 +12,9 @@ const homeImages = [
 
 const Introduction = () => {
 	const [activeIndex, setActiveIndex] = useState(0)
+	const rootRef = useRef<HTMLDivElement | null>(null)
+	const textOverlayRef = useRef<HTMLDivElement | null>(null)
+	const textBlockRefs = useRef<(HTMLDivElement | HTMLSpanElement | null)[]>([])
 
 	const showPrev = () => {
 		setActiveIndex(prev => (prev - 1 + homeImages.length) % homeImages.length)
@@ -28,14 +32,52 @@ const Introduction = () => {
 		return () => window.clearInterval(intervalId)
 	}, [])
 
+	useLayoutEffect(() => {
+		if (!rootRef.current) return
+		if (typeof window !== 'undefined') {
+			const prefersReducedMotion = window.matchMedia(
+				'(prefers-reduced-motion: reduce)'
+			).matches
+			if (prefersReducedMotion) return
+		}
+
+		const ctx = gsap.context(() => {
+			const items = textBlockRefs.current.filter(
+				(el): el is HTMLDivElement | HTMLSpanElement => Boolean(el)
+			)
+			if (!items.length) return
+
+			gsap.set(textOverlayRef.current, { autoAlpha: 1 })
+			gsap.set(items, { autoAlpha: 0, y: 28 })
+			gsap.to(items, {
+				autoAlpha: 1,
+				y: 0,
+				duration: 0.8,
+				stagger: 0.12,
+				ease: 'power3.out',
+				delay: 0.15
+			})
+		}, rootRef)
+
+		return () => ctx.revert()
+	}, [])
+
 	return (
-		<div className={'relative'}>
+		<div ref={rootRef} className={'relative'}>
 			<div className='w-full h-screen  relative overflow-hidden'>
 				{/* Текст поверх відео */}
-				<div className={'absolute z-10 top-[200px] w-full'}>
+				<div
+					ref={textOverlayRef}
+					className={'absolute z-10 top-[200px] w-full'}
+				>
 					<div className={'container'}>
 						<div className='text-white h-full flex flex-col items-start justify-center'>
-							<div className={'flex gap-1 items-center'}>
+							<div
+								ref={el => {
+									textBlockRefs.current[0] = el
+								}}
+								className={'flex gap-1 items-center'}
+							>
 								<span className={'text-[22px]'}>Toronto</span>
 								<svg
 									width='18'
@@ -73,7 +115,12 @@ const Introduction = () => {
 									Great Toronto Area
 								</span>
 							</div>
-							<div className={'flex gap-1 mt-1 items-center'}>
+							<div
+								ref={el => {
+									textBlockRefs.current[1] = el
+								}}
+								className={'flex gap-1 mt-1 items-center'}
+							>
 								<span className={'text-[22px]'}>
 									Commercial
 								</span>
@@ -104,8 +151,13 @@ const Introduction = () => {
 									Residential Work
 								</span>
 							</div>
-							<span className='mt-4 font-grotesk2! text-[32px] lg:text-[64px] 3xl:text-[5vw] w-full '>
-								Excavation, Grading & Remediation Services for{' '}
+							<span
+								ref={el => {
+									textBlockRefs.current[2] = el
+								}}
+								className='mt-4 font-grotesk2! text-[32px] lg:text-[64px] 3xl:text-[5vw] w-full '
+							>
+								Excavation, Grading & <br/> Remediation Services for{' '}
 								<br />
 								All Scales of Development
 							</span>
