@@ -3,7 +3,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
-import React, { useLayoutEffect, useRef } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 
 
 
@@ -36,9 +36,16 @@ const formatNumber = (n: number) => {
 }
 
 const OurCalculation = () => {
+	const defaultDesktopPreview = '/images/OurCalculation/desktop-1.jpg'
 	const containerRef = useRef<HTMLDivElement | null>(null)
 	const desktopTitleRefs = useRef<(HTMLSpanElement | null)[]>([])
 	const mobileTitleRefs = useRef<(HTMLSpanElement | null)[]>([])
+	const desktopPreviewRef = useRef<HTMLDivElement | null>(null)
+	const desktopPreviewAnimationRef = useRef<gsap.core.Timeline | null>(null)
+	const desktopPreviewImageRef = useRef(defaultDesktopPreview)
+	const [desktopPreviewImage, setDesktopPreviewImage] = useState(
+		defaultDesktopPreview
+	)
 
 	const topLineRef = useRef<HTMLDivElement | null>(null)
 	const bottomLineRef = useRef<HTMLDivElement | null>(null)
@@ -46,6 +53,37 @@ const OurCalculation = () => {
 	const infoRef = useRef<HTMLDivElement | null>(null)
 	const desktopCardsRef = useRef<HTMLDivElement | null>(null)
 	const svgPathRef = useRef<SVGPathElement | null>(null)
+
+	const changeDesktopPreviewImage = (nextImage: string) => {
+		if (desktopPreviewImageRef.current === nextImage) return
+
+		const previewEl = desktopPreviewRef.current
+		if (!previewEl) {
+			desktopPreviewImageRef.current = nextImage
+			setDesktopPreviewImage(nextImage)
+			return
+		}
+
+		desktopPreviewAnimationRef.current?.kill()
+
+		const tl = gsap.timeline()
+		tl.to(previewEl, {
+			autoAlpha: 0,
+			duration: 0.18,
+			ease: 'power2.out',
+			onComplete: () => {
+				desktopPreviewImageRef.current = nextImage
+				setDesktopPreviewImage(nextImage)
+			}
+		})
+		tl.to(previewEl, {
+			autoAlpha: 1,
+			duration: 0.24,
+			ease: 'power2.out'
+		})
+
+		desktopPreviewAnimationRef.current = tl
+	}
 
 	useLayoutEffect(() => {
 		if (!containerRef.current) return
@@ -146,6 +184,12 @@ const OurCalculation = () => {
 		return () => ctx.revert()
 	}, [])
 
+	useLayoutEffect(() => {
+		return () => {
+			desktopPreviewAnimationRef.current?.kill()
+		}
+	}, [])
+
 	return (
 		<div
 			id='about'
@@ -198,9 +242,9 @@ const OurCalculation = () => {
 			</div>
 
 			<div ref={desktopCardsRef} className='grid md:grid-cols-2 gap-5'>
-				<div className='relative hidden md:flex'>
+				<div ref={desktopPreviewRef} className='relative hidden md:flex'>
 					<Image
-						src='/images/home.png'
+						src={desktopPreviewImage}
 						alt='Our Calculation'
 						className='rounded-10'
 						fill
@@ -212,7 +256,11 @@ const OurCalculation = () => {
 					{cardData.map((item, idx) => (
 						<div
 							key={item.id}
-							className='flex flex-col items-center justify-center gap-2.5 aspect-square border hover:bg-secondary-blue/25 transition-all duration-200 border-[#d8d8d8] rounded-[10px] p-4'
+							className='flex cursor-pointer flex-col items-center justify-center gap-2.5 aspect-square border hover:bg-secondary-blue/25 transition-all duration-200 border-[#d8d8d8] rounded-[10px] p-4'
+							onMouseEnter={() => changeDesktopPreviewImage(item.desktop)}
+							onMouseLeave={() =>
+								changeDesktopPreviewImage(defaultDesktopPreview)
+							}
 						>
 							<HaasGroteskText className='text-[55px]'>
 								<span

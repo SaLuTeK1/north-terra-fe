@@ -315,7 +315,6 @@ const MainPage = () => {
 		<main className={'h-full'}>
 			<Introduction />
 			<OurCalculation />
-
 			<OurServices />
 			<NotableProjects projects={mockProjects} />
 			<div className={'container'}>
