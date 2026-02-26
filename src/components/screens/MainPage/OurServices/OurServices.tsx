@@ -190,6 +190,7 @@ const OurServices = () => {
 
 	return (
 		<div
+			id={'services'}
 			ref={containerRef}
 			className={
 				'mx-[20px] lg:mx-auto flex flex-col  my-[50px] md:my-[100px] max-w-[1380px] '
@@ -236,14 +237,12 @@ const OurServices = () => {
 								</div>
 							</AccordionTrigger>
 							<AccordionContent className='flex '>
-								<span className='flex font-grotesk md:md:w-[65%] text-[14px] text-maingrey md:text-[22px]'>
-									{service.description}
-								</span>
+								<span dangerouslySetInnerHTML={{__html:service.description}} className='pr-8 font-grotesk md:md:w-[65%] text-[14px] text-maingrey md:text-[22px]'/>
 								<div
 									ref={el => {
 										imageSlotRefs.current[String(service.id)] = el
 									}}
-									className={'relative aspect-square w-[300px]'}
+									className={'relative rounded-10 overflow-hidden aspect-square w-[300px]'}
 								>
 									<Image
 										src={service.image}

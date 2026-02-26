@@ -103,21 +103,21 @@ export const cardData = [
 		title: '35',
 		description: 'Years Of Experience',
 		image: '/images/OurCalculation/35.png',
-		desktop: '/images/OurCalculation/desktop-2.jpg'
+		desktop: '/images/OurCalculation/desktop-2.png'
 	},
 	{
 		id: '3',
 		title: '75+',
 		description: 'Heavy Equipment',
 		image: '/images/OurCalculation/75.png',
-		desktop: '/images/OurCalculation/1000+.png'
+		desktop: '/images/OurCalculation/desktop-3.jpg'
 	},
 	{
 		id: '4',
 		title: '52',
 		description: 'Field Experts',
 		image: '/images/OurCalculation/52.png',
-		desktop: '/images/OurCalculation/52.png'
+		desktop: '/images/OurCalculation/desktop-4.jpg'
 	}
 ]
 
@@ -125,37 +125,69 @@ export const ourServices = [
 	{
 		id: '1',
 		title: 'Pre-Construction Planning',
-		image: '/images/OurCalculation/desktop-1.jpg',
-		description:
-			'Every successful project begins with thorough site analysis, early-stage planning, and disciplined coordination. We review site conditions, drawings, and sequencing requirements to ensure earthworks are executed efficiently, safely, and in alignment with the overall construction schedule'
+		image: '/images/OurServices/1.jpg',
+		description: `
+			Every successful project begins with thorough 
+			<span class="text-main-blue">site analysis</span>, 
+			<span class="text-main-blue">early-stage planning</span>, and 
+			<span class="text-main-blue">disciplined coordination</span>. 
+			We review site conditions, drawings, and sequencing requirements to ensure 
+			<span class="text-main-blue">earthworks are executed efficiently, safely, and in alignment with the overall construction schedule</span>.
+		`
 	},
 	{
 		id: '2',
-		title: 'Bulk Excavation & Cut',
-		image: '/images/OurCalculation/35.png',
-		description:
-			'We perform high-volume excavation, cut and fill balancing, and mass material movement to establish design elevations across the site. Our approach focuses on controlled sequencing, production efficiency, and maintaining stable working conditions throughout all phases of excavation.'
+		title: 'Bulk Excavation',
+		image: '/images/OurServices/2.jpg',
+		description: `
+			We perform <span class="text-main-blue">high-volume excavation</span>, 
+			<span class="text-main-blue">cut and fill balancing</span>, and mass material movement to establish design elevations across the site. 
+			Our approach focuses on 
+			<span class="text-main-blue">controlled sequencing</span>, 
+			<span class="text-main-blue">production efficiency</span>, 
+			and maintaining stable working conditions throughout all phases of excavation.
+		`
 	},
 	{
 		id: '3',
 		title: 'Foundation & Detailed Excavation',
-		image: '/images/OurCalculation/52.png',
-		description:
-			'Precise excavation is critical to long-term structural performance. We deliver detailed footing excavation, raft slab preparation, and excavation around live utilities, maintaining strict tolerances and continuous coordination with engineering and construction teams.'
+		image: '/images/OurServices/3.jpg',
+		description: `
+			Precise excavation is critical to long-term structural performance. 
+			We deliver detailed 
+			<span class="text-main-blue">footing excavation</span>, 
+			<span class="text-main-blue">raft slab preparation</span>, and 
+			<span class="text-main-blue">excavation around live utilities</span>, 
+			maintaining strict tolerances and continuous coordination with engineering and construction teams.
+		`
 	},
 	{
 		id: '4',
 		title: 'Backfilling & Site Preparation',
-		image: '/images/OurCalculation/75.png',
-		description:
-			'Following structural works, we complete engineered backfilling and site preparation to restore design elevations and working surfaces. This stage focuses on proper compaction, surface stability, and preparing the site for slab-on-grade construction and subsequent trades.'
+		image: '/images/OurServices/4.jpg',
+		description: `
+			Following structural works, we complete 
+			<span class="text-main-blue">engineered backfilling and site preparation</span> 
+			to restore design elevations and working surfaces. 
+			This stage focuses on 
+			<span class="text-main-blue">proper compaction</span>, 
+			<span class="text-main-blue">surface stability</span>, 
+			and preparing the site for slab-on-grade construction and subsequent trades.
+		`
 	},
 	{
 		id: '5',
 		title: 'Final Grading & Drainage Control',
-		image: '/images/OurCalculation/1000+.png',
-		description:
-			'Final grading brings the site to its finished form through accurate surface shaping and elevation control. This stage focuses on fine grading, drainage control, and managing surface water to support long-term site performance and prepare the area for paving, landscaping, or vertical construction.'
+		image: '/images/intro-2.jpg',
+		description: `
+			Final grading brings the site to its finished form through accurate surface shaping and elevation control. 
+			This stage focuses on 
+			<span class="text-main-blue">fine grading</span>, 
+			<span class="text-main-blue">drainage control</span>, 
+			and <span class="text-main-blue">managing surface water</span> 
+			to support long-term site performance and prepare the area for 
+			<span class="text-main-blue">paving, landscaping, or vertical construction</span>.
+		`
 	}
 ]
 
