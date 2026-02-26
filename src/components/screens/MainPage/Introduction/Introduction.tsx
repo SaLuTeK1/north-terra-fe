@@ -85,7 +85,7 @@ const Introduction = () => {
 					className="absolute z-10 top-[40%] -translate-y-1/2 lg:top-[200px] lg:translate-y-0 w-full"
 				>
 					<div className={'container'}>
-						<div className='text-white h-full flex flex-col items-start justify-center'>
+						<div className='text-white h-full items-center md:items-start flex flex-col justify-center'>
 							<div
 								ref={el => {
 									textBlockRefs.current[0] = el
@@ -169,10 +169,10 @@ const Introduction = () => {
 								ref={el => {
 									textBlockRefs.current[2] = el
 								}}
-								className='mt-4 font-grotesk2! text-[32px] leading-[36px] lg:text-[64px] lg:leading-[80px] w-full '
+								className='mt-4 font-grotesk2! text-center lg:text-start text-[32px] leading-[36px] lg:text-[64px] lg:leading-[80px] w-full '
 							>
 								Excavation, Grading & <br/> Remediation Services for{' '}
-								<br />
+								<br className={'hidden md:flex'}/>
 								All Scales of Development
 							</span>
 							<Button
