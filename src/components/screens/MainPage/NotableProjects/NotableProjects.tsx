@@ -109,6 +109,7 @@ export default function NotableProjects({
 
 	return (
 		<section
+			id={'projects'}
 			ref={sectionRef}
 			className='mx-4 md:mx-auto my-[50px] md:my-[100px] max-w-[1380px]'
 		>

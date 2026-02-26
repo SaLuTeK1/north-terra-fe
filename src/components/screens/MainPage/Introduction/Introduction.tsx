@@ -1,8 +1,21 @@
-'use client'
+'use client';
 
-import { gsap } from 'gsap'
-import Image from 'next/image'
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { gsap } from 'gsap';
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+
+
+
+import { Button } from '@/components/ui/button';
+
+
+
+import PenIcon from '@/assets/icons/PenIcon';
+
+
+
+
 
 const homeImages = [
 	'/images/home-v2.jpg',
@@ -12,6 +25,7 @@ const homeImages = [
 
 const Introduction = () => {
 	const [activeIndex, setActiveIndex] = useState(0)
+	const router = useRouter()
 	const rootRef = useRef<HTMLDivElement | null>(null)
 	const textOverlayRef = useRef<HTMLDivElement | null>(null)
 	const textBlockRefs = useRef<(HTMLDivElement | HTMLSpanElement | null)[]>([])
@@ -68,7 +82,7 @@ const Introduction = () => {
 				{/* Текст поверх відео */}
 				<div
 					ref={textOverlayRef}
-					className={'absolute z-10 top-[200px] w-full'}
+					className="absolute z-10 top-[40%] -translate-y-1/2 lg:top-[200px] lg:translate-y-0 w-full"
 				>
 					<div className={'container'}>
 						<div className='text-white h-full flex flex-col items-start justify-center'>
@@ -155,12 +169,30 @@ const Introduction = () => {
 								ref={el => {
 									textBlockRefs.current[2] = el
 								}}
-								className='mt-4 font-grotesk2! text-[32px] lg:text-[64px] 3xl:text-[5vw] w-full '
+								className='mt-4 font-grotesk2! text-[32px] leading-[36px] lg:text-[64px] lg:leading-[80px] w-full '
 							>
 								Excavation, Grading & <br/> Remediation Services for{' '}
 								<br />
 								All Scales of Development
 							</span>
+							<Button
+								onClick={() => {
+									router.push('/lets-talk')
+								}}
+								size={'none'}
+								className={'mt-6 md:mt-[50px] text-white bg-[#CED4DA]/40 py-3.5 px-[78px] gap-7'}
+							>
+								<span
+									className={
+										'text-[36px] leading-[41px] h-fit!'
+									}
+								>
+									Let&#39;s Talk
+								</span>
+								<span className={'text-white'}>
+									<PenIcon size={40} />
+								</span>
+							</Button>
 						</div>
 					</div>
 				</div>

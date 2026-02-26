@@ -96,28 +96,7 @@ export const metadata: Metadata = {
 	icons: {
 		icon: [
 			{ url: '/icons/favicon.svg', type: 'image/svg+xml', sizes: 'any' },
-			{
-				url: '/icons/favicon-32x32.ico',
-				sizes: '32x32',
-				type: 'image/x-icon'
-			}
 		],
-		shortcut: '/icons/favicon-32x32.ico',
-		apple: [
-			{
-				url: '/icons/favicon-180x180.ico',
-				sizes: '180x180',
-				type: 'image/x-icon'
-			}
-		],
-		other: [
-			{
-				rel: 'icon',
-				url: '/icons/favicon-512x512.ico',
-				sizes: '512x512',
-				type: 'image/x-icon'
-			}
-		]
 	},
 	robots: { index: true, follow: true, nocache: false }
 }

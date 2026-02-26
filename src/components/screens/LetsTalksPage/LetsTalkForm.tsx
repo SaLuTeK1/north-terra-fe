@@ -52,7 +52,7 @@ const FIELDS: Array<{
 	{
 		name: 'fullName',
 		label: 'Full Name',
-		placeholder: 'John Doe',
+		placeholder: 'Full Name',
 		required: true
 	},
 	{
