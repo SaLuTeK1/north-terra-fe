@@ -180,7 +180,7 @@ const Introduction = () => {
 									router.push('/lets-talk')
 								}}
 								size={'none'}
-								className={'mt-6 md:mt-[50px] text-white bg-[#CED4DA]/40 py-3.5 px-[78px] gap-7'}
+								className={'mt-6 md:mt-[50px] w-full lg:w-auto text-white bg-[#CED4DA]/40 py-3.5 px-[78px] gap-7'}
 							>
 								<span
 									className={
