@@ -138,10 +138,10 @@ export default function RootLayout({
 	children: React.ReactNode
 }) {
 	return (
-		<html lang='en'>
+		<html lang='en' className={'scroll-smooth'}>
 			<body
 				id='app-scroll'
-				className={` ${grotesk.variable}  ${grotesk2.variable} antialiased`}
+				className={` ${grotesk.variable}  ${grotesk2.variable} antialiased `}
 			>
 				{GA_ID && (
 					<>

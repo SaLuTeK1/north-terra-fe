@@ -14,6 +14,7 @@ import {
 import { useGsapAccordionIntro } from '@/hooks/animations/useGsapAccordionIntro'
 
 import { ourServices } from '@/configs/db'
+import WhiteUnfilledLogo from '@/assets/icons/WhiteUnfilledLogo'
 
 const OurServices = () => {
 	const containerRef = useGsapAccordionIntro({
@@ -236,13 +237,14 @@ const OurServices = () => {
 									</span>
 								</div>
 							</AccordionTrigger>
-							<AccordionContent className='flex '>
-								<span dangerouslySetInnerHTML={{__html:service.description}} className='pr-8 font-grotesk md:md:w-[65%] text-[14px] text-maingrey md:text-[22px]'/>
+							<AccordionContent className='flex flex-col relative lg:flex-row items-end lg:items-start px-5'>
+								<WhiteUnfilledLogo className={'absolute bottom-5 left-5'}/>
+								<span dangerouslySetInnerHTML={{__html:service.description}} className='lg:pr-8 font-grotesk md:md:w-[65%] text-[14px] text-maingrey md:text-[22px]'/>
 								<div
 									ref={el => {
 										imageSlotRefs.current[String(service.id)] = el
 									}}
-									className={'relative rounded-10 overflow-hidden aspect-square w-[300px]'}
+									className={'relative rounded-10 overflow-hidden aspect-[169/120] lg:aspect-square w-[169px] lg:w-[300px]'}
 								>
 									<Image
 										src={service.image}

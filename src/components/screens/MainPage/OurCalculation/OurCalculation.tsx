@@ -317,7 +317,7 @@ const OurCalculation = () => {
 											: 'right-[18px]'
 									].join(' ')}
 								>
-									<span className='text-[32px] leading-[38px] text-main-blue'>
+									<span className='text-[28px] leading-[32px] text-main-blue'>
 										<span
 											style={{ fontWeight: 500 }}
 											ref={el => {
@@ -327,7 +327,7 @@ const OurCalculation = () => {
 										/>
 									</span>
 
-									<span className='text-[16px] leading-[18px]'>
+									<span className='text-[12px] leading-[18px]'>
 										{item.description}
 									</span>
 								</div>

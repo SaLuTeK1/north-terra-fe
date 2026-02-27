@@ -1,99 +1,8 @@
-import Location from '@/assets/images/project1.png';
-
-
-
-
-
 //our equip
-export const ourEquip = [
-	{
-		id: 1,
-		name: 'caterpillar',
-		video: 'videos/OurEquipment/Caterpillar.webm',
-		image: '/images/OurEquip/Caterpillar.png'
-	},
-	{
-		id: 2,
-		name: 'komatsu',
-		video: 'videos/OurEquipment/Kamatsu.webm',
-		image: '/images/OurEquip/komatsu.png'
-	},
-	{
-		id: 3,
-		name: 'volvo',
-		video: 'videos/OurEquipment/Volvo.webm',
-		image: '/images/OurEquip/volvo.png'
-	},
-	{
-		id: 4,
-		name: 'johndeere',
-		video: 'videos/OurEquipment/JohnDeere.webm',
-		image: '/images/OurEquip/johndeere.png'
-	},
-	{
-		id: 5,
-		name: 'topcon',
-		video: 'videos/OurEquipment/Topcon.webm',
-		image: '/images/OurEquip/topcon.png'
-	},
-	{
-		id: 6,
-		name: 'agtech',
-		video: 'videos/OurEquipment/Agtek.webm',
-		image: '/images/OurEquip/Agtek.png'
-	}
-]
-
-export const ourValues = [
-	{
-		id: 1,
-		video: 'videos/OurValues/Integrity.webm',
-		image: '/images/OurValues/Integrity.png',
-		name: 'Integrity',
-		description: 'Honest work, clear communication, no shortcuts'
-	},
-	{
-		id: 2,
-		video: 'videos/OurValues/Precision.webm',
-		image: '/images/OurValues/Precision.png',
-		name: 'Precision',
-		description: 'Attention to detail at every stage'
-	},
-	{
-		id: 3,
-		video: 'videos/OurValues/Teamwork.webm',
-		image: '/images/OurValues/Teamwork.png',
-		name: 'Teamwork',
-		description: 'Collaboration drives every project’s success'
-	},
-	{
-		id: 4,
-		video: 'videos/OurValues/Excellence.webm',
-		image: '/images/OurValues/Excellence.png',
-		name: 'Excellence',
-		description: 'Smart planning, smooth execution, zero waste'
-	},
-	{
-		id: 5,
-		video: 'videos/OurValues/Discipline.webm',
-		image: '/images/OurValues/Discipline.png',
-		name: 'Discipline',
-		description: 'Precision, clarity, and high standards—always'
-	},
-	{
-		id: 6,
-		video: 'videos/OurValues/Efficiency.webm',
-		image: '/images/OurValues/Efficiency.png',
-		name: 'Efficiency',
-		description:
-			'Order, responsibility, and steady execution define our daily work'
-	}
-]
-
 export const cardData = [
 	{
 		id: '1',
-		title: '1000+',
+		title: '250+',
 		description: 'Completed Projects',
 		image: '/images/OurCalculation/1000+.png',
 		desktop: '/images/OurCalculation/desktop-1.jpg'
@@ -107,14 +16,14 @@ export const cardData = [
 	},
 	{
 		id: '3',
-		title: '75+',
+		title: '70+',
 		description: 'Heavy Equipment',
 		image: '/images/OurCalculation/75.png',
 		desktop: '/images/OurCalculation/desktop-3.jpg'
 	},
 	{
 		id: '4',
-		title: '52',
+		title: '50',
 		description: 'Field Experts',
 		image: '/images/OurCalculation/52.png',
 		desktop: '/images/OurCalculation/desktop-4.jpg'
@@ -188,25 +97,6 @@ export const ourServices = [
 			to support long-term site performance and prepare the area for 
 			<span class="text-main-blue">paving, landscaping, or vertical construction</span>.
 		`
-	}
-]
-
-export const footerSections = [
-	{
-		title: 'Career',
-		link: '/careers'
-	},
-	{
-		title: 'Our Services',
-		link: '/services'
-	},
-	{
-		title: 'Our Cases',
-		link: '/projects'
-	},
-	{
-		title: 'Contact us',
-		link: '/lets-talk'
 	}
 ]
 

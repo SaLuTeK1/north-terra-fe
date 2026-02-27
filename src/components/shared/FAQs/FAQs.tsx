@@ -118,6 +118,7 @@ const FaQs: FC = () => {
 
 	return (
 		<div
+			id='faqs'
 			ref={containerRef}
 			className={
 				'mx-4 md:mx-auto my-[50px] md:my-[100px] flex flex-col max-w-[1380px]'

@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils';
 
 
 const buttonVariants = cva(
-	'inline-flex items-center justify-center gap-4 whitespace-nowrap rounded-[10px] text-[16px] transition disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:border-ring aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive',
+	'inline-flex items-center justify-center gap-4 whitespace-nowrap rounded-[5px] md:rounded-[10px] text-[16px] transition disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:border-ring aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive',
 	{
 		variants: {
 			variant: {

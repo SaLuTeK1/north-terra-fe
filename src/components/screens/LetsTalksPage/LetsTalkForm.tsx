@@ -256,7 +256,7 @@ const LetsTalkForm: FC = () => {
 				<Button
 					type='submit'
 					disabled={isSubmitting || isPending}
-					className='w-full flex items-center justify-center gap-2 capitalize text-[30px] leading-[34px]'
+					className='w-full flex items-center justify-center gap-2 capitalize text-[18px] md:text-[30px] leading-[21px] md:leading-[34px]'
 				>
 					{isSubmitting || isPending ? (
 						<>
