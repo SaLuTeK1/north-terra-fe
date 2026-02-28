@@ -135,7 +135,7 @@ const OurCalculation = () => {
 			})
 
 			// 1) Лінії (вертикальна, потім горизонтальна)
-			tl.to(topLineRef.current, { scaleY: 1, duration: 0.45 }, 0)
+			tl.to(topLineRef.current, { scaleY: 1, duration: 0.3 }, 0)
 
 			// 2) Промальовка SVG
 			if (path) {
@@ -144,14 +144,14 @@ const OurCalculation = () => {
 					{
 						strokeDashoffset: 0,
 						strokeOpacity: 0.25,
-						duration: 1,
+						duration: 0.45,
 						ease: 'power1.inOut'
 					},
 					0.45
 				)
 			}
 
-			tl.to(bottomLineRef.current, { scaleX: 1, duration: 0.45 }, 1.35)
+			tl.to(bottomLineRef.current, { scaleX: 1, duration: 0.45 }, 1)
 			tl.to(
 				headingRef.current,
 				{ autoAlpha: 1, y: 0, duration: 0.4 },
@@ -274,7 +274,7 @@ const OurCalculation = () => {
 						return (
 							<div
 								key={item.id}
-								className={`flex cursor-pointer flex-col items-center justify-center gap-2.5 aspect-square border hover:bg-secondary-blue/25 transition-all duration-200 border-[#d8d8d8] rounded-[10px] p-4 ${isActiveCard ? 'bg-secondary-blue/25' : ''}`}
+								className={`flex h-full cursor-pointer flex-col items-center justify-center gap-2.5 aspect-square border hover:bg-secondary-blue/25 transition-all duration-200 border-[#d8d8d8] rounded-[10px] p-4 ${isActiveCard ? 'bg-secondary-blue/25' : ''}`}
 								onMouseEnter={() => {
 									setHoveredDesktopCardIdx(idx)
 									changeDesktopPreviewImage(item.desktop)
@@ -311,13 +311,13 @@ const OurCalculation = () => {
 							>
 								<div
 									className={[
-										'absolute top-2.5 flex flex-col items-center',
+										'absolute gap-2.5 top-2.5 flex flex-col items-center',
 										isEvenHuman
 											? 'left-[18px]'
 											: 'right-[18px]'
 									].join(' ')}
 								>
-									<span className='text-[28px] leading-[32px] text-main-blue'>
+									<span className='text-[10vw] leading-none text-main-blue'>
 										<span
 											style={{ fontWeight: 500 }}
 											ref={el => {
@@ -327,7 +327,7 @@ const OurCalculation = () => {
 										/>
 									</span>
 
-									<span className='text-[12px] leading-[18px]'>
+									<span className='text-[4vw] leading-none'>
 										{item.description}
 									</span>
 								</div>

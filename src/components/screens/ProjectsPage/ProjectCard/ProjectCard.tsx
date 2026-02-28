@@ -30,8 +30,8 @@ const ProjectCard = ({
 				/>
 			</div>
 
-			<div className='flex flex-col gap-2.5 py-3'>
-				<HaasGroteskText className='text-[40px]'>
+			<div className='flex flex-col justify-between py-3'>
+				<HaasGroteskText className='text-[32px] leading-[36px] lg:text-[40px] lg:leading-[48px]'>
 					{name}
 				</HaasGroteskText>
 				<span className='text-[22px] '>{area.location}</span>

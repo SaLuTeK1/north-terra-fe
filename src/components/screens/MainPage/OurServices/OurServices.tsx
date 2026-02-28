@@ -10,15 +10,20 @@ import {
 	AccordionItem,
 	AccordionTrigger
 } from '@/components/ui/accordion'
-
 import { useGsapAccordionIntro } from '@/hooks/animations/useGsapAccordionIntro'
 
-import { ourServices } from '@/configs/db'
 import WhiteUnfilledLogo from '@/assets/icons/WhiteUnfilledLogo'
 
+import { ourServices } from '@/configs/db'
+
 const OurServices = () => {
+	const topLineRef = useRef<HTMLDivElement | null>(null)
+	const bottomLineRef = useRef<HTMLDivElement | null>(null)
 	const containerRef = useGsapAccordionIntro({
-		titleSelector: '.our-services-title'
+		titleSelector: '.our-services-title',
+		animateLines: true,
+		topLineRef,
+		bottomLineRef
 	})
 	const [openItems, setOpenItems] = useState<string[]>([])
 	const [settlingImageId, setSettlingImageId] = useState<string | null>(null)
@@ -40,11 +45,16 @@ const OurServices = () => {
 
 	const canUseHoverPreview = () => {
 		if (typeof window === 'undefined') return false
-		return window.matchMedia('(min-width: 768px) and (hover: hover)').matches
+		return window.matchMedia('(min-width: 768px) and (hover: hover)')
+			.matches
 	}
 
 	const movePreviewToCursor = (clientX: number, clientY: number) => {
-		if (!quickXRef.current || !quickYRef.current || typeof window === 'undefined')
+		if (
+			!quickXRef.current ||
+			!quickYRef.current ||
+			typeof window === 'undefined'
+		)
 			return
 
 		const offsetX = 24
@@ -194,9 +204,21 @@ const OurServices = () => {
 			id={'services'}
 			ref={containerRef}
 			className={
-				'mx-[20px] lg:mx-auto flex flex-col  my-[50px] md:my-[100px] max-w-[1380px] '
+				'mx-[20px] relative lg:mx-auto flex flex-col  my-[50px] md:my-[100px] max-w-[1380px] '
 			}
 		>
+			<div
+				ref={topLineRef}
+				className={
+					'hidden lg:block absolute left-[415px] -top-[75px] w-[3px] h-[70px] bg-secondary-blue/25'
+				}
+			/>
+			<div
+				ref={bottomLineRef}
+				className={
+					'hidden lg:block absolute left-[415px] top-[90px] w-[3px] h-[60px] bg-secondary-blue/25'
+				}
+			/>
 			<span className='our-services-title lg:text-[55px] font-grotesk text-[40px] uppercase mb-6 md:mb-[50px] md:pl-[232px]'>
 				Our Services
 			</span>
@@ -217,10 +239,17 @@ const OurServices = () => {
 							<AccordionTrigger
 								className='flex flex-row items-center '
 								onMouseEnter={event =>
-									showHoverPreview(service, event.clientX, event.clientY)
+									showHoverPreview(
+										service,
+										event.clientX,
+										event.clientY
+									)
 								}
 								onMouseMove={event =>
-									movePreviewToCursor(event.clientX, event.clientY)
+									movePreviewToCursor(
+										event.clientX,
+										event.clientY
+									)
 								}
 								onMouseLeave={() => {
 									if (!pendingSettleIdRef.current) {
@@ -238,20 +267,32 @@ const OurServices = () => {
 								</div>
 							</AccordionTrigger>
 							<AccordionContent className='flex flex-col relative lg:flex-row items-end lg:items-start px-5'>
-								<WhiteUnfilledLogo className={'absolute bottom-5 left-5'}/>
-								<span dangerouslySetInnerHTML={{__html:service.description}} className='lg:pr-8 font-grotesk md:md:w-[65%] text-[14px] text-maingrey md:text-[22px]'/>
+								<WhiteUnfilledLogo
+									className={'absolute bottom-5 left-5'}
+								/>
+								<span
+									dangerouslySetInnerHTML={{
+										__html: service.description
+									}}
+									className='lg:pr-8 font-grotesk md:md:w-[65%] text-[14px] text-maingrey md:text-[22px]'
+								/>
 								<div
 									ref={el => {
-										imageSlotRefs.current[String(service.id)] = el
+										imageSlotRefs.current[
+											String(service.id)
+										] = el
 									}}
-									className={'relative rounded-10 overflow-hidden aspect-[169/120] lg:aspect-square w-[169px] lg:w-[300px]'}
+									className={
+										'relative rounded-10 overflow-hidden aspect-[169/120] lg:aspect-square w-[169px] lg:w-[300px]'
+									}
 								>
 									<Image
 										src={service.image}
 										alt={service.title}
 										fill
 										className={`object-cover transition-opacity duration-200 ${
-											settlingImageId === String(service.id)
+											settlingImageId ===
+											String(service.id)
 												? 'opacity-0'
 												: 'opacity-100'
 										}`}

@@ -1,20 +1,31 @@
-'use client'
+'use client';
 
-import { FC } from 'react'
+import React, { FC, useRef } from 'react';
 
-import {
-	Accordion,
-	AccordionContent,
-	AccordionItem,
-	AccordionTrigger
-} from '@/components/ui/accordion'
-import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
-import { useGsapAccordionIntro } from '@/hooks/animations/useGsapAccordionIntro'
+
+
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { HaasGroteskText } from '@/components/ui/haas-grotesk-text';
+
+
+
+import { useGsapAccordionIntro } from '@/hooks/animations/useGsapAccordionIntro';
+
+
+
+
 
 const FaQs: FC = () => {
+	const topLineRef = useRef<HTMLDivElement | null>(null)
+	const bottomLineRef = useRef<HTMLDivElement | null>(null)
+
 	const containerRef = useGsapAccordionIntro({
-		titleSelector: '.faqs-title'
+		titleSelector: '.faqs-title',
+		animateLines: true,
+		topLineRef,
+		bottomLineRef
 	})
+
 
 	const faqsSection = [
 		{
@@ -121,9 +132,21 @@ const FaQs: FC = () => {
 			id='faqs'
 			ref={containerRef}
 			className={
-				'mx-4 md:mx-auto my-[50px] md:my-[100px] flex flex-col max-w-[1380px]'
+				'mx-4 md:mx-auto relative my-[50px] md:my-[100px] flex flex-col max-w-[1380px]'
 			}
 		>
+			<div
+				ref={topLineRef}
+				className={
+					'hidden lg:block absolute left-[415px] -top-[75px] w-[3px] h-[70px] bg-secondary-blue/25'
+				}
+			/>
+			<div
+				ref={bottomLineRef}
+				className={
+					'hidden lg:block absolute left-[415px] top-[170px] w-[3px] h-[60px] bg-secondary-blue/25'
+				}
+			/>
 			<span
 				className={
 					'faqs-title lg:text-[55px] font-grotesk text-[40px] md:pl-[232px] uppercase'

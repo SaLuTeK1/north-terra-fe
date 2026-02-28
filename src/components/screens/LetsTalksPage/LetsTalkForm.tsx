@@ -1,23 +1,31 @@
 'use client'
 
-import React, { FC, useMemo, useState } from 'react'
-import Link from 'next/link'
-import { useForm, Controller, SubmitHandler } from 'react-hook-form'
-import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation } from '@tanstack/react-query'
 import { AxiosError } from 'axios'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Image from 'next/image'
+import Link from 'next/link'
+import React, { FC, useMemo, useRef, useState } from 'react'
+import { Controller, SubmitHandler, useForm } from 'react-hook-form'
+import { z } from 'zod'
 
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 
+import { useGsapLetsTalkBuild } from '@/hooks/animations/useLetsTalkBuild'
+import { useIsMobile } from '@/hooks/useIsMobile'
+
 import { contactsService } from '@/services/contacts.service'
-import { ITalk } from '@/shared/interfaces/lets-talk.interface'
 
 import { EmailIcon } from '@/assets/icons/EmailIcon'
 import { InstagramIcon } from '@/assets/icons/InstagramIcon'
 import { PhoneIcon } from '@/assets/icons/PhoneIcon'
-import { useIsMobile } from '@/hooks/useIsMobile'
+
+import { ITalk } from '@/shared/interfaces/lets-talk.interface'
+
+gsap.registerPlugin(ScrollTrigger)
 
 // ✅ helper: optional string, but if not empty -> validate min length
 const optionalText = (min = 2, message = 'Too short') =>
@@ -89,6 +97,18 @@ const LetsTalkForm: FC = () => {
 	const [isSuccess, setIsSuccess] = useState(false)
 	const isMobile = useIsMobile()
 	const [error, setError] = useState<string | null>(null)
+	const containerRef = useRef<HTMLDivElement | null>(null)
+	const sectionRef = useRef<HTMLDivElement | null>(null)
+	const formRef = useRef<HTMLFormElement | null>(null)
+
+	useGsapLetsTalkBuild(containerRef, sectionRef, formRef, {
+		start: 'top 78%',
+		sectionX: 90,
+		formX: 90,
+		sectionDuration: 0.7,
+		formDuration: 0.6,
+		fieldsStagger: 0.06
+	})
 
 	const defaultValues = useMemo<LetsTalkValues>(
 		() => ({
@@ -127,7 +147,8 @@ const LetsTalkForm: FC = () => {
 		onError: mutationError => {
 			const message =
 				mutationError instanceof AxiosError
-					? (mutationError.response?.data?.message ?? mutationError.message)
+					? (mutationError.response?.data?.message ??
+						mutationError.message)
 					: 'Failed to submit form'
 
 			setError(message)
@@ -142,17 +163,22 @@ const LetsTalkForm: FC = () => {
 	}
 
 	return (
-		<div className='flex flex-col lg:flex-row bg-white rounded-[9px] p-[5px] lg:p-0 overflow-hidden border border-grey'>
-			<section className='flex flex-col bg-secondary-blue/25 rounded-[5px] lg:rounded-none py-[5px] px-8 lg:p-9 lg:w-max'>
+		<div
+			ref={containerRef}
+			className='flex flex-col lg:flex-row overflow-hidden bg-white lg:border-none border border-grey rounded-[9px] p-[5px] lg:p-0 '
+		>
+			<section
+				ref={sectionRef}
+				className='relative flex flex-col bg-secondary-blue/25 lg:border border-r-0 border-none border-grey rounded-[5px] lg:rounded-none py-[5px] px-8 lg:p-9 lg:w-max'
+			>
 				<div className='flex flex-col gap-10'>
 					<div className='flex flex-col gap-1 lg:gap-2'>
-						<span
-							className='text-[32px] text-center lg:text-start lg:text-[44px] lg:font-medium font-grotesk leading-[37px] lg:leading-[52px]'
-						>
+						<span className='text-[32px] text-center lg:text-start lg:text-[44px] lg:font-medium font-grotesk leading-[37px] lg:leading-[52px]'>
 							Contact Information
 						</span>
 						<span className='font-grotesk text-[12px] text-center lg:text-start lg:text-[22px] text-text-light-grey leading-[14px] lg:leading-[25px]'>
-							We’re happy to answer your questions and help you get started!
+							We’re happy to answer your questions and help you
+							get started!
 						</span>
 					</div>
 
@@ -163,9 +189,11 @@ const LetsTalkForm: FC = () => {
 							href='mailto:info@northterra.ca'
 						>
 							<span className='bg-white rounded-full p-[9px] lg:p-3 text-light-main-blue'>
-								<EmailIcon size={isMobile? 18 :30} />
+								<EmailIcon size={isMobile ? 18 : 30} />
 							</span>
-							<span className='font-grotesk text-[18px] leading-[21px] lg:leading-none lg:text-[22px]'>info@northterra.ca</span>
+							<span className='font-grotesk text-[18px] leading-[21px] lg:leading-none lg:text-[22px]'>
+								info@northterra.ca
+							</span>
 						</Link>
 
 						<Link
@@ -174,9 +202,11 @@ const LetsTalkForm: FC = () => {
 							href='tel:+19057609895'
 						>
 							<span className='bg-white rounded-full p-3 lg:p-3 text-light-main-blue'>
-								<PhoneIcon size={isMobile? 14 :30} />
+								<PhoneIcon size={isMobile ? 14 : 30} />
 							</span>
-							<span className='font-grotesk text-[18px] leading-[34px] lg:leading-none lg:text-[22px]'>Office: (905) 760-9895</span>
+							<span className='font-grotesk text-[18px] leading-[34px] lg:leading-none lg:text-[22px]'>
+								Office: (905) 760-9895
+							</span>
 						</Link>
 
 						<Link
@@ -185,15 +215,35 @@ const LetsTalkForm: FC = () => {
 							href='https://www.instagram.com/northterraconstruction/profilecard/?igsh=ZWVqbmp5dmd5YnMw'
 						>
 							<span className='bg-white rounded-full p-[9px] lg:p-3 text-light-main-blue'>
-								<InstagramIcon size={isMobile? 18 :30} />
+								<InstagramIcon size={isMobile ? 18 : 30} />
 							</span>
-							<span className='font-grotesk text-[18px] leading-[34px] lg:leading-none lg:text-[22px]'>Instagram</span>
+							<span className='font-grotesk text-[18px] leading-[34px] lg:leading-none lg:text-[22px]'>
+								Instagram
+							</span>
 						</Link>
 					</div>
 				</div>
+				<div
+					className={
+						'absolute bottom-0 right-5 aspect-square w-[120px] lg:w-[220px]'
+					}
+				>
+					<Image
+						src={'/icons/excavate.svg'}
+						alt={'excavate'}
+						style={{
+							objectFit: 'contain'
+						}}
+						fill
+					/>
+				</div>
 			</section>
 
-			<form onSubmit={handleSubmit(submit)} className='flex flex-col lg:w-[76.564%] pt-2.5 pb-5 lg:py-[54px] px-[15px] lg:px-6'>
+			<form
+				ref={formRef}
+				onSubmit={handleSubmit(submit)}
+				className='flex border-white lg:border-[#D8D8D8] border lg:border-l-0 rounded-[9px]   flex-col lg:w-[76.564%] pt-2.5 pb-5 lg:py-[54px] px-[15px] lg:px-6'
+			>
 				<div className='grid grid-cols-1 lg:grid-cols-2 gap-x-[100px] gap-y-2.5 lg:gap-y-9 pb-2.5 lg:pb-9 overflow-auto'>
 					{/* Success */}
 					{isSuccess && (
@@ -225,7 +275,9 @@ const LetsTalkForm: FC = () => {
 								)}
 							/>
 							{errors[f.name]?.message && (
-								<p className='text-red-400 text-sm'>{String(errors[f.name]?.message)}</p>
+								<p className='text-red-400 text-sm'>
+									{String(errors[f.name]?.message)}
+								</p>
 							)}
 						</div>
 					))}
@@ -247,7 +299,9 @@ const LetsTalkForm: FC = () => {
 								)}
 							/>
 							{errors[f.name]?.message && (
-								<p className='text-red-400 text-sm'>{String(errors[f.name]?.message)}</p>
+								<p className='text-red-400 text-sm'>
+									{String(errors[f.name]?.message)}
+								</p>
 							)}
 						</div>
 					))}

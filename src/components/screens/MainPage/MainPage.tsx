@@ -1,29 +1,22 @@
-'use client';
+'use client'
 
-import React from 'react';
+import React from 'react'
 
+import { LetsTalkForm } from '@/components/screens/LetsTalksPage/LetsTalkForm'
+import Introduction from '@/components/screens/MainPage/Introduction/Introduction'
+import NotableProjects from '@/components/screens/MainPage/NotableProjects/NotableProjects'
+import OurCalculation from '@/components/screens/MainPage/OurCalculation/OurCalculation'
+import OurServices from '@/components/screens/MainPage/OurServices/OurServices'
+import { FaQs } from '@/components/shared/FAQs/FAQs'
 
-
-import { LetsTalkForm } from '@/components/screens/LetsTalksPage/LetsTalkForm';
-import Introduction from '@/components/screens/MainPage/Introduction/Introduction';
-import NotableProjects from '@/components/screens/MainPage/NotableProjects/NotableProjects';
-import OurCalculation from '@/components/screens/MainPage/OurCalculation/OurCalculation';
-import OurServices from '@/components/screens/MainPage/OurServices/OurServices';
-import { FaQs } from '@/components/shared/FAQs/FAQs';
-
-
-
-import { IProject } from '@/shared/interfaces/project.interface';
-
-
-
+import { IProject } from '@/shared/interfaces/project.interface'
 
 
 const MainPage = () => {
 	const mockProjects: IProject[] = [
 		{
 			id: '1',
-			name: 'Downtown Commercial Excavation',
+			name: 'Prologis Halton Hills',
 			smallDescription:
 				'Full-cycle excavation and site preparation for a 12-floor commercial building in downtown Toronto.',
 			type: 'Commercial',
@@ -33,7 +26,10 @@ const MainPage = () => {
 			createdAt: new Date().toISOString(),
 			area: {
 				location: 'Toronto, ON',
-				images: ['/images/ProjectsImages/Notable/1.png']
+				images: [
+					'/images/ProjectsImages/Notable/1.png',
+					'/images/ProjectsImages/Notable/mobile-prologis.png'
+				]
 			},
 			sections: [
 				{
@@ -55,7 +51,7 @@ const MainPage = () => {
 		},
 		{
 			id: '2',
-			name: 'Residential Land Development',
+			name: 'Amazon Centre',
 			smallDescription:
 				'Site clearing, grading, and underground utilities installation for a 50-home residential community.',
 			type: 'Residential',
@@ -65,7 +61,10 @@ const MainPage = () => {
 			createdAt: new Date().toISOString(),
 			area: {
 				location: 'Mississauga, ON',
-				images: ['/images/ProjectsImages/Notable/2.png']
+				images: [
+					'/images/ProjectsImages/Notable/2.png',
+					'/images/ProjectsImages/Notable/mobile-amazon.png'
+				]
 			},
 			sections: [
 				{
@@ -87,7 +86,7 @@ const MainPage = () => {
 		},
 		{
 			id: '3',
-			name: 'Industrial Site Preparation',
+			name: 'QuadReal Steelcase',
 			smallDescription:
 				'Comprehensive earthworks and foundation excavation for a logistics warehouse facility.',
 			type: 'Industrial',
@@ -97,7 +96,10 @@ const MainPage = () => {
 			createdAt: new Date().toISOString(),
 			area: {
 				location: 'Vaughan, ON',
-				images: ['/images/ProjectsImages/Notable/3.png']
+				images: [
+					'/images/ProjectsImages/Notable/3.png',
+					'/images/ProjectsImages/Notable/mobile-quad.png'
+				]
 			},
 			sections: [
 				{
@@ -119,7 +121,7 @@ const MainPage = () => {
 		},
 		{
 			id: '4',
-			name: 'Industrial Site Preparation',
+			name: 'Sonic Condos',
 			smallDescription:
 				'Comprehensive earthworks and foundation excavation for a logistics warehouse facility.',
 			type: 'Industrial',
@@ -129,7 +131,10 @@ const MainPage = () => {
 			createdAt: new Date().toISOString(),
 			area: {
 				location: 'Vaughan, ON',
-				images: ['/images/ProjectsImages/Notable/4.png']
+				images: [
+					'/images/ProjectsImages/Notable/4.png',
+					'/images/ProjectsImages/Notable/mobile-sonic.png'
+				]
 			},
 			sections: [
 				{
@@ -151,7 +156,7 @@ const MainPage = () => {
 		},
 		{
 			id: '5',
-			name: 'Industrial Site Preparation',
+			name: 'Connectt Condos',
 			smallDescription:
 				'Comprehensive earthworks and foundation excavation for a logistics warehouse facility.',
 			type: 'Industrial',
@@ -161,7 +166,10 @@ const MainPage = () => {
 			createdAt: new Date().toISOString(),
 			area: {
 				location: 'Vaughan, ON',
-				images: ['/images/ProjectsImages/Notable/9.png']
+				images: [
+					'/images/ProjectsImages/Notable/9.png',
+					'/images/ProjectsImages/Notable/mobile-connectt.png'
+				]
 			},
 			sections: [
 				{

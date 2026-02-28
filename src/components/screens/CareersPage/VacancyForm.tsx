@@ -1,24 +1,17 @@
-'use client';
+'use client'
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useMutation } from '@tanstack/react-query';
-import { AxiosError } from 'axios';
-import React, { FC, useState } from 'react';
-import { Controller, useForm } from 'react-hook-form';
-import { z } from 'zod';
+import { zodResolver } from '@hookform/resolvers/zod'
+import { useMutation } from '@tanstack/react-query'
+import { AxiosError } from 'axios'
+import React, { FC, useState } from 'react'
+import { Controller, useForm } from 'react-hook-form'
+import { z } from 'zod'
 
+import { FormFileDropzone } from '@/components/shared/DragForm/DragForm'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 
-
-import { FormFileDropzone } from '@/components/shared/DragForm/DragForm';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-
-
-
-import { vacanciesService } from '@/services/vacancies.service';
-
-
-
+import { vacanciesService } from '@/services/vacancies.service'
 
 
 interface IProps {
@@ -92,10 +85,9 @@ const VacancyForm: FC<IProps> = ({ vacancyId }) => {
 
 	return (
 		<form
-			className='flex flex-col gap-5 z-20 py-5 px-4 md:px-15 rounded-10 border border-[#D8D8D8]'
+			className='mt-2 flex flex-col gap-5 z-20 py-5 px-4 md:px-15 rounded-10 border border-[#D8D8D8]'
 			onSubmit={handleSubmit(handleApply)}
 		>
-
 			{isSuccess && (
 				<div className='rounded border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700'>
 					Application sent successfully. Our team will reach out soon.
@@ -164,7 +156,7 @@ const VacancyForm: FC<IProps> = ({ vacancyId }) => {
 
 			{/* Dropzone */}
 			<span
-				className={'font-inter text-[14px] md:text-[20px] text-white'}
+				className={'text-[14px] md:text-[20px] '}
 			>
 				Resume / Cover letter / Additional content
 			</span>
@@ -187,15 +179,9 @@ const VacancyForm: FC<IProps> = ({ vacancyId }) => {
 				)}
 			/>
 
-			{isValid ? (
-				<Button className={'w-full'} disabled={isPending}>
-					{isPending ? 'Submitting…' : 'Apply'}
-				</Button>
-			) : (
-				<div className='w-full rounded bg-gray-500 py-3 text-center text-white'>
-					<span className={'font-inter font-light'}>Apply Now</span>
-				</div>
-			)}
+			<Button className={'w-full capitalize text-[18px] md:text-[30px] leading-[21px] md:leading-[34px]'} disabled={!isValid || isPending}>
+				{isPending ? 'Submitting…' : 'Submit Application'}
+			</Button>
 		</form>
 	)
 }

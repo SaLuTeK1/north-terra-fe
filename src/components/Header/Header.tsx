@@ -1,21 +1,33 @@
-'use client'
+'use client';
 
-import gsap from 'gsap'
-import Image from 'next/image'
-import Link from 'next/link'
-import { usePathname, useRouter } from 'next/navigation'
-import React from 'react'
+import gsap from 'gsap';
+import Image from 'next/image';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+import React from 'react';
 
-import { AvalorText } from '@/components/ui/avalor-text'
 
-import { useIsMobile } from '@/hooks/useIsMobile'
 
-import { InstagramIcon } from '@/assets/icons/InstagramIcon'
-import { LinkedInIcon } from '@/assets/icons/LinkedInIcon'
-import { PhoneIcon } from '@/assets/icons/PhoneIcon'
+import { AvalorText } from '@/components/ui/avalor-text';
 
-import DesktopHeader from './DesktopHeader'
-import MobileHeader from './MobileHeader'
+
+
+import { useIsMobile } from '@/hooks/useIsMobile';
+
+
+
+import { InstagramIcon } from '@/assets/icons/InstagramIcon';
+import { LinkedInIcon } from '@/assets/icons/LinkedInIcon';
+import { PhoneIcon } from '@/assets/icons/PhoneIcon';
+
+
+
+import DesktopHeader from './DesktopHeader';
+import MobileHeader from './MobileHeader';
+
+
+
+
 
 export const navItems = [
 	{ title: 'Home', link: '/' },
@@ -32,10 +44,8 @@ const navLinks = [
 
 const mobileMenuItems = [
 	{ title: 'HOME', link: '/' },
-	{ title: 'ABOUT US', link: '#about' },
-	{ title: 'OUR SERVICES', link: '#services' },
-	{ title: 'NOTABLE PROJECTS', link: '#projects' },
-	{ title: "FAQ'S", link: '#faqs' },
+	{ title: 'Portfolio', link: '/projects' },
+	{ title: 'CAREERS', link: '/careers' },
 	{ title: 'CONTACT US', link: '/lets-talk' }
 ]
 
