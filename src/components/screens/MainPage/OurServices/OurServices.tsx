@@ -268,7 +268,7 @@ const OurServices = () => {
 							</AccordionTrigger>
 							<AccordionContent className='flex flex-col relative lg:flex-row items-end lg:items-start px-5'>
 								<WhiteUnfilledLogo
-									className={'absolute bottom-5 left-5'}
+									className={'hidden lg:block absolute bottom-5 left-5'}
 								/>
 								<span
 									dangerouslySetInnerHTML={{
@@ -283,7 +283,7 @@ const OurServices = () => {
 										] = el
 									}}
 									className={
-										'relative rounded-10 overflow-hidden aspect-[169/120] lg:aspect-square w-[169px] lg:w-[300px]'
+										'mt-5 lg:mt-0 relative rounded-10 overflow-hidden aspect-[169/120] lg:aspect-square w-full lg:w-[300px]'
 									}
 								>
 									<Image

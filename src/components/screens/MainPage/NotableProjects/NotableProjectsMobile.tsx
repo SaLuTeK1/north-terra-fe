@@ -67,7 +67,7 @@ export default function NotableProjectsMobile({
 			{projectsCount > 0 && (
 				<>
 					<div
-						className='relative mt-8 aspect-[460/205] overflow-clip'
+						className='relative mt-8 aspect-[460/215] overflow-clip'
 						onTouchStart={event => {
 							touchStartXRef.current =
 								event.touches[0]?.clientX ?? null
@@ -141,8 +141,8 @@ export default function NotableProjectsMobile({
 										className={cn(
 											'absolute right-0 flex items-end',
 											isActive
-												? 'justify-between left-0 bottom-[1.35rem] gap-2'
-												: 'justify-center -left-7 bottom-[1.1rem] gap-3'
+												? 'justify-between left-0 bottom-[1.35rem] '
+												: 'justify-between -left-[10%] bottom-[1.1rem] w-full gap-[3%]'
 										)}
 										style={{
 											transform: isActive ? '' : 'scale(0.8)'
@@ -150,10 +150,11 @@ export default function NotableProjectsMobile({
 									>
 
 											<div
-												className='flex size-13 shrink-0 items-center justify-center rounded-[10px] bg-[#4a7ee3] text-white'
+												className={cn('flex aspect-square shrink-0 items-center justify-center rounded-[10px] bg-[#4a7ee3] text-white',
+												isActive ? 'w-[17%]' : 'w-[19%]')}
 												aria-hidden='true'
 											>
-												<ArrowUpRight size={22} />
+												<ArrowUpRight className={'size-[60%]'} />
 											</div>
 
 
@@ -162,7 +163,7 @@ export default function NotableProjectsMobile({
 												'w-[81%] rounded-b-[6px] px-3 py-3 text-white backdrop-blur-[2px]',
 												isActive
 													? 'bg-black/25'
-													: 'bg-black/35'
+													: ''
 											)}
 										>
 											<p

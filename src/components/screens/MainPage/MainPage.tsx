@@ -27,7 +27,7 @@ const MainPage = () => {
 			area: {
 				location: 'Toronto, ON',
 				images: [
-					'/images/ProjectsImages/Notable/1.png',
+					'/images/ProjectsImages/Notable/1n.png',
 					'/images/ProjectsImages/Notable/mobile-prologis.png'
 				]
 			},
@@ -62,7 +62,7 @@ const MainPage = () => {
 			area: {
 				location: 'Mississauga, ON',
 				images: [
-					'/images/ProjectsImages/Notable/2.png',
+					'/images/ProjectsImages/Notable/2n.png',
 					'/images/ProjectsImages/Notable/mobile-amazon.png'
 				]
 			},
@@ -97,7 +97,7 @@ const MainPage = () => {
 			area: {
 				location: 'Vaughan, ON',
 				images: [
-					'/images/ProjectsImages/Notable/3.png',
+					'/images/ProjectsImages/Notable/3n.png',
 					'/images/ProjectsImages/Notable/mobile-quad.png'
 				]
 			},
@@ -132,7 +132,7 @@ const MainPage = () => {
 			area: {
 				location: 'Vaughan, ON',
 				images: [
-					'/images/ProjectsImages/Notable/4.png',
+					'/images/ProjectsImages/Notable/4n.png',
 					'/images/ProjectsImages/Notable/mobile-sonic.png'
 				]
 			},
@@ -167,7 +167,7 @@ const MainPage = () => {
 			area: {
 				location: 'Vaughan, ON',
 				images: [
-					'/images/ProjectsImages/Notable/9.png',
+					'/images/ProjectsImages/Notable/9n.png',
 					'/images/ProjectsImages/Notable/mobile-connectt.png'
 				]
 			},
@@ -201,7 +201,7 @@ const MainPage = () => {
 			createdAt: new Date().toISOString(),
 			area: {
 				location: 'Vaughan, ON',
-				images: ['/images/ProjectsImages/Notable/5.png']
+				images: ['/images/ProjectsImages/Notable/5n.png']
 			},
 			sections: [
 				{
@@ -233,7 +233,7 @@ const MainPage = () => {
 			createdAt: new Date().toISOString(),
 			area: {
 				location: 'Vaughan, ON',
-				images: ['/images/ProjectsImages/Notable/6.png']
+				images: ['/images/ProjectsImages/Notable/6n.png']
 			},
 			sections: [
 				{
@@ -265,7 +265,7 @@ const MainPage = () => {
 			createdAt: new Date().toISOString(),
 			area: {
 				location: 'Vaughan, ON',
-				images: ['/images/ProjectsImages/Notable/8.png']
+				images: ['/images/ProjectsImages/Notable/8n.png']
 			},
 			sections: [
 				{
@@ -297,7 +297,7 @@ const MainPage = () => {
 			createdAt: new Date().toISOString(),
 			area: {
 				location: 'Vaughan, ON',
-				images: ['/images/ProjectsImages/Notable/7.png']
+				images: ['/images/ProjectsImages/Notable/7n.png']
 			},
 			sections: [
 				{

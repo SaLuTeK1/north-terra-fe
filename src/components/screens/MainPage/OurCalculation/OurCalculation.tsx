@@ -8,6 +8,7 @@ import React, { useLayoutEffect, useRef, useState } from 'react'
 import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
 
 import { cardData } from '@/configs/db'
+import { cn } from '@/lib/utils'
 
 
 gsap.registerPlugin(ScrollTrigger)
@@ -307,15 +308,15 @@ const OurCalculation = () => {
 						return (
 							<div
 								key={item.id}
-								className='flex relative aspect-[340/260]'
+								className='relative aspect-[340/260] '
 							>
+								<div className={cn('w-full flex ',
+									isEvenHuman
+										? 'justify-start'
+										: 'justify-end')}>
+
 								<div
-									className={[
-										'absolute gap-2.5 top-2.5 flex flex-col items-center',
-										isEvenHuman
-											? 'left-[18px]'
-											: 'right-[18px]'
-									].join(' ')}
+									className={'w-[43%] gap-2.5 flex flex-col items-center'}
 								>
 									<span className='text-[10vw] leading-none text-main-blue'>
 										<span
@@ -330,6 +331,8 @@ const OurCalculation = () => {
 									<span className='text-[4vw] leading-none'>
 										{item.description}
 									</span>
+								</div>
+
 								</div>
 
 								<Image src={item.image} alt={item.image} fill />

@@ -21,7 +21,7 @@ const VacancyCard: FC<IProps> = ({ vacancy }) => {
 
 	return (
 		<>
-			<AccordionTrigger className={'md:px-[30px] flex gap-5 items-start'}>
+			<AccordionTrigger className={'md:px-[30px] flex gap-5 items-start !px-0'}>
 				<div className={'flex flex-col gap-6'}>
 					<div
 						className={'flex flex-row items-center justify-between'}
