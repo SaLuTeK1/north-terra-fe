@@ -2,14 +2,14 @@
 export const cardData = [
 	{
 		id: '1',
-		title: '250+',
+		title: '1000+',
 		description: 'Completed Projects',
 		image: '/images/OurCalculation/1000+.png',
 		desktop: '/images/OurCalculation/desktop-1.jpg'
 	},
 	{
 		id: '2',
-		title: '35',
+		title: '40+',
 		description: 'Years Of Experience',
 		image: '/images/OurCalculation/35.png',
 		desktop: '/images/OurCalculation/desktop-2.png'
