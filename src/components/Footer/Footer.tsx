@@ -5,6 +5,7 @@ import FooterLogo from '@/components/Footer/FooterLogo'
 import { FooterSocials } from '@/components/Footer/FooterSocials'
 
 import { EmailIcon } from '@/assets/icons/EmailIcon'
+import { baseEmail } from '@/configs/urls'
 
 const Footer: FC = () => {
 	const navItems = [
@@ -132,7 +133,7 @@ const Footer: FC = () => {
 						key={`email-footer-social`}
 						className={'hidden lg:flex items-center gap-4'}
 						target={'_blank'}
-						href={'mailto:info@northterra.ca'}
+						href={`mailto:${baseEmail}`}
 					>
 						<span
 							className={
@@ -142,7 +143,7 @@ const Footer: FC = () => {
 							<EmailIcon size={22} />
 						</span>
 						<span className={'font-grotesk text-[18px]'}>
-							info@northterra.ca
+							{baseEmail}
 						</span>
 					</Link>
 					<div>

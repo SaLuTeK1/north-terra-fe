@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 
 import { vacanciesService } from '@/services/vacancies.service'
+import { baseEmail } from '@/configs/urls'
 
 
 interface IProps {
@@ -131,7 +132,7 @@ const VacancyForm: FC<IProps> = ({ vacancyId }) => {
 				<div className='w-full'>
 					<Input
 						label='Email:'
-						placeholder='info@northterra.ca'
+						placeholder={baseEmail}
 						{...register('email')}
 					/>
 					{errors.email && (

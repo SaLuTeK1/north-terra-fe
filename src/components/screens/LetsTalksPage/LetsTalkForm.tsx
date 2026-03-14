@@ -24,6 +24,7 @@ import { InstagramIcon } from '@/assets/icons/InstagramIcon'
 import { PhoneIcon } from '@/assets/icons/PhoneIcon'
 
 import { ITalk } from '@/shared/interfaces/lets-talk.interface'
+import { baseEmail } from '@/configs/urls'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -72,7 +73,7 @@ const FIELDS: Array<{
 	{
 		name: 'email',
 		label: 'Email',
-		placeholder: 'info@northterra.ca',
+		placeholder: baseEmail,
 		required: true
 	},
 	{
@@ -186,13 +187,13 @@ const LetsTalkForm: FC = () => {
 						<Link
 							className='flex flex-col lg:flex-row items-center gap-[5px] lg:gap-4'
 							target='_blank'
-							href='mailto:info@northterra.ca'
+							href={`mailto:${baseEmail}`}
 						>
 							<span className='bg-white rounded-full p-[9px] lg:p-3 text-light-main-blue'>
 								<EmailIcon size={isMobile ? 18 : 30} />
 							</span>
 							<span className='font-grotesk text-[18px] leading-[21px] lg:leading-none lg:text-[22px]'>
-								info@northterra.ca
+								{baseEmail}
 							</span>
 						</Link>
 

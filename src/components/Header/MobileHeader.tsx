@@ -6,6 +6,7 @@ import React from 'react'
 import { EmailIcon } from '@/assets/icons/EmailIcon'
 
 import { cn } from '@/lib/utils'
+import { baseEmail } from '@/configs/urls'
 
 type HeaderItem = {
 	title: string
@@ -72,7 +73,7 @@ const MobileHeader = ({
 				<Link
 					className='flex items-center gap-4'
 					target='_blank'
-					href='mailto:info@northterra.ca'
+					href={`mailto:${baseEmail}`}
 				>
 					<span className='rounded-full bg-white p-2 text-light-main-blue'>
 						<EmailIcon size={18} />

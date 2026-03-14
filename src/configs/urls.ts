@@ -19,4 +19,6 @@ const urls = {
 	}
 }
 
-export { BASE_URL, urls }
+const baseEmail = 'estimating@northterra.ca'
+
+export { BASE_URL, urls, baseEmail }

@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 
 import { EmailIcon } from '@/assets/icons/EmailIcon'
 import PenIcon from '@/assets/icons/PenIcon'
+import { baseEmail } from '@/configs/urls'
 
 type HeaderItem = {
 	title: string
@@ -85,7 +86,7 @@ const DesktopHeader = ({
 					<Link
 						className='flex items-center gap-4'
 						target='_blank'
-						href='mailto:info@northterra.ca'
+						href={`mailto:${baseEmail}`}
 					>
 						<span className='rounded-full bg-white p-2.5 text-light-main-blue'>
 							<EmailIcon size={24} />
