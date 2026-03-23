@@ -1,21 +1,25 @@
-import { Slot } from '@radix-ui/react-slot'
-import { type VariantProps, cva } from 'class-variance-authority'
-import * as React from 'react'
+import { Slot } from '@radix-ui/react-slot';
+import { type VariantProps, cva } from 'class-variance-authority';
+import * as React from 'react';
 
-import { cn } from '@/lib/utils'
+
+
+import { cn } from '@/lib/utils';
+
+
+
+
 
 const buttonVariants = cva(
-	"inline-flex font-inter items-center justify-center gap-4 whitespace-nowrap rounded-[10px] text-[16px] font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:border-ring aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
+	'inline-flex items-center justify-center gap-4 whitespace-nowrap rounded-[5px] md:rounded-[10px] text-[16px] transition disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:border-ring aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive',
 	{
 		variants: {
 			variant: {
 				default: [
-					'text-white',
-					'bg-[linear-gradient(120deg,#2B5BB2_0%,#4582EE_100%)]',
-					'shadow-[0_6px_18px_rgba(43,91,178,0.35)]',
-					'hover:brightness-[.95]',
+					'text-black',
+					'bg-secondary-blue/25 border border-grey',
 					'active:translate-y-[1px]',
-					'cursor-pointer'
+					'cursor-pointer hover:bg-main-blue'
 				].join(' '),
 				destructive:
 					'bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60',
@@ -30,7 +34,8 @@ const buttonVariants = cva(
 				default: 'h-[55px] px-6 has-[>svg]:px-5',
 				sm: 'h-8 rounded-md gap-1.5 px-3 has-[>svg]:px-2.5',
 				lg: 'h-10 rounded-md px-6 has-[>svg]:px-4',
-				icon: 'size-9'
+				icon: 'size-9',
+				none: ''
 			}
 		},
 		defaultVariants: {

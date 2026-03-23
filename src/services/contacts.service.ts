@@ -5,7 +5,8 @@ import { ITalk } from '@/shared/interfaces/lets-talk.interface'
 import { IRes } from '@/shared/types/responce.type'
 
 const contactsService = {
-        create: (payload: ITalk): IRes<void> => apiService.post(urls.contacts.base, payload)
+	create: (payload: ITalk): IRes<void> =>
+		apiService.post(urls.contacts.base, payload)
 }
 
 export { contactsService }

@@ -6,7 +6,7 @@ interface Props {
 	size?: number
 }
 
-const PenIcon: FC<Props> = ({ color, size }) => {
+const PenIcon: FC<Props> = ({ color = 'currentColor', size }) => {
 	return (
 		<svg
 			width={size ?? '25'}

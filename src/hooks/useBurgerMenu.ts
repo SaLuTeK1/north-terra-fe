@@ -4,19 +4,11 @@ import { useEffect, useState } from 'react'
 
 export const useBurgerMenu = () => {
 	const [isOpen, setIsOpen] = useState(false)
-
-	const toggle = () => setIsOpen(prev => !prev)
+	const toggle = () => setIsOpen(p => !p)
 	const close = () => setIsOpen(false)
 
 	useEffect(() => {
-		if (typeof window === 'undefined') return
-
-		if (isOpen) {
-			document.body.style.overflow = 'hidden'
-		} else {
-			document.body.style.overflow = ''
-		}
-
+		document.body.style.overflow = isOpen ? 'hidden' : ''
 		return () => {
 			document.body.style.overflow = ''
 		}

@@ -1,11 +1,24 @@
-import type { Metadata } from 'next'
-import React from 'react'
+import type { Metadata } from 'next';
+import localFont from 'next/font/local';
+import Script from 'next/script';
+import 'quill/dist/quill.snow.css';
+import React from 'react';
 
-import { Footer } from '@/components/Footer/Footer'
-import Header from '@/components/Header/Header'
 
-import './globals.css'
-import { ReactQueryProvider } from '@/components/providers/ReactQueryProvider'
+
+import { Footer } from '@/components/Footer/Footer';
+import Header from '@/components/Header/Header';
+import { ReactQueryProvider } from '@/components/providers/ReactQueryProvider';
+
+
+
+import './globals.css';
+
+
+
+
+
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID
 
 export const metadata: Metadata = {
 	metadataBase: new URL('https://northterra.ca'),
@@ -82,51 +95,76 @@ export const metadata: Metadata = {
 	},
 	icons: {
 		icon: [
-			{
-				url: '/icons/favicon-16x16.ico',
-				sizes: '16x16',
-				type: 'image/x-icon'
-			},
-			{
-				url: '/icons/favicon-32x32.ico',
-				sizes: '32x32',
-				type: 'image/x-icon'
-			}
+			{ url: '/icons/favicon.svg', type: 'image/svg+xml', sizes: 'any' },
 		],
-		shortcut: '/icons/favicon-32x32.ico',
-		apple: [
-			{
-				url: '/icons/favicon-180x180.ico',
-				sizes: '180x180',
-				type: 'image/x-icon'
-			}
-		],
-		other: [
-			{
-				rel: 'icon',
-				url: '/icons/favicon-512x512.ico',
-				sizes: '512x512',
-				type: 'image/x-icon'
-			}
-		]
 	},
 	robots: { index: true, follow: true, nocache: false }
 }
+
+const grotesk = localFont({
+	src: [
+		{
+			path: '../assets/fonts/Haas_Grotes_55.otf',
+			weight: '400', // normal
+			style: 'normal'
+		},
+		{
+			path: '../assets/fonts/fonnts.com-Neue_Haas_Grotesk_Display_Pro_65_Medium.otf',
+			weight: '500', // bold
+			style: 'medium'
+		}
+	],
+	variable: '--font-haas-grotesk',
+	weight: '400',
+	display: 'swap'
+})
+
+const grotesk2 = localFont({
+	src: [
+		{
+			path: '../assets/fonts/fonnts.com-Neue_Haas_Grotesk_Display_Pro_65_Medium.otf',
+			weight: '400', // bold
+			style: 'normal'
+		}
+	],
+	variable: '--font-haas-grotesk2',
+	weight: '400',
+	display: 'swap'
+})
 
 export default function RootLayout({
 	children
 }: {
 	children: React.ReactNode
 }) {
-        return (
-                <html lang='en'>
-                        <body className='antialiased'>
-                                <ReactQueryProvider>
-                                        <Header />
-                                        <div style={{ paddingTop: '100px' }}>{children}</div>
-                                        <Footer />
-                                </ReactQueryProvider>
-                        </body>
-                </html>
-        )
+	return (
+		<html lang='en' className={'scroll-smooth'}>
+			<body
+				id='app-scroll'
+				className={` ${grotesk.variable}  ${grotesk2.variable} antialiased `}
+			>
+				{GA_ID && (
+					<>
+						<Script
+							id='ga-loader'
+							strategy='afterInteractive'
+							src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+						/>
+						<Script id='ga-config' strategy='afterInteractive'>{`
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              window.gtag = gtag;
+              gtag('js', new Date());
+              gtag('config', '${GA_ID}', { send_page_view: false });
+            `}</Script>
+					</>
+				)}
+				<ReactQueryProvider>
+					<Header />
+					<div>{children}</div>
+					<Footer />
+				</ReactQueryProvider>
+			</body>
+		</html>
+	)
 }

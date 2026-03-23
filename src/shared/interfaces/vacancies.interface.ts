@@ -1,9 +1,8 @@
 export interface IVacancy {
 	id: string
 	title: string
-	smallDescription: string
 	extortion: string[]
-	benefits: string[]
+	benefits: string
 	fullDescription: string
 }
 

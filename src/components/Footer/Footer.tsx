@@ -1,57 +1,181 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import React, { FC } from 'react'
 
-import { FooterSectionItem } from '@/components/Footer/FooterSectionItem'
+import FooterLogo from '@/components/Footer/FooterLogo'
 import { FooterSocials } from '@/components/Footer/FooterSocials'
-import { AvalorText } from '@/components/ui/avalor-text'
 
-import logo from '@/assets/images/white_logo.png'
-
-import { footerSections } from '@/configs/db'
+import { EmailIcon } from '@/assets/icons/EmailIcon'
+import { baseEmail } from '@/configs/urls'
 
 const Footer: FC = () => {
+	const navItems = [
+		{ title: 'About us', link: '#about' },
+		{ title: 'Services', link: '#services' },
+		{ title: 'Projects', link: '#projects' },
+		{ title: 'Contact Us', link: '#contact' }
+	]
+
 	return (
-		<footer className={'bg-main-blue'}>
-			<div
-				className={
-					'mx-4 md:w-wrap max-w-max-wrap md:mx-auto py-5 md:pt-[50px]'
-				}
-			>
-				<section
+		<footer
+			className={'bg-secondary-blue/25 rounded-t-[25px] lg:rounded-none'}
+		>
+			<div className={'container py-5'}>
+				<div
 					className={
-						'flex flex-col md:flex-row justify-between items-start md:items-center border-b gap-4 pb-4 md:pb-[50px] border-secondary-grey'
+						'flex lg:hidden flex-col items-center gap-3 justify-center mb-5 border-b border-[#2F2F2F]/40 pb-4 '
 					}
 				>
-					<Link href={'/'} className={'flex items-center gap-4'}>
+					<svg
+						width='48'
+						height='38'
+						viewBox='0 0 48 38'
+						fill='none'
+						xmlns='http://www.w3.org/2000/svg'
+					>
+						<path
+							d='M0.610602 0C8.34768 0.661197 16.0866 1.32049 23.8237 1.98169C23.6191 3.22049 22.3267 11.9433 28.3091 19.3495C34.6875 27.2459 43.9462 26.9761 45.0187 26.9267C44.346 27.3922 43.6733 27.8596 43.0006 28.3251C41.0772 28.2567 38.3352 28.0059 35.1498 27.1604C31.2045 26.1116 26.1621 24.7721 22.2528 20.2824C21.0135 18.8593 18.9367 16.0264 17.8793 11.4227C18.0214 13.0396 18.4629 15.7148 20.0092 18.5325C21.7829 21.7625 24.0833 23.4972 25.7281 24.7113C30.348 28.1161 35.1593 29.1497 38.1761 29.4898C37.9714 30.1301 37.7649 30.7723 37.5602 31.4126C35.887 31.6368 26.3762 32.7463 18.1029 25.7601C11.3 20.0145 9.60971 12.405 9.2023 10.222C9.25915 12.4107 9.6912 17.7402 13.2821 22.8455C18.8059 30.7039 27.4052 31.7793 28.87 31.937C28.7961 33.1017 28.7203 34.2682 28.6464 35.4329C26.8215 35.5241 16.1833 35.8699 7.90047 27.3903C-2.81926 16.4178 0.407843 0.898696 0.610602 0Z'
+							fill='#177AF0'
+							fillOpacity='0.6'
+						/>
+						<path
+							d='M43.7832 29.1403C44.1205 29.1403 45.9131 28.3252 45.9131 28.3252V29.1403H43.7832Z'
+							fill='#177AF0'
+							fillOpacity='0.6'
+						/>
+						<path
+							d='M42.9991 30.3083H38.9629V32.7555H42.9991V30.3083Z'
+							fill='#177AF0'
+							fillOpacity='0.6'
+						/>
+						<path
+							d='M44.8482 34.2717L43.7832 32.7555L45.915 30.3083L47.3722 32.29L44.8482 34.2717Z'
+							fill='#177AF0'
+							fillOpacity='0.6'
+						/>
+						<path
+							d='M40.981 34.272H38.9629V36.3696H40.981V34.272Z'
+							fill='#177AF0'
+							fillOpacity='0.6'
+						/>
+						<path
+							d='M34.3646 32.7559H31.0352V36.3696H34.3646V32.7559Z'
+							fill='#177AF0'
+							fillOpacity='0.6'
+						/>
+						<path
+							d='M35.1465 37.535L36.1565 38.0005L37.1665 37.535L36.1565 36.3684L35.1465 37.535Z'
+							fill='#177AF0'
+							fillOpacity='0.6'
+						/>
+					</svg>
+
+					<svg
+						width='320'
+						height='29'
+						viewBox='0 0 320 29'
+						fill='none'
+						xmlns='http://www.w3.org/2000/svg'
+					>
+						<path
+							d='M18.3828 14.4196C12.2536 9.61569 6.12924 4.80785 0 0V28.3742H7.27139V14.4196C13.6172 19.0698 19.9582 23.72 26.304 28.3742V0H18.3828V14.4196Z'
+							fill='#177AF0'
+							fillOpacity='0.6'
+						/>
+						<path
+							d='M45.6424 0C36.6873 0 29.4258 6.26202 29.4258 13.9901C29.4258 21.7181 36.6873 27.9801 45.6424 27.9801C54.5975 27.9801 61.859 21.7181 61.859 13.9901C61.859 6.26202 54.5975 0 45.6424 0ZM45.3027 21.4737C40.5864 21.4737 36.7661 18.0728 36.7661 13.8758C36.7661 9.67875 40.5864 6.27779 45.3027 6.27779C50.019 6.27779 53.8393 9.67875 53.8393 13.8758C53.8393 18.0728 50.019 21.4737 45.3027 21.4737Z'
+							fill='#177AF0'
+							fillOpacity='0.6'
+						/>
+						<path
+							d='M89.1315 14.9753C90.6823 13.5526 90.9973 11.996 91.081 11.4285V6.69946C90.9776 6.00587 90.569 4.09849 88.6441 2.36452C88.6441 2.36452 86.2158 0 83.8638 0H65.5352V28.3742H72.8952C72.6933 28.3742 72.777 14.727 72.8459 6.36449H82.8546C83.1746 6.67581 84.2626 7.79896 84.2626 9.45806C84.2626 11.5112 82.5986 12.792 82.313 13.0048H75.0072C78.7438 18.1279 82.4755 23.2511 86.2072 28.3742H94.4878C91.401 24.5634 88.3192 20.7565 85.2324 16.9457C85.9266 16.792 87.6644 16.323 89.1266 14.9753H89.1315Z'
+							fill='#177AF0'
+							fillOpacity='0.6'
+						/>
+						<path
+							d='M93.5117 0V6.69946H103.122V28.3742H109.699V6.69946H119.816V0H93.5166H93.5117Z'
+							fill='#177AF0'
+							fillOpacity='0.6'
+						/>
+						<path
+							d='M144.153 10.6403H130.068V0H122.742V28.3742H130.068V17.7339H144.153V28.3742H151.478V0H144.153V10.6403Z'
+							fill='#177AF0'
+							fillOpacity='0.6'
+						/>
+						<path
+							d='M163.652 0V6.69946H172.908V28.3742H179.239V6.69946H188.982V0H163.652Z'
+							fill='#177AF0'
+							fillOpacity='0.6'
+						/>
+						<path
+							d='M199.787 16.8708C204.464 16.8945 209.141 16.922 213.823 16.9457V11.4285H199.698V5.91129H219.179V0H192.393C192.417 9.45806 192.442 18.9161 192.466 28.3742H219.184V22.0688H199.703C199.733 20.3348 199.762 18.6048 199.792 16.8708H199.787Z'
+							fill='#177AF0'
+							fillOpacity='0.6'
+						/>
+						<path
+							d='M247.128 14.9753C248.678 13.5526 248.993 11.996 249.077 11.4285V6.69946C248.974 6.00587 248.565 4.09849 246.64 2.36452C244.833 0.736941 242.712 0.181279 241.86 0H223.531V28.3742H230.891C230.689 28.3742 230.773 14.727 230.842 6.36449H240.851C241.171 6.67581 242.259 7.79896 242.259 9.45806C242.259 11.5112 240.595 12.792 240.309 13.0048H233.003C236.735 18.1279 240.472 23.2511 244.203 28.3742H252.484C249.397 24.5634 246.315 20.7565 243.229 16.9457C243.923 16.792 245.661 16.323 247.123 14.9753H247.128Z'
+							fill='#177AF0'
+							fillOpacity='0.6'
+						/>
+						<path
+							d='M279.276 14.9753C280.827 13.5526 281.142 11.996 281.226 11.4285V6.69946C281.122 6.00587 280.714 4.09849 278.789 2.36452C276.982 0.736941 274.855 0.181279 274.008 0H255.68V28.3742H263.04C262.838 28.3742 262.922 14.727 262.99 6.36449H272.999C273.319 6.67581 274.407 7.79896 274.407 9.45806C274.407 11.5112 272.743 12.792 272.458 13.0048H265.152C268.883 18.1279 272.62 23.2511 276.352 28.3742H284.632C281.546 24.5634 278.464 20.7565 275.377 16.9457C276.071 16.792 277.809 16.323 279.271 14.9753H279.276Z'
+							fill='#177AF0'
+							fillOpacity='0.6'
+						/>
+						<path
+							d='M302.464 0L284.928 28.3742H293.696C296.62 23.6452 299.539 18.9161 302.464 14.1871C305.506 18.9043 308.549 23.6215 311.591 28.3387C314.392 28.3505 317.194 28.3624 320 28.3742L302.464 0Z'
+							fill='#177AF0'
+							fillOpacity='0.6'
+						/>
+					</svg>
+				</div>
+				<div className={'flex items-center justify-between'}>
+					<Link
+						key={`email-footer-social`}
+						className={'hidden lg:flex items-center gap-4'}
+						target={'_blank'}
+						href={`mailto:${baseEmail}`}
+					>
 						<span
 							className={
-								'flex relative w-[44px] h-[40px] md:w-[80px] md:h-[62px]'
+								'bg-white rounded-full p-1.5 text-light-main-blue'
 							}
 						>
-							<Image
-								src={logo}
-								style={{ objectFit: 'contain' }}
-								alt={'logo'}
-								fill
-							/>
+							<EmailIcon size={22} />
 						</span>
-						<AvalorText
-							className={'text-[14px] md:text-[16px] w-max lg:text-[20px] text-white'}
-						>
-							North Terra
-						</AvalorText>
+						<span className={'font-grotesk text-[18px]'}>
+							{baseEmail}
+						</span>
 					</Link>
-					<div
-						className={
-							'flex flex-row mt-5 md:mt-0 gap-[10px] w-full  md:gap-[10px] lg:gap-[40px] justify-between md:justify-end'
-						}
-					>
-						{footerSections.map((i, index) => (
-							<FooterSectionItem  key={index} item={i} />
-						))}
+					<div>
+						<nav
+							className={
+								'flex flex-col lg:flex-row lg:items-center gap-2.5 lg:gap-6'
+							}
+						>
+							{navItems.map(i => (
+								<Link
+									key={`${i}-${i.title}-footer`}
+									href={i.link}
+									className={
+										'text-[16px] tracking-wider lg:text-[18px] leading-[18px] lg:leading-[34px] uppercase lg:normal-case'
+									}
+								>
+									{i.title}
+								</Link>
+							))}
+						</nav>
 					</div>
-				</section>
+				</div>
+
+				<div
+					className={
+						'my-6 bg-[#2F2F2F]/40 h-px lg:bg-light-main-blue/60 lg:h-1 w-full'
+					}
+				/>
+				<div className={'hidden lg:grid place-content-center'}>
+					<FooterLogo />
+				</div>
+
 				<FooterSocials />
 			</div>
 		</footer>

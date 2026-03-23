@@ -1,6 +1,6 @@
-import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useLayoutEffect, useRef } from 'react'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -40,11 +40,17 @@ export const useGsapFadeIn = (
 					}
 				}
 			)
-
 		}, ref)
 
 		return () => ctx.revert()
-	}, [options.delay, options.duration, options.ease, options.end, options.start, options.y])
+	}, [
+		options.delay,
+		options.duration,
+		options.ease,
+		options.end,
+		options.start,
+		options.y
+	])
 
 	return ref
 }

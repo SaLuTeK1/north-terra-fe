@@ -1,26 +1,110 @@
-import Image from 'next/image'
-import React, { FC } from 'react'
+'use client'
 
-import { HaasGroteskText } from '@/components/ui/haas-grotesk-text'
+import gsap from 'gsap'
+import Image from 'next/image'
+import React, { FC, useLayoutEffect, useRef } from 'react'
+
+import { cn } from '@/lib/utils'
 
 interface IProps {
 	url: string
 	objectPosition?: string
 	text?: string
+	type?: string
+	withFilters?: boolean
+	filters?: string[]
+	activeFilter?: string
+	onFilterChange?: (filter: string) => void
 }
 
-const HeaderImage: FC<IProps> = ({ url, objectPosition, text }: IProps) => {
+const HeaderImage: FC<IProps> = ({
+	url,
+	objectPosition,
+	text,
+	type,
+	withFilters,
+	filters = ['all', 'industrial', 'commercial', 'civil'],
+	activeFilter = 'all',
+	onFilterChange
+}: IProps) => {
+	const rootRef = useRef<HTMLDivElement | null>(null)
+	const textRef = useRef<HTMLSpanElement | null>(null)
+	const typeRef = useRef<HTMLSpanElement | null>(null)
+	const filtersWrapRef = useRef<HTMLDivElement | null>(null)
+
+	useLayoutEffect(() => {
+		if (!rootRef.current) return
+
+		// reduced motion
+		if (typeof window !== 'undefined') {
+			const reduce = window.matchMedia(
+				'(prefers-reduced-motion: reduce)'
+			).matches
+			if (reduce) return
+		}
+
+		const ctx = gsap.context(() => {
+			const textEl = textRef.current
+			const typeEl = typeRef.current
+			const filtersWrap = filtersWrapRef.current
+			const filterBtns = filtersWrap
+				? Array.from(filtersWrap.querySelectorAll('button'))
+				: []
+
+			// нічого анімувати
+			if (!textEl && !typeEl && filterBtns.length === 0) return
+
+			// init states
+			if (textEl) gsap.set(textEl, { autoAlpha: 0, y: 22 })
+			if (typeEl) gsap.set(typeEl, { autoAlpha: 0, y: 18 })
+			if (filterBtns.length) gsap.set(filterBtns, { autoAlpha: 0, y: 16 })
+
+			const tl = gsap.timeline({
+				delay: 0.1,
+				defaults: { ease: 'power3.out' }
+			})
+
+			// 1) TEXT
+			if (textEl) {
+				tl.to(textEl, { autoAlpha: 1, y: 0, duration: 0.8 })
+			}
+
+			// 2) TYPE
+			if (typeEl) {
+				tl.to(
+					typeEl,
+					{ autoAlpha: 1, y: 0, duration: 0.6 },
+					textEl ? '-=0.25' : 0
+				)
+			}
+
+			// 3) FILTERS (stagger)
+			if (filterBtns.length) {
+				tl.to(
+					filterBtns,
+					{
+						autoAlpha: 1,
+						y: 0,
+						duration: 0.45,
+						stagger: 0.08
+					},
+					'>-0.15'
+				)
+			}
+		}, rootRef)
+
+		return () => ctx.revert()
+	}, [text, type, withFilters, filters.length]) // перезапуск, якщо міняються умови
+
 	return (
-		<div className={'relative  h-[300px] w-full'}>
-			<div
-				className={'absolute w-full top-[-10px]'}
-				style={{
-					background:
-						'linear-gradient(180deg, rgba(253, 252, 246, 100%) 45.42%, rgba(253, 252, 246, 0) 65.61%)',
-					zIndex: 22,
-					height: '50px'
-				}}
-			/>
+		<div
+			ref={rootRef}
+			className={cn(
+				'relative min-h-[240px] md:min-h-[320px] w-full pt-[150px] md:pt-[210px] pb-20 md:pb-[130px]',
+				type && 'pb-8',
+				withFilters && 'pb-8'
+			)}
+		>
 			<Image
 				src={url}
 				alt={'header image'}
@@ -31,23 +115,54 @@ const HeaderImage: FC<IProps> = ({ url, objectPosition, text }: IProps) => {
 				}}
 			/>
 			<div className='absolute inset-0 bg-black/20 z-[1]' />
-			{text && (
-				<HaasGroteskText
-					className={
-						'absolute w-max z-20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 font-medium text-white text-[40px] md:text-[75px]'
-					}
-				>
-					{text}
-				</HaasGroteskText>
-			)}
+
 			<div
-				className={'absolute w-full bottom-[-10px]'}
-				style={{
-					background: 'linear-gradient(0deg, rgba(253, 252, 246, 100%) 45.42%, rgba(253, 252, 246, 0) 65.61%)',
-					zIndex: 22,
-					height: '50px',
-				}}
-			/>
+				className={cn(
+					'h-full relative z-20 flex flex-col items-center justify-center gap-5 px-4 text-center',
+					type ? 'justify-end pb-8' : ''
+				)}
+			>
+				{text && (
+					<span
+						ref={textRef}
+						className='font-medium text-white text-[32px] leading-tight md:text-[70px] md:leading-[84px] max-w-[calc(100vw-32px)]'
+					>
+						{text}
+					</span>
+				)}
+
+				{type && (
+					<span
+						ref={typeRef}
+						className='uppercase text-white text-[14px] leading-[16px] md:text-[22px] md:leading-[25px] py-3.5 px-[15px] bg-main-blue rounded-10 border-2 border-grey'
+					>
+						{type}
+					</span>
+				)}
+
+				{withFilters && (
+					<div
+						ref={filtersWrapRef}
+						className='flex flex-wrap items-center justify-center gap-4'
+					>
+						{filters.map(filter => (
+							<button
+								type='button'
+								onClick={() => onFilterChange?.(filter)}
+								className={cn(
+									'uppercase cursor-pointer text-white text-[14px] leading-[16px] md:text-[22px] md:leading-[25px] py-3.5 px-[15px] rounded-10 border-2 border-grey transition-colors',
+									activeFilter === filter
+										? 'bg-main-blue'
+										: 'bg-[#CED4DA]/40 hover:bg-[#CED4DA]/55'
+								)}
+								key={filter}
+							>
+								{filter}
+							</button>
+						))}
+					</div>
+				)}
+			</div>
 		</div>
 	)
 }
