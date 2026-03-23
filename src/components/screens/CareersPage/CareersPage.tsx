@@ -81,11 +81,11 @@ const CareersPage = () => {
 	]
 
 	return (
-		<>
+		<div className={'min-h-screen'}>
 			<HeaderImage
-				url={'/images/HeaderImages/HeaderPicture3.jpg'}
+				url={'/images/intro-2.jpg'}
 				objectPosition={'center 75%'}
-				text={'Our Roles'}
+				text={'CAREERS AT NORTH TERRA'}
 			/>
 			<div className='px-4 container my-[50px] md:my-[100px] flex flex-col gap-8'>
 				{/*{isError && (*/}
@@ -140,7 +140,7 @@ const CareersPage = () => {
 				{/*	</Pagination>*/}
 				{/*)}*/}
 			</div>
-		</>
+		</div>
 	)
 }
 

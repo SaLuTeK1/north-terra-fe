@@ -67,7 +67,7 @@ export default function NotableProjectsMobile({
 			{projectsCount > 0 && (
 				<>
 					<div
-						className='relative mt-8 aspect-[460/205] overflow-hidden'
+						className='relative mt-8 aspect-[460/215] overflow-clip'
 						onTouchStart={event => {
 							touchStartXRef.current =
 								event.touches[0]?.clientX ?? null
@@ -101,9 +101,9 @@ export default function NotableProjectsMobile({
 									key={project.id}
 									type='button'
 									onClick={() => setActiveIndex(index)}
-									aria-label={`Show project ${index + 1}`}
+									aria-label={`Show project ${project.name + 1}`}
 									className={cn(
-										'absolute top-0 overflow-hidden rounded-[14px] text-left transition-all duration-300 ease-out',
+										'absolute pb-5 top-0 overflow-hidden rounded-[14px] text-left transition-all duration-300 ease-out',
 										isVisible
 											? 'pointer-events-auto'
 											: 'pointer-events-none opacity-0'
@@ -130,49 +130,51 @@ export default function NotableProjectsMobile({
 								>
 									<div className='relative aspect-[240/180] overflow-hidden rounded-[14px]'>
 										<Image
-											src={project.area.images[0]}
+											src={project.area.images[1]}
 											alt={project.title || project.name}
 											fill
 											className='object-cover'
 										/>
 									</div>
 
-									<div className='pointer-events-none absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-black/55 to-transparent' />
-
 									<div
 										className={cn(
-											'absolute bottom-0 left-0 right-0 flex items-center gap-2 p-2',
+											'absolute right-0 flex items-end',
 											isActive
-												? 'justify-between'
-												: 'justify-center'
+												? 'justify-between left-0 bottom-[1.35rem] '
+												: 'justify-between -left-[10%] bottom-[1.1rem] w-full gap-[3%]'
 										)}
+										style={{
+											transform: isActive ? '' : 'scale(0.8)'
+										}}
 									>
-										{isActive && (
+
 											<div
-												className='flex size-11 shrink-0 items-center justify-center rounded-[10px] bg-[#4a7ee3] text-white'
+												className={cn('flex aspect-square shrink-0 items-center justify-center rounded-[10px] bg-[#4a7ee3] text-white',
+												isActive ? 'w-[17%]' : 'w-[19%]')}
 												aria-hidden='true'
 											>
-												<ArrowUpRight size={22} />
+												<ArrowUpRight className={'size-[60%]'} />
 											</div>
-										)}
+
 
 										<div
 											className={cn(
-												'min-w-0 rounded-[10px] px-3 py-2 text-white backdrop-blur-[2px]',
+												'w-[81%] rounded-b-[6px] px-3 py-3 text-white backdrop-blur-[2px]',
 												isActive
 													? 'bg-black/25'
-													: 'bg-black/35'
+													: ''
 											)}
 										>
 											<p
 												className={cn(
 													'truncate leading-none',
 													isActive
-														? 'text-[14px] sm:text-[16px]'
+														? 'text-[18px] leading-[21px]'
 														: 'max-w-[110px] text-[11px] sm:text-[12px]'
 												)}
 											>
-												{project.title || project.name}
+												{project.name}
 											</p>
 										</div>
 									</div>

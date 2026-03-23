@@ -1,5 +1,7 @@
 'use client';
 
+import { useMemo, useState } from 'react'
+
 import ProjectsList from '@/components/screens/ProjectsPage/ProjectCard/ProjectsList';
 import { HeaderImage } from '@/components/shared/HeaderImage/HeaderImage';
 
@@ -9,6 +11,8 @@ import { IProject } from '@/shared/interfaces/project.interface'
 // const DEFAULT_LIMIT = 20
 
 const ProjectsPage = () => {
+	const [activeFilter, setActiveFilter] = useState('all')
+
 	// const { data, isPending, isError, error } = useProjectsQuery({
 	// 	page: DEFAULT_PAGE,
 	// 	limit: DEFAULT_LIMIT
@@ -127,11 +131,31 @@ const ProjectsPage = () => {
 		}
 	]
 
+	const filters = useMemo(() => {
+		const uniqueTypes = Array.from(
+			new Set(mockProjects.map(project => project.type.trim().toLowerCase()))
+		)
+
+		return ['all', ...uniqueTypes]
+	}, [mockProjects])
+
+	const filteredProjects = useMemo(() => {
+		if (activeFilter === 'all') return mockProjects
+
+		return mockProjects.filter(
+			project => project.type.trim().toLowerCase() === activeFilter
+		)
+	}, [activeFilter, mockProjects])
+
 	return (
 		<div>
 			<HeaderImage
 				url={'/images/HeaderImages/HeaderPhoto1.jpg'}
 				text={'NOTABLE PROJECTS'}
+				withFilters
+				filters={filters}
+				activeFilter={activeFilter}
+				onFilterChange={setActiveFilter}
 			/>
 			<div className={'container pb-10'}>
 				{/*{isError && (*/}
@@ -156,7 +180,7 @@ const ProjectsPage = () => {
 				{/*		))}*/}
 				{/*	</div>*/}
 				{/*) : (*/}
-					<ProjectsList projects={mockProjects} />
+					<ProjectsList projects={filteredProjects} />
 				{/*)}*/}
 			</div>
 		</div>

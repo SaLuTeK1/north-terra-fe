@@ -138,25 +138,27 @@ export default function NotableProjectsDesktop({
 						<Link
 							key={project.id}
 							href='/projects'
-							className='notable-projects-card pointer-events-auto absolute left-1/2 top-1/2 block rounded-[10px] shadow-[0_12px_30px_rgba(0,0,0,0.08)]'
+							className='notable-projects-card group pointer-events-auto absolute left-1/2 top-1/2 block rounded-[10px] shadow-[0_12px_30px_rgba(0,0,0,0.08)]'
 							style={{ width: `${slot.width}px` }}
 						>
-							<div
-								className={`relative overflow-hidden rounded-[8px] ${slot.aspect}`}
-							>
-								<Image
-									src={project.area.images[0]}
-									alt={project.title || project.name}
-									fill
-									className='object-cover'
-								/>
-							</div>
-							<div
-								className={cn(
-									'absolute -right-[1px] -top-[1px] flex items-center justify-center rounded-[5px] bg-[#dfe8ff] p-[2px] text-main-blue'
-								)}
-							>
-								<ArrowUpRight size={slot.iconSize} />
+							<div className='relative origin-center transition-transform duration-300 will-change-transform group-hover:scale-110'>
+								<div
+									className={`relative overflow-hidden rounded-[8px] ${slot.aspect}`}
+								>
+									<Image
+										src={project.area.images[0]}
+										alt={project.title || project.name}
+										fill
+										className='object-cover'
+									/>
+								</div>
+								<div
+									className={cn(
+										'absolute -right-[1px] -top-[1px] flex items-center justify-center rounded-[5px] bg-[#dfe8ff] p-[2px] text-main-blue'
+									)}
+								>
+									<ArrowUpRight size={slot.iconSize} />
+								</div>
 							</div>
 						</Link>
 					)

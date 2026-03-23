@@ -1,7 +1,8 @@
 'use client'
 
+import { MapPin } from 'lucide-react'
 import Link from 'next/link'
-import { FC } from 'react'
+import React, { FC } from 'react'
 
 import { useIsMobile } from '@/hooks/useIsMobile'
 
@@ -13,6 +14,11 @@ const FooterSocials: FC = () => {
 	const isPhone = useIsMobile()
 
 	const socials = [
+		{
+			name: 'Google Maps',
+			icon: <MapPin size={isPhone ? 23 : 22} />,
+			href: 'https://maps.app.goo.gl/8MuDhF9KtBZ4SyWu8'
+		},
 		{
 			name: 'LinkedIn',
 			icon: <LinkedInIcon size={isPhone ? 23 : 22} />,
@@ -36,10 +42,24 @@ const FooterSocials: FC = () => {
 				'flex flex-col lg:flex-row mt-3.5 lg:items-center lg:justify-between'
 			}
 		>
-			<span className={'font-grotesk text-[12px] order-1 lg:-order-1'}>
+			<span
+				className={
+					'order-3 text-[16px] leading-[18px] lg:hidden mb-2.5'
+				}
+			>
+				HQ ADDRESS
+			</span>
+			<span className={'font-grotesk text-[12px] order-4 lg:order-1'}>
 				© 2026 All rights Reserved
 			</span>
-			<div className={'flex items-center gap-6'}>
+
+			<div
+				className={
+					'my-6 block order-2 lg:hidden bg-[#2F2F2F]/40 h-px w-full'
+				}
+			/>
+
+			<div className={'flex items-center gap-6 order-1 lg:order-2'}>
 				{socials.map((social, i) => (
 					<Link
 						key={`${i}-footer-social`}

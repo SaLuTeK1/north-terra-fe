@@ -2,14 +2,14 @@
 export const cardData = [
 	{
 		id: '1',
-		title: '250+',
+		title: '1000+',
 		description: 'Completed Projects',
 		image: '/images/OurCalculation/1000+.png',
 		desktop: '/images/OurCalculation/desktop-1.jpg'
 	},
 	{
 		id: '2',
-		title: '35',
+		title: '40+',
 		description: 'Years Of Experience',
 		image: '/images/OurCalculation/35.png',
 		desktop: '/images/OurCalculation/desktop-2.png'
@@ -47,7 +47,7 @@ export const ourServices = [
 	{
 		id: '2',
 		title: 'Bulk Excavation',
-		image: '/images/OurServices/2.jpg',
+		image: '/images/OurServices/3.jpg',
 		description: `
 			We perform <span class="text-main-blue">high-volume excavation</span>, 
 			<span class="text-main-blue">cut and fill balancing</span>, and mass material movement to establish design elevations across the site. 
@@ -60,7 +60,7 @@ export const ourServices = [
 	{
 		id: '3',
 		title: 'Foundation & Detailed Excavation',
-		image: '/images/OurServices/3.jpg',
+		image: '/images/OurServices/4.jpg',
 		description: `
 			Precise excavation is critical to long-term structural performance. 
 			We deliver detailed 
@@ -73,7 +73,7 @@ export const ourServices = [
 	{
 		id: '4',
 		title: 'Backfilling & Site Preparation',
-		image: '/images/OurServices/4.jpg',
+		image: '/images/OurServices/2.jpg',
 		description: `
 			Following structural works, we complete 
 			<span class="text-main-blue">engineered backfilling and site preparation</span> 

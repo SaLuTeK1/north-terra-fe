@@ -13,13 +13,14 @@ export default function NotableProjects({
 	projects?: IProject[]
 }) {
 	const projectsToShow = (projects ?? []).slice(0, 9)
+	const mobileProjects = (projects ?? []).slice(0, 5)
 
 	return (
 		<section
 			id='projects'
 			className='mx-4 my-[50px] max-w-[1380px] md:mx-auto md:my-[100px]'
 		>
-			<NotableProjectsMobile projects={projectsToShow} />
+			<NotableProjectsMobile projects={mobileProjects} />
 			<NotableProjectsDesktop projects={projectsToShow} />
 		</section>
 	)

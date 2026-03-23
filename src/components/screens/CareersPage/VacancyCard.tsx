@@ -21,7 +21,7 @@ const VacancyCard: FC<IProps> = ({ vacancy }) => {
 
 	return (
 		<>
-			<AccordionTrigger className={'md:px-[30px] flex gap-5 items-start'}>
+			<AccordionTrigger className={'md:px-[30px] flex gap-5 items-start !px-0'}>
 				<div className={'flex flex-col gap-6'}>
 					<div
 						className={'flex flex-row items-center justify-between'}
@@ -51,7 +51,7 @@ const VacancyCard: FC<IProps> = ({ vacancy }) => {
 					<h3 className='text-[16px] md:text-[40px]'>Benefits:</h3>
 					<div
 						dangerouslySetInnerHTML={{ __html: benefits }}
-						className='ql-editor text-[16px] md:text-[18px] !p-0 [&_ol]:!pl-0'
+						className='ql-editor [&_strong]:!font-grotesk2 [&_strong]:!font-medium text-[16px] md:text-[18px] !p-0 [&_ol]:!pl-0'
 					/>
 				</div>
 
@@ -61,7 +61,7 @@ const VacancyCard: FC<IProps> = ({ vacancy }) => {
 						Full-Description:
 					</h3>
 					<div
-						className='ql-editor max-w-none text-[16px] md:text-[17px] leading-relaxed '
+						className='ql-editor max-w-none [&_strong]:!font-grotesk2 [&_strong]:!font-medium text-[16px] md:text-[17px] leading-relaxed'
 						dangerouslySetInnerHTML={{
 							__html: fullDescription
 						}}

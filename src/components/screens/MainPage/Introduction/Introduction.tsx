@@ -28,6 +28,7 @@ const Introduction = () => {
 	const router = useRouter()
 	const rootRef = useRef<HTMLDivElement | null>(null)
 	const textOverlayRef = useRef<HTMLDivElement | null>(null)
+	const buttonRef = useRef<HTMLButtonElement | null>(null)
 	const textBlockRefs = useRef<(HTMLDivElement | HTMLSpanElement | null)[]>([])
 
 	const showPrev = () => {
@@ -63,14 +64,30 @@ const Introduction = () => {
 
 			gsap.set(textOverlayRef.current, { autoAlpha: 1 })
 			gsap.set(items, { autoAlpha: 0, y: 28 })
-			gsap.to(items, {
+			gsap.set(buttonRef.current, { autoAlpha: 0, y: 28 })
+
+			const tl = gsap.timeline({ delay: 0.15 })
+
+			tl.to(items, {
 				autoAlpha: 1,
 				y: 0,
-				duration: 0.8,
+				duration: 0.4,
 				stagger: 0.12,
-				ease: 'power3.out',
-				delay: 0.15
+				ease: 'power3.out'
 			})
+
+			if (buttonRef.current) {
+				tl.to(
+					buttonRef.current,
+					{
+						autoAlpha: 1,
+						y: 0,
+						duration: 0.2,
+						ease: 'power3.out'
+					},
+					'>'
+				)
+			}
 		}, rootRef)
 
 		return () => ctx.revert()
@@ -176,6 +193,7 @@ const Introduction = () => {
 								All Scales of Development
 							</span>
 							<Button
+								ref={buttonRef}
 								onClick={() => {
 									router.push('/lets-talk')
 								}}
