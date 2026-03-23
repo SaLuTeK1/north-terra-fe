@@ -77,7 +77,7 @@ const Header = () => {
 			href: 'tel:+19057609895'
 		},
 		{
-			name: 'Instagram',
+			name: 'NorthTerraConstruction',
 			icon: <InstagramIcon size={isPhone ? 18 : 24} />,
 			href: 'https://www.instagram.com/northterraconstruction/profilecard/?igsh=ZWVqbmp5dmd5YnMw'
 		},
