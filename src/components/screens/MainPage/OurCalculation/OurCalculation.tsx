@@ -145,14 +145,14 @@ const OurCalculation = () => {
 					{
 						strokeDashoffset: 0,
 						strokeOpacity: 0.25,
-						duration: 0.45,
+						duration: 0.3,
 						ease: 'power1.inOut'
 					},
-					0.45
+					0.3
 				)
 			}
 
-			tl.to(bottomLineRef.current, { scaleX: 1, duration: 0.45 }, 1)
+			tl.to(bottomLineRef.current, { scaleX: 1, duration: 0.3 }, 1)
 			tl.to(
 				headingRef.current,
 				{ autoAlpha: 1, y: 0, duration: 0.4 },
