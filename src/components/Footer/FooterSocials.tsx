@@ -1,14 +1,22 @@
-'use client'
+'use client';
 
-import { MapPin } from 'lucide-react'
-import Link from 'next/link'
-import React, { FC } from 'react'
+import { MapPin } from 'lucide-react';
+import Link from 'next/link';
+import React, { FC } from 'react';
 
-import { useIsMobile } from '@/hooks/useIsMobile'
 
-import { InstagramIcon } from '@/assets/icons/InstagramIcon'
-import { LinkedInIcon } from '@/assets/icons/LinkedInIcon'
-import { PhoneIcon } from '@/assets/icons/PhoneIcon'
+
+import { useIsMobile } from '@/hooks/useIsMobile';
+
+
+
+import { InstagramIcon } from '@/assets/icons/InstagramIcon';
+import { LinkedInIcon } from '@/assets/icons/LinkedInIcon';
+import { PhoneIcon } from '@/assets/icons/PhoneIcon';
+
+
+
+
 
 const FooterSocials: FC = () => {
 	const isPhone = useIsMobile()
@@ -25,7 +33,7 @@ const FooterSocials: FC = () => {
 			href: 'https://www.linkedin.com/company/north-terra/'
 		},
 		{
-			name: 'Instagram',
+			name: 'NorthTerraConstruction',
 			icon: <InstagramIcon size={isPhone ? 23 : 22} />,
 			href: 'https://www.instagram.com/northterraconstruction/profilecard/?igsh=ZWVqbmp5dmd5YnMw'
 		},

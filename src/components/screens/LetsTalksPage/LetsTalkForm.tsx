@@ -219,14 +219,14 @@ const LetsTalkForm: FC = () => {
 								<InstagramIcon size={isMobile ? 18 : 30} />
 							</span>
 							<span className='font-grotesk text-[18px] leading-[34px] lg:leading-none lg:text-[22px]'>
-								Instagram
+								NorthTerraConstruction
 							</span>
 						</Link>
 					</div>
 				</div>
 				<div
 					className={
-						'absolute bottom-0 right-5 aspect-square w-[120px] lg:w-[220px]'
+						'absolute -z-1 bottom-0 right-5 aspect-square w-[120px] lg:w-[220px]'
 					}
 				>
 					<Image
