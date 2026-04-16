@@ -48,9 +48,10 @@ const ProjectsList = ({ projects }: IProps) => {
 	}, [projects])
 
 	return (
-		<div ref={containerRef} className={'mt-10 grid gap-5 md:grid-cols-2'}>
+		<div ref={containerRef} className={'grid gap-5 md:grid-cols-2'}>
 			{projects.map(project => (
 				<Link
+					target={'_blank'}
 					href={`/projects/${project.id}`}
 					key={project.id}
 					className='project-list-item'
