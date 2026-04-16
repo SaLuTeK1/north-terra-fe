@@ -73,10 +73,7 @@ const DesktopHeader = ({
 							421-A Bowes Rd, <br /> Concord, ON <br /> L4K 1J5
 						</span>
 						<span className='text-[22px] leading-[25px]'>
-							Tel.:
-						</span>
-						<span className='text-[22px] leading-[25px]'>
-							Fax.: +1 (905) 760-9895
+							Tel.: +1 (905) 760-9895
 						</span>
 					</div>
 				</div>
