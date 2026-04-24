@@ -48,7 +48,6 @@ const VacancyCard: FC<IProps> = ({ vacancy }) => {
 			</AccordionTrigger>
 			<AccordionContent className={'!pl-0'}>
 				<div className='flex flex-col gap-2 border-y border-main-grey py-5 mb-5'>
-					<h3 className='text-[16px] md:text-[40px]'>Benefits:</h3>
 					<div
 						dangerouslySetInnerHTML={{ __html: benefits }}
 						className='ql-editor [&_strong]:!font-grotesk2 [&_strong]:!font-medium text-[16px] md:text-[18px] !p-0 [&_ol]:!pl-0'
