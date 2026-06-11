@@ -54,7 +54,7 @@ export default function NotableProjectsMobile({
 				</h2>
 				<p className='mt-3 pr-15 max-w-[640px] text-[16px] leading-[1.2] text-[#4f4f4f] md:mt-4 md:text-[22px] md:leading-[1.15]'>
 					Showcasing{' '}
-					<span className='text-main-blue'>signature projects</span>{' '}
+					<span className='text-main-blue'>projects</span>{' '}
 					delivered over time, reflecting our{' '}
 					<span className='text-main-blue'>
 						experience, technical discipline, and long-term
