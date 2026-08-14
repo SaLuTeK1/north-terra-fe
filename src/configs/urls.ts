@@ -1,6 +1,7 @@
 const BASE_URL = 'https://api.weexcavate.com'
 // const BASE_URL = 'http://localhost:3001'
 
+
 const urls = {
 	vacancies: {
 		base: '/vacancies'
